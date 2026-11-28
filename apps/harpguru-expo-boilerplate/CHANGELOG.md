@@ -25,6 +25,11 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   `https://harpguru.com` at `android:path="/s/"` exactly. So `/s/web`, the
   app's own hand-off to the browser, falls outside both
 
+### Fixed
+
+- MINOR: the contact address in the copies of the privacy policy and the
+  terms and conditions kept in `assets/`, which had a stray `.` in it
+
 ### Removed
 
 - MINOR: the Apple ID's email address from `eas.json`'s `internal` submit
