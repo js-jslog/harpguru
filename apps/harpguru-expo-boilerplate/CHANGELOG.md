@@ -25,6 +25,12 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   `https://harpguru.com` at `android:path="/s/"` exactly. So `/s/web`, the
   app's own hand-off to the browser, falls outside both
 
+### Removed
+
+- MINOR: the Apple ID's email address from `eas.json`'s `internal` submit
+  profile. Submissions sign in with the App Store Connect API key EAS holds
+  for the project, and no email addresses belong in the repository
+
 ## [v11.0.0](https://github.com/js-jslog/harpguru/releases/tag/v18.0.0) - 2026-09-14
 
 ### Changed

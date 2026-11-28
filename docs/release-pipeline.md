@@ -49,6 +49,18 @@ version string — `17.0.0 (31)` tested internally, `17.0.0 (34)` in open
 testing. That is normal store behaviour, but release notes should not imply
 the two numbers match.
 
+**The exception: a version that has been released.** Before a release, a
+branch can make as many test builds of the current version as it likes. Once
+a version has gone out, test builds of later work have needed a new one: the
+v18.5.0 cut on 2026-11-11 was made on its branch for that reason, and
+v18.6.0's was made before its test builds. Apple stops taking new builds of a
+version once it has been approved, so the branch carries the next version
+before its first test build. The exact point at which Apple closes a version
+wasn't pinned down; if a test build's upload is refused with a message about
+`CFBundleShortVersionString`, this is why. Cutting the release early costs
+nothing: fixes found in testing go under the same CHANGELOG heading, since
+nothing is tagged until the merge.
+
 ## Why the tag is cut on the trunk, not the branch
 
 Tagging the feature-branch commit that produced the tested artifact was the
@@ -145,6 +157,34 @@ construction rather than by a condition that could be edited away, since a
 If store submission should require a click, wrap the `release` job in a GitHub
 `environment` with a required reviewer — but note that with the tag step inside
 that job, approval would gate the tag too.
+
+### iOS signing: what CI can't do
+
+The iOS distribution certificate and the App Store provisioning profile live
+on EAS's servers too. A CI build only uses them; it can't create or update
+them, because that needs an Apple account sign-in, which a non-interactive
+build doesn't have. Two things therefore need a person at a terminal:
+
+- **Adding an iOS capability.** The profile lists the app's capabilities, so
+  a new entitlement in `app.json` fails the next build at the archive step,
+  with "Provisioning profile … doesn't include the … entitlement". It happened
+  with Associated Domains (`applinks:harpguru.com`) on 2026-11-28. The fix,
+  from `apps/harpguru-expo-boilerplate`:
+  1. `npx eas-cli credentials -p ios`, the `production` build profile, and
+     **sign in to the Apple account when asked**. Without it, EAS can only
+     ask for files to upload, such as a P12 certificate.
+  2. Build Credentials → Provisioning Profile: Delete one from your project.
+  3. Build Credentials → All: Set up all the required credentials. EAS
+     syncs the capabilities to the App ID and generates a new profile.
+     Answer yes to generating a distribution certificate if EAS holds none:
+     a new certificate doesn't affect builds already in the stores.
+  4. Run the test build again.
+- **Renewing before expiry.** The certificate and profile made on 2026-11-28
+  expire on **2027-11-28**. After that, iOS builds fail to sign. Renew them
+  the same way before then.
+
+The Ad Hoc credentials EAS also shows, expired in January 2024, play no part:
+every build here is signed for the App Store.
 
 ## What Apple will not let us automate
 
