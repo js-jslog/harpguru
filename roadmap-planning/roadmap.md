@@ -501,7 +501,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    release and deploy pipelines sign in to everything (GitHub secrets and environments,
    OIDC from this side, iOS signing, Play App Signing); deep links from the app's side; the
    widget's deploy workflow; the setup URL as a permanent contract; and release mechanics.
-   Its own PR, shaped by harpguru-cloud's advice.
+   *Drafted by harpguru-cloud on 2026-11-29 as `178-learning-companion`, built on
+   `178-app-deep-links`*: `docs/learning/` (the tutor's prompt and its syllabus), the
+   `refresh-learning` skill that maintains them, and a `CLAUDE.md` rule that a PR changing a
+   file the tutor reads bumps its cache stamp. Review it, and merge it after
+   `178-app-deep-links`, whose files it teaches from.
 5. **Phase D's first half, then Phase C.** *Proposed 2026-11-29, not yet decided*: split
    Phase D (below), do its log-counting half before Phase C, so the monthly report exists
    when the numbers do, and the app telemetry later.
@@ -600,7 +604,10 @@ it needs none, a privacy-label change, and Firehose. D1 would come before Phase 
 - Monthly report generation on a schedule, delivered by SES.
 - Geo-aware Hohner affiliate links: **CloudFront Functions**, not Lambda@Edge, using the
   `CloudFront-Viewer-Country` header. Faster, and a fraction of the cost.
-- Privacy-label declaration and privacy policy copy.
+- Privacy-label declaration and privacy policy copy. *The app's policy, served from
+  `apps/harpguru-expo-boilerplate/assets/privacy-policy.md` to the store listings, was
+  rewritten on 2026-11-29 to say the app collects nothing. App telemetry would make that
+  untrue, so it changes again before any telemetry ships.*
 - **A privacy notice for harpguru.com, which shouldn't wait for the rest of this phase.**
   *Done 2026-11-27, ahead of the phase: `https://harpguru.com/privacy`, and the logs no longer
   record IP addresses. See the findings doc's "Phase B step 5". The ICO's fee self-assessment

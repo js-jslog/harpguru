@@ -427,7 +427,9 @@ first design. What is left, in order:
 
    What's left: merging `178-app-deep-links` to `master` tags v18.6.0, builds and submits
    it to open testing, and redeploys the widget with its privacy links. Then
-   harpguru-cloud can record that deep links work end to end.
+   harpguru-cloud can record that deep links work end to end. **That completes Phase B.**
+   What follows, and in what order, is in the roadmap's "After Phase B: the order, settled
+   2026-11-29".
 
 Also open: **a copied `/s/web` address never opens the app.** After "open in the browser"
 the page's address stays at `/s/web`, so a teacher who copies it from the address bar shares
