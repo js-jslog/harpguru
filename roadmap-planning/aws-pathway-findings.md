@@ -196,6 +196,44 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### Android's 16 KB memory pages, and what else the Play Console flags, 2026-11-29
+
+The roadmap's "After Phase B", item 2. The Play Console's own words, read by the user on
+2026-11-29; a session here can't see the Console.
+
+- **The warning isn't about alignment.** The notification reads: "Your app is compiled for 16
+  KB devices, but some of its libraries were compiled using an older Android NDK version that
+  can still cause crashes". So the bundle passes the alignment test the roadmap's step 3
+  describes, and a check of `LOAD` alignment alone would look like a pass. What it flags is
+  the NDK that built some libraries. It names neither the libraries nor a version code.
+- **Production holds 18.4.0, version code 38**, uploaded 23 September and active. It is a
+  release of the Expo 57 and React Native 0.86 stack that every release from v17.0.0 to
+  v18.6.0 shares. So, by the roadmap's step 2, 18.6.0 almost certainly carries the same
+  libraries, and promoting it clears nothing: check its bundle, then fix.
+- **The deadline is 2027-02-01.** Android's developer guide,
+  <https://developer.android.com/16kb-page-size>, read 2026-11-29: "Starting February 1, 2027,
+  if your app updates don't support 16 KB memory page sizes, you won't be able to release
+  these updates." It covers apps targeting Android 15 (API 35) and up, on 64-bit devices.
+  Google's May 2025 blog post gave 2025-11-01, which no longer applies. Play accepting
+  v18.5.0's and v18.6.0's uploads therefore says nothing about whether they comply.
+- **A second test, besides each library's alignment**: how the bundle packs them.
+  `bundletool dump config --bundle=<aab> | grep alignment` should print `PAGE_ALIGNMENT_16K`;
+  `PAGE_ALIGNMENT_4K` means the APKs Play builds from the bundle hold 4 KB-aligned libraries,
+  whatever the libraries themselves say. From the same guide.
+- **The Console's "View details" on the 16 KB notification opens Android vitals**, which
+  shows a different issue: "DEX code optimisation is below our threshold", with
+  obfuscation at 1%, against bundle 38. "Percentages under 25% in any category of your app may
+  impact your visibility and publishing capabilities on Google Play … optimise your app by
+  the deadline." The deadline's date wasn't on that page. The cause is in the repo:
+  `app.json` has no `expo-build-properties` plugin, so release builds run without R8, which
+  shrinks and obfuscates the Java and Kotlin code. Turning it on is a change to every Android
+  build and can break code that relies on reflection, so it wants a test build used on a
+  device.
+- **Two recommendations on the same page, not requirements**: "Your app uses deprecated APIs
+  or parameters for edge-to-edge", and "Remove resizability and orientation restrictions in
+  your app to support large screen devices". The second is `"orientation": "landscape"` in
+  `app.json`, which is deliberate: the harp face is laid out for landscape.
+
 ### Phase B step 5: the privacy notice, and no IP addresses in the logs, 2026-11-27
 
 Asked for by the roadmap's Phase D bullet "A privacy notice for harpguru.com, which shouldn't

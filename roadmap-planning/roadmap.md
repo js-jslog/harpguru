@@ -553,6 +553,12 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       read its program headers with `readelf -lW` (installed in this container): every
       `LOAD` segment's alignment should be `0x4000` (16 KB) or more, where `0x1000` means
       4 KB. The Play Console's App bundle explorer may also show this per bundle.
+      *Since 2026-11-29 that check isn't enough* (the findings doc's "Android's 16 KB
+      memory pages"). The Console says the app is aligned for 16 KB but that some libraries
+      were built with an older NDK. So also read each `.so`'s `.note.android.ident` note
+      (`readelf -n`), which records the NDK that built it, and check how the bundle packs
+      them with `bundletool dump config --bundle=<aab> | grep alignment`, which should print
+      `PAGE_ALIGNMENT_16K`.
    4. **If a library does fail,** it's a dependency to update or an Expo setting to change.
       Cut the next version first, then a test build and the same check. The rule in
       `docs/release-pipeline.md`, "The exception: a version that has been released", is
@@ -602,6 +608,12 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    and is tried in the widget first.
 
 Smaller things to keep in view:
+
+- **Play's "DEX code optimisation is below our threshold"**: obfuscation at 1%, against a 25%
+  floor that "may impact your visibility and publishing capabilities", by a deadline the
+  Console didn't date. Release builds don't run R8 because `app.json` has no
+  `expo-build-properties` plugin. Turning R8 on changes every Android build, so it gets a
+  device-tested build of its own. Found 2026-11-29; see the findings doc.
 
 - A copied `/s/web` address never opens the app: see the findings doc's "Also open". A
   widget fix, best before teachers start copying addresses from browsers.
