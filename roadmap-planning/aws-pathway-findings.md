@@ -427,11 +427,20 @@ first design. What is left, in order:
      Apple; they expire on 2027-11-28. `docs/release-pipeline.md`, "iOS signing: what CI
      can't do", has the steps.
 
-   What's left: merging `178-app-deep-links` to `master` tags v18.6.0, builds and submits
-   it to open testing, and redeploys the widget with its privacy links. Then
-   harpguru-cloud can record that deep links work end to end. **That completes Phase B.**
-   What follows, and in what order, is in the roadmap's "After Phase B: the order, settled
-   2026-11-29".
+   **Merged 2026-11-29, as #186, and Phase B is complete.** The merge, `caea1d5c`, ran three
+   workflows, all green, read from GitHub's public API by harpguru-cloud the same evening:
+   - `release.yml`, run `46316212014`, 22:09:49 to 22:11:06 UTC: queued the EAS builds with
+     `--no-wait` and pushed the `v18.6.0` tag. The builds' own results are on EAS, not in
+     the run.
+   - `beta-review.yml`, run `46316346489`, 22:11:08 to 22:19:25 UTC: found the iOS build of
+     18.6.0 in the external group and submitted it for Beta App Review. Apple's verdict is
+     not recorded here.
+   - `deploy-widget.yml`, run `46316212165`, 22:09:49 to 22:10:48 UTC. The live bundle,
+     uploaded 22:10:44 UTC, carries the `harpguru.com/privacy` link.
+
+   harpguru-cloud recorded Phase B's close in its `docs/plans/phase-b.md`. What follows, and
+   in what order, is in the roadmap's "After Phase B: the order, settled 2026-11-29", whose
+   first item, promoting v18.6.0 to production, is the user's.
 
 Also open: **a copied `/s/web` address never opens the app.** After "open in the browser"
 the page's address stays at `/s/web`, so a teacher who copies it from the address bar shares
