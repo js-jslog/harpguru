@@ -39,8 +39,14 @@ history, and still hold:
 - **There is no `gh` here.** GitHub's public API answers through `curl`, such as
   `api.github.com/repos/js-jslog/harpguru/actions/runs` for workflow results. EAS builds, the
   stores' consoles and Apple sign-ins are the user's.
-- **Record what you find in the findings doc**, dated, as you go. Changing a file the
-  learning companion reads means bumping its cache stamp in the same PR: see `CLAUDE.md`.
+- **Record what you find in the findings doc**, dated, as you go: a new section goes at the
+  top of "Verified findings", newest first. Changing a file the learning companion reads
+  means bumping its cache stamp in the same PR: see `CLAUDE.md`.
+- **CHANGELOGs:** a change to a package or app adds an entry under that package's
+  Unreleased heading, with its `MAJOR:` or `MINOR:` marker, as the work happens; the
+  findings' "Repo conventions" says why. A PR that only changes docs needs none.
+- **Commit messages** state what changed as a plain sentence, with no type prefix, and a
+  body saying why; the git log shows the style.
 
 External resources:
 
