@@ -265,8 +265,8 @@ first design. What is left, in order:
      `tuning-drawer.tsx`; the one-line note on `/t/` and `/s/`, worded as the boards draft
      it; and the upright harp face (below).
    - A test build of the feature branch went to internal testers on 2026-11-11, through
-     `test-build.yml`, for the user to see the legend in the app. Its verdict is the
-     user's to report.
+     `test-build.yml`, for the user to see the legend in the app. Its verdict was
+     never recorded; the legend shipped in v18.5.0, and is in every build since.
 2. **Done: #182, `178-build-the-harp-face-widget`, merged into `master` on 2026-11-11.** That
    push ran two workflows: `deploy-widget.yml`, the first deploy, and `release.yml`, since the
    branch carries a release cut. Both succeeded, read from GitHub's public API:
@@ -354,7 +354,8 @@ first design. What is left, in order:
    platforms on 2026-11-29: deep links work end to end.** What was asked, on a branch off
    `master`:
    - the share button, which writes the setup on screen with `writeSetupUrl` and draws its
-     QR code on the device. A QR library is a new dependency, not yet chosen;
+     QR code on the device. A QR library is a new dependency, not yet chosen (since chosen:
+     `toqr`, below);
    - `associatedDomains` with `applinks:harpguru.com`, and an Android intent filter with
      `android:autoVerify="true"` matching `android:path="/s/"` exactly, so the marker
      `/s/web` falls outside both;
@@ -385,7 +386,8 @@ first design. What is left, in order:
      older users; and each dialog shows the setup in full, its name, four facts and the
      twelve degrees as the legend draws them, beside the choices or the QR code.
      The app turns off the phone's own text size, `allowFontScaling={false}`, and the
-     dialogs follow it; respecting it app-wide is a bigger job, not yet planned.
+     dialogs follow it; respecting it app-wide is a bigger job, planned since 2026-11-29 in
+     the roadmap's "App menus and readability".
    - **The privacy notice is linked, as step 5 asked**, 2026-11-27: "Links open
      harpguru.com · Privacy notice" at the foot of both dialogs, and a "Privacy" link
      beside the "Deliberately simple" note on `/t/` and `/s/` and beside an embed's
@@ -427,7 +429,9 @@ first design. What is left, in order:
 
    What's left: merging `178-app-deep-links` to `master` tags v18.6.0, builds and submits
    it to open testing, and redeploys the widget with its privacy links. Then
-   harpguru-cloud can record that deep links work end to end.
+   harpguru-cloud can record that deep links work end to end. **That completes Phase B.**
+   What follows, and in what order, is in the roadmap's "After Phase B: the order, settled
+   2026-11-29".
 
 Also open: **a copied `/s/web` address never opens the app.** After "open in the browser"
 the page's address stays at `/s/web`, so a teacher who copies it from the address bar shares

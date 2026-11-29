@@ -15,7 +15,7 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.6.0...master) - yyyy-mm-dd
 
-## [v13.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0) - 2026-11-12
+## [v13.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0) - 2026-11-29
 
 ### Added
 

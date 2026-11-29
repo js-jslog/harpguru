@@ -4,9 +4,11 @@ As of 2026-11-09. The AWS side of Phase B is built and live. Everything left in 
 except one small AWS change (#4 below), is work in this repo. Phase B ships when a
 configured harp face opens live from a QR code.
 
-**Progress, for a session picking this up:** steps 1 to 6 below are built, and so is the
-pages' first design; the report-back on the marker and the CSP is written. What is left, and
-in what order, is under "Where Phase B stands" in `aws-pathway-findings.md`. Where this
+**Progress, for a session picking this up:** all seven steps below are built. Step 7, the app
+changes, was device-tested on 2026-11-29 and released as v18.6.0 with the merge of
+`178-app-deep-links`, which completes Phase B; the record is under "Where Phase B stands" in
+`aws-pathway-findings.md`. **This handover is now history.** For what comes next, read the
+roadmap's "After Phase B: the order, settled 2026-11-29". Where this
 handover and the roadmap or findings disagree, the later documents are right: `/t/` starts
 with 10 tuning pages, not 51. Merging #182 also releases v18.5.0 to open testing. **Once
 #182 is merged, `master` holds the current roadmap and
