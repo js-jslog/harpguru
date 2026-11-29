@@ -427,22 +427,22 @@ first design. What is left, in order:
      Apple; they expire on 2027-11-28. `docs/release-pipeline.md`, "iOS signing: what CI
      can't do", has the steps.
 
-   **Merged and released, 2026-11-29: #186 merged `178-app-deep-links` into `master`**,
-   which completes Phase B. That push ran three workflows, read from GitHub's public API:
-   - `release.yml`, run `46316212014`, 22:09:49 to 22:11:06 UTC, succeeded: the version
-     check, the EAS builds started with `--no-wait`, and the `v18.6.0` tag on the merge
-     commit. The builds' own results are on EAS, not in the run, and weren't recorded here.
-   - `deploy-widget.yml`, run `46316212165`, 22:09:49 to 22:10:48 UTC, succeeded. The live
-     pages then served a bundle containing the Privacy link, and
+   **Merged 2026-11-29, as #186, and Phase B is complete.** The merge, `caea1d5c`, ran three
+   workflows, all green, read from GitHub's public API by harpguru-cloud the same evening:
+   - `release.yml`, run `46316212014`, 22:09:49 to 22:11:06 UTC: queued the EAS builds with
+     `--no-wait` and pushed the `v18.6.0` tag. The builds' own results are on EAS, not in
+     the run.
+   - `beta-review.yml`, run `46316346489`, 22:11:08 to 22:19:25 UTC: found the iOS build of
+     18.6.0 in the external group and submitted it for Beta App Review. Apple's verdict is
+     not recorded here.
+   - `deploy-widget.yml`, run `46316212165`, 22:09:49 to 22:10:48 UTC. The live bundle,
+     uploaded 22:10:44 UTC, carries the `harpguru.com/privacy` link, and
      `https://harpguru.com/privacy` returned 200, both checked with `curl`.
-   - `beta-review.yml`, run `46316346489`, 22:11:08 to 22:19:25 UTC, succeeded: it waited
-     for Apple to process the iOS build, then submitted it for Beta App Review. Apple's
-     verdict is in App Store Connect, not in the run.
 
-   **Still to do, by the user:** promote 18.6.0 to production in both stores once Beta App
-   Review approves it. Until then only testers have the share button. Then tell
-   harpguru-cloud that deep links work end to end. What follows, and in what order, is in
-   the roadmap's "After Phase B: the order, settled 2026-11-29".
+   harpguru-cloud recorded Phase B's close in its `docs/plans/phase-b.md`. What follows, and
+   in what order, is in the roadmap's "After Phase B: the order, settled 2026-11-29", whose
+   first item, promoting v18.6.0 to production, is the user's: until then only testers
+   have the share button.
 
 Also open: **a copied `/s/web` address never opens the app.** After "open in the browser"
 the page's address stays at `/s/web`, so a teacher who copies it from the address bar shares
