@@ -10,6 +10,9 @@ doc, [roadmap-planning/aws-pathway-findings.md](roadmap-planning/aws-pathway-fin
 holds the verified facts and the dated record of what was built. Releasing works as
 [docs/release-pipeline.md](docs/release-pipeline.md) describes, with the `/cut-release` skill.
 
+**No AI attribution in commits or PRs**, even where a tool suggests a `Co-Authored-By` line or
+a "Generated with" footer: the owner's rule wins.
+
 ## Learning companion
 
 **[docs/learning/README.md](docs/learning/README.md)** is the owner's tutor prompt, and its

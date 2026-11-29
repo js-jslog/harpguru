@@ -15,7 +15,8 @@ document says which one wins.
 ## How to use this document
 
 The expected pattern is that an agent takes **one phase** from the list below and produces
-a granular plan for it. Before doing that, read:
+a granular plan for it. Since Phase B, the next items in "After Phase B" are smaller than
+phases: each is its own PR, begun as its item says. Before doing that, read:
 
 1. This file, end to end. The decisions section matters more than the phase list — most
    plausible-looking proposals have already been considered and rejected for reasons that
@@ -505,8 +506,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    step, in the stores' consoles.
 2. **Android's 16 KB memory pages. Next, now that v18.6.0 is merged.** The Play Console
    warns that the app may crash on devices with 16 KB memory pages. Google Play requires apps
-   targeting Android 15 and later to support them, and the user's reading is that the
-   deadline is a month or two away. Its own PR, branch `178-16kb-pages` or similar. How to
+   targeting Android 15 and later to support them. The user's reading on 2026-11-29 was that
+   the deadline is a month or two away; unverified, and a recollection that the requirement
+   took effect in late 2025 suggests it may already apply. If it does, Play accepting
+   v18.5.0's and v18.6.0's uploads is some evidence that those bundles comply, and the
+   warning is about something older. Its own PR, branch `178-16kb-pages` or similar. How to
    start:
    1. **Ask the user for the warning's exact text**: the release or bundle it names, the
       track that bundle is on, any library it names, and the deadline. The Console is
@@ -518,17 +522,23 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       Native's and Hermes's published Maven packages. If the warning names v18.5.0 or
       older on the production track, it clears when a compliant release is promoted there
       (item 1). The merge alone only reaches the beta track.
-   3. **To check a build, not take the warning's word:** download v18.6.0's Android bundle
-      from EAS, unzip it, and for each `lib/arm64-v8a/*.so` read its program headers with
-      `readelf -l` (installed in this container): every `LOAD` segment's alignment should
-      be `0x4000` (16 KB) or more, where `0x1000` means 4 KB. The Play Console's App bundle
-      explorer may also show this per bundle.
+   3. **To check a build, not take the warning's word:** ask the user to download v18.6.0's
+      Android bundle (`.aab`) from its build page on EAS and put it in the container, outside
+      the repo (a session here has no EAS access). Unzip it: in an `.aab` the native
+      libraries are under `base/lib/<abi>/`, not `lib/<abi>/` as in an APK, so a search of
+      the APK path finds nothing and looks like a pass. For each `.so` under
+      `base/lib/arm64-v8a/` and `base/lib/x86_64/`, the 64-bit ABIs the requirement covers,
+      read its program headers with `readelf -l` (installed in this container): every
+      `LOAD` segment's alignment should be `0x4000` (16 KB) or more, where `0x1000` means
+      4 KB. The Play Console's App bundle explorer may also show this per bundle.
    4. **If a library does fail,** it's a dependency to update or an Expo setting to change.
-      Any fix needs the next version cut first, since 18.6.0 is out
-      (`docs/release-pipeline.md`, "The exception: a version that has been released"), then
-      a test build and the same check.
+      Cut the next version first, then a test build and the same check. The rule in
+      `docs/release-pipeline.md`, "The exception: a version that has been released", is
+      Apple's, so an Android-only test build wouldn't hit it, but a changed native
+      dependency ships to both platforms, and cutting early costs nothing.
    5. **Record what was found**, and the date, as a new section of the findings doc, even if
-      the answer is "nothing to change".
+      the answer is "nothing to change". The findings doc is a learning-companion source, so
+      the same PR bumps its cache stamp, as `CLAUDE.md` says.
 3. **The creator tag.** Phase E planned "an optional creator tag in the URL" so a
    publisher's own links can be counted, but the request logs already record the whole
    query, and the URL format ignores unknown keys, so most of it can come now: the
@@ -558,11 +568,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    release and deploy pipelines sign in to everything (GitHub secrets and environments,
    OIDC from this side, iOS signing, Play App Signing); deep links from the app's side; the
    widget's deploy workflow; the setup URL as a permanent contract; and release mechanics.
-   *Drafted by harpguru-cloud on 2026-11-29 as `178-learning-companion`, built on
-   `178-app-deep-links`*: `docs/learning/` (the tutor's prompt and its syllabus), the
+   *Built: drafted by harpguru-cloud on 2026-11-29 as `178-learning-companion` (#189)*: `docs/learning/` (the tutor's prompt and its syllabus), the
    `refresh-learning` skill that maintains them, and a `CLAUDE.md` rule that a PR changing a
-   file the tutor reads bumps its cache stamp. Review it, and merge it after
-   `178-app-deep-links`, whose files it teaches from.
+   file the tutor reads bumps its cache stamp.
 5. **Phase D's first half, then Phase C.** *Proposed 2026-11-29, not yet decided*: split
    Phase D (below), do its log-counting half before Phase C, so the monthly report exists
    when the numbers do, and the app telemetry later. Until the owner decides, ask which comes

@@ -435,8 +435,9 @@ first design. What is left, in order:
    - `deploy-widget.yml`, run `46316212165`, 22:09:49 to 22:10:48 UTC, succeeded. The live
      pages then served a bundle containing the Privacy link, and
      `https://harpguru.com/privacy` returned 200, both checked with `curl`.
-   - `beta-review.yml`, run `46316346489`, started at 22:11:08 to submit the iOS build for
-     Beta App Review once Apple had processed it; still running when this was written.
+   - `beta-review.yml`, run `46316346489`, 22:11:08 to 22:19:25 UTC, succeeded: it waited
+     for Apple to process the iOS build, then submitted it for Beta App Review. Apple's
+     verdict is in App Store Connect, not in the run.
 
    **Still to do, by the user:** promote 18.6.0 to production in both stores once Beta App
    Review approves it. Until then only testers have the share button. Then tell
