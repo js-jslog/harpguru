@@ -25,10 +25,15 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   `https://harpguru.com` at `android:path="/s/"` exactly. So `/s/web`, the
   app's own hand-off to the browser, falls outside both
 
-### Fixed
+### Changed
 
-- MINOR: the contact address in the copies of the privacy policy and the
-  terms and conditions kept in `assets/`, which had a stray `.` in it
+- MINOR: the privacy policy, served from `assets/` to the store listings,
+  rewritten to describe the app as it is: it collects nothing, works with no
+  network, shares a setup only through the phone's share sheet, and opens
+  harpguru.com only when asked, whose own notice it links to. The 2020
+  template it replaces said the app collected error logs, which it doesn't.
+  The contact in it and in the terms and conditions is now
+  `contact@harpguru.com`
 
 ### Removed
 
