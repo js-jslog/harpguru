@@ -129,7 +129,7 @@ a proposal, to be argued with.
   canonical rewrite; what choosing a harp face does to it, and why it switches to Explore;
   why the picker lists any number of harp faces; that a URL typed into a browser's address bar
   never opens the app, and how the device test therefore opened its links; what a hand-typed
-  `/s?…` does on each platform, and why both are safe; how the share sheet, on the scales menu's third page,
+  `/s?…` does on each platform, and why both are safe; how the share sheet, opened from the scales menu's third page,
   builds its link and QR code with no network, and why the QR code is drawn as runs rather than modules; what the
   device test checked, and what is still open about a copied `/s/web` address.
 - **Sources:** `apps/harpguru-expo-boilerplate/app.json`;

@@ -127,7 +127,7 @@ links; the links are in the batches. Two are in `harpguru-cloud`, and say so.
   What each of the picker's choices does.
 - `packages/harpguru-core/src/components/open-setup-picker/open-setup-picker.tsx`: The picker
   itself.
-- `packages/harpguru-core/src/components/share-sheet/share-sheet.tsx`: The share sheet, on the
+- `packages/harpguru-core/src/components/share-sheet/share-sheet.tsx`: The share sheet, opened from the
   scales menu's third page: the setup's link and QR code, made on the device.
 - `packages/harpguru-core/src/utils/setup-from-state/setup-from-state.ts`: A harp face's state
   as a setup, and a setup as the state a harp face takes.
@@ -194,8 +194,8 @@ The roadmap and the handover were written before most of this work, and the find
 what was true when each part was written. A section's heading date is when it was opened, not
 when it was last added to: "Where Phase B stands, 2026-11-11" holds records up to 2026-11-29,
 each item with its own dates. Where they disagree, the record with the later date in its own
-text wins, the findings win over the roadmap and the handover, and the code wins over any prose
-about it. Mention that once, if it comes up; do not list every
+text wins; where neither carries a date, the findings win over the roadmap and the handover;
+and the code wins over any prose about it. Mention that once, if it comes up; do not list every
 instance.
 
 If a file looks missing or two files contradict each other, **tell me in your next reply,

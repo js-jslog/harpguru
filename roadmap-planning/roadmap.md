@@ -438,7 +438,7 @@ In this repo (a new `apps/` workspace — see "Where the new code goes"):
   change?"), and each page declares the bare `/t/<tuning>` as
   its canonical URL. `/s/` and `/e/` are kept out of the index.
 - **A share button in the app**: it builds the `/s/` URL for the setup on screen and draws
-  its QR code on the device. No network, no account, no write. *Built in step 7, on the
+  its QR code on the device. No network, no account, no write. *Built in step 7, opened from the
   scales menu's third page; device-tested 2026-11-29. See "Where Phase B stands".*
 - **Deep-link configuration** (`associatedDomains`, intent filters) and **opening a link,
   app first**: when the app is installed, a `/s/` link opens it, and the app asks where the
