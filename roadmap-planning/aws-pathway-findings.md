@@ -265,8 +265,8 @@ first design. What is left, in order:
      `tuning-drawer.tsx`; the one-line note on `/t/` and `/s/`, worded as the boards draft
      it; and the upright harp face (below).
    - A test build of the feature branch went to internal testers on 2026-11-11, through
-     `test-build.yml`, for the user to see the legend in the app. Its verdict is the
-     user's to report.
+     `test-build.yml`, for the user to see the legend in the app. Its verdict was
+     never recorded; the legend shipped in v18.5.0, and is in every build since.
 2. **Done: #182, `178-build-the-harp-face-widget`, merged into `master` on 2026-11-11.** That
    push ran two workflows: `deploy-widget.yml`, the first deploy, and `release.yml`, since the
    branch carries a release cut. Both succeeded, read from GitHub's public API:
@@ -350,9 +350,12 @@ first design. What is left, in order:
    - **The pages' HTML carries `<meta httpEquiv="X-UA-Compatible" …>`**, the JSX spelling,
      which browsers ignore. Harmless, since the header it would set is obsolete, but it is a
      sign the template's head is written as JSX props; `http-equiv` is the attribute.
-4. **The app changes (step 7), back in this repo, none started.** On a branch off `master`:
+4. **The app changes (step 7): built on `178-app-deep-links`, and device-tested on both
+   platforms on 2026-11-29: deep links work end to end.** What was asked, on a branch off
+   `master`:
    - the share button, which writes the setup on screen with `writeSetupUrl` and draws its
-     QR code on the device. A QR library is a new dependency, not yet chosen;
+     QR code on the device. A QR library is a new dependency, not yet chosen (since chosen:
+     `toqr`, below);
    - `associatedDomains` with `applinks:harpguru.com`, and an Android intent filter with
      `android:autoVerify="true"` matching `android:path="/s/"` exactly, so the marker
      `/s/web` falls outside both;
@@ -364,9 +367,76 @@ first design. What is left, in order:
    - the share button and the picker are app UI in `harpguru-core`, so it takes a version
      bump.
 
-   #4 is live since 2026-11-11, and on Apple's CDN since 2026-11-12 at the latest. A device
-   test of deep links needs the user to dispatch `test-build.yml`. Then a further `/cut-release` (v18.6.0 or
-   later), and merging that release to `master` sends it to open testing.
+   What was built, and decided with the user on 2026-11-12:
+   - **The QR library is `toqr`**: 13.6 KB, no dependencies, MIT, by an Expo maintainer,
+     and already in `yarn.lock` through `@expo/cli`. It returns the module grid, which the
+     app draws as one `View` per dark run of a row, so no SVG native module.
+   - **Share is a third page of the scales menu**, after the scales and the quiz
+     questions, for now: the scales stay the menu's first page. An eighth tab on the right edge was too much risk for existing users: seven tabs
+     fill 98% of the height. The likely later home is a drawer gathering the three yellow
+     tabs, with share in it.
+   - **Paste or scan accepting `/s/web` is left for when paste or scan is built.** The app
+     has neither; step 7 only takes links from the operating system, and those refuse
+     `/s/web`.
+   - **"Open in the browser" hands over the link's own query, unchanged**, at `/s/web`, not
+     the canonical rewrite, so the logs count what the link said.
+   - **The dialogs' design, settled 2026-11-17 on the design canvas**, page "App link
+     dialogs": buttons pink with a dark border and dark text (white on the app's pink is
+     1.4:1); text of 21 px and more and buttons at least 56 px tall, for the app's many
+     older users; and each dialog shows the setup in full, its name, four facts and the
+     twelve degrees as the legend draws them, beside the choices or the QR code.
+     The app turns off the phone's own text size, `allowFontScaling={false}`, and the
+     dialogs follow it; respecting it app-wide is a bigger job, planned since 2026-11-29 in
+     the roadmap's "App menus and readability".
+   - **The privacy notice is linked, as step 5 asked**, 2026-11-27: "Links open
+     harpguru.com · Privacy notice" at the foot of both dialogs, and a "Privacy" link
+     beside the "Deliberately simple" note on `/t/` and `/s/` and beside an embed's
+     attribution. The widget's next deploy, on the merge, puts it on the pages.
+   - **A harp face that takes a link is switched to Explore**, since a quiz would hide the
+     setup, and any cell taps still waiting to be applied are dropped.
+   - `expo config --type introspect` shows the generated entitlement,
+     `applinks:harpguru.com`, and one `VIEW` filter with `android:autoVerify="true"` on
+     `https://harpguru.com` at `android:path="/s/"`. `MainActivity` is `singleTask`, so a
+     link arriving while the app runs reaches the `url` listener.
+
+   **The device test, 2026-11-29**, by the user, on an Android phone and an iPhone, each
+   with a `test-build.yml` build of the branch at v18.6.0, which carries the larger dialogs
+   and the privacy links. Links were tapped from a note or a message, since neither platform
+   opens an app for a URL typed into the browser's address bar. All passed on both:
+   - `https://harpguru.com/s/?t=major-diatonic&k=C&p=2&s=blues` opens the app and the picker;
+   - the same query at `/s/web` stays in the browser;
+   - a QR code of the `/s/` link, scanned with the phone's camera, opens the app and the
+     picker;
+   - the picker and the share sheet fit and read well;
+   - "Privacy notice" in either dialog opens `https://harpguru.com/privacy` in the browser.
+
+   An earlier, informal Android test on 2026-11-13 also covered a link shared from the app
+   to WhatsApp and opened from there, with the app closed and with it open, into either
+   harp face and into the browser.
+
+   - **A link without the slash, `/s?…`, behaves differently on each platform, and both are
+     fine.** On Android it lands in the browser, through CloudFront's redirect to `/s/?…`. On
+     an iPhone it opens the app and the picker. The likely reason is that iOS compares the
+     path with its trailing slash removed, so `/s` matches the AASA's exact path `/s/`; not
+     checked against Apple's documentation. `readSetupUrl` accepts the path without the
+     slash, so the picker shows the right setup. Only a hand-typed link can lack the slash,
+     so nothing was changed for it.
+   - **The first iOS test build failed to sign**, 2026-11-28: the App Store provisioning
+     profile lacked the Associated Domains entitlement, and a CI build can't make a new one.
+     The user regenerated the certificate and profile with `eas credentials`, signed in to
+     Apple; they expire on 2027-11-28. `docs/release-pipeline.md`, "iOS signing: what CI
+     can't do", has the steps.
+
+   What's left: merging `178-app-deep-links` to `master` tags v18.6.0, builds and submits
+   it to open testing, and redeploys the widget with its privacy links. Then
+   harpguru-cloud can record that deep links work end to end. **That completes Phase B.**
+   What follows, and in what order, is in the roadmap's "After Phase B: the order, settled
+   2026-11-29".
+
+Also open: **a copied `/s/web` address never opens the app.** After "open in the browser"
+the page's address stays at `/s/web`, so a teacher who copies it from the address bar shares
+a link that opens in the browser for everyone. A fix would be on the widget's side, such as
+writing `/s/` when the address is corrected. Not decided.
 
 Also open: **Harmonic minor's draw 6 and 10** want checking against the maker's layout
 before it gets a page; a fix there is a `harpparts` change, and reaches the app too.
@@ -425,9 +495,11 @@ opens the same parameters at `https://harpguru.com/s/web?<params>`.
   is given, so `/s/?<anything>` opens the app and `/s/web?<anything>` does not. Ship it
   before, or with, the app release that adds `associatedDomains`; until then nothing claims
   the links. *Shipped 2026-11-11, before the app; see "Where Phase B stands".*
-- **A hand-typed `/s?…` is redirected by CloudFront to `/s/?…`.** Neither platform opens an
-  app from a redirect, so that link opens in the browser, which is the safe failure. The app
-  and the widget only ever write `/s/?`.
+- **A hand-typed `/s?…` is redirected by CloudFront to `/s/?…`.** The app and the widget only
+  ever write `/s/?`. *Corrected by the device test on 2026-11-29:* this was expected to open
+  in the browser on both platforms, and does on Android, but an iPhone opens the app for it
+  before any request is made, apparently treating `/s` as `/s/`. Both are safe; see "Where
+  Phase B stands", item 4.
 
 ### Phase B: the URL format, decided 2026-11-09
 

@@ -1,65 +1,56 @@
-**Privacy Policy**
+**Privacy Policy for the Harp Guru app**
 
-Joseph Sinfield built the Harp Guru app as a Commercial app. This SERVICE is provided by Joseph Sinfield and is intended for use as is.
+Harp Guru is made by Joseph Sinfield, who is responsible for this policy. It covers the Harp
+Guru app for iPhone, iPad and Android. The website, harpguru.com, has its own notice, at
+[harpguru.com/privacy](https://harpguru.com/privacy).
 
-This page is used to inform visitors regarding my policies with the collection, use, and disclosure of Personal Information if anyone decided to use my Service.
+**The app collects nothing about you**
 
-If you choose to use my Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that I collect is used for providing and improving the Service. I will not use or share your information with anyone except as described in this Privacy Policy.
+- The app has no account, no sign-in, no analytics, no advertising and no tracking.
+- It doesn't send anything about you or how you use it to us or to anyone else. It works with no
+  network connection at all.
+- What you choose in the app, such as tunings, keys, positions and scales, stays on your device.
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which is accessible at Harp Guru unless otherwise defined in this Privacy Policy.
+**Sharing a setup**
 
-**Information Collection and Use**
+When you share a harp face, the app writes a harpguru.com link describing the setup, such as
+its tuning, key, position and the notes you've lit, and draws a QR code of it. It does this on
+your device. "Share link" hands the link to your phone's own share sheet, so you choose where it
+goes. The link contains the setup and nothing about you.
 
-For a better experience, while using our Service, I may require you to provide us with certain personally identifiable information. The information that I request will be retained on your device and is not collected by me in any way.
+**Opening a setup link**
 
-The app does use third party services that may collect information used to identify you.
+When you open a harpguru.com setup link that someone shared, the app reads the setup from the
+link, on your device, and asks where to open it. If you choose to open it in your browser, or tap
+"Privacy notice", your browser visits harpguru.com. What the website records about a visit is
+described in its own notice, at [harpguru.com/privacy](https://harpguru.com/privacy).
 
-Link to privacy policy of third party service providers used by the app
+The app doesn't use your camera. If you scan a QR code, your phone's own camera app does that.
 
-- [Google Play Services](https://www.google.com/policies/privacy/)
-- [Expo](https://expo.io/privacy)
+**Apple and Google**
 
-**Log Data**
+You get the app from the App Store or Google Play, and they handle your download and any
+payment under their own privacy policies:
 
-I want to inform you that whenever you use my Service, in a case of an error in the app I collect data and information (through third party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol (“IP”) address, device name, operating system version, the configuration of the app when utilizing my Service, the time and date of your use of the Service, and other statistics.
+- [Apple's privacy policy](https://www.apple.com/legal/privacy/)
+- [Google's privacy policy](https://policies.google.com/privacy)
 
-**Cookies**
+If you've allowed your phone to share crash or usage information with app developers, Apple or
+Google may pass on anonymous reports about the app crashing. These don't identify you, and the
+app itself sends none.
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory.
+**Children**
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+The app collects no information from anyone, including children.
 
-**Service Providers**
+**Changes to this policy**
 
-I may employ third-party companies and individuals due to the following reasons:
+If the app changes what it does with information, this policy will be updated first, and the date
+below will change.
 
-- To facilitate our Service;
-- To provide the Service on our behalf;
-- To perform Service-related services; or
-- To assist us in analyzing how our Service is used.
+This policy is effective from 29 November 2026.
 
-I want to inform users of this Service that these third parties have access to your Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
+**Contact**
 
-**Security**
-
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
-
-**Links to Other Sites**
-
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
-
-**Children’s Privacy**
-
-These Services do not address anyone under the age of 13. I do not knowingly collect personally identifiable information from children under 13\. In the case I discover that a child under 13 has provided me with personal information, I immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact me so that I will be able to do necessary actions.
-
-**Changes to This Privacy Policy**
-
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page.
-
-This policy is effective as of 2020-08-21
-
-**Contact Us**
-
-If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at joseph.sinfield@yahoo.com.
-
-This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated by [App Privacy Policy Generator](https://app-privacy-policy-generator.firebaseapp.com/)
+If you have any questions about this policy, contact
+[contact@harpguru.com](mailto:contact@harpguru.com).
