@@ -60,7 +60,7 @@ External resources:
 2026-11-29: that sent it to Play's beta track and submitted it for Apple's Beta App Review.
 It reaches everyone once promoted to production, item 1 of "After Phase B". What comes next, and in what order, is under "After Phase B: the order, settled
 2026-11-29". **In progress, 2026-11-29: item 2, the 16 KB warning**, on `178-16kb-pages`, cut
-as v18.7.0 and waiting on a test build; its "Where it stands" says what's left. R8 follows. The status tables in
+as v18.7.0 and waiting on test builds; its "Where it stands" says what's left. R8 follows it. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -510,14 +510,17 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 
 1. **Promote v18.6.0 to production in both stores.** The merge reaches open testers only;
    until the production release carries it, almost nobody can make a setup link. The user's
-   step, in the stores' consoles.
+   step, in the stores' consoles. *2026-11-29: promoting 18.6.0 brings the share button but
+   not the 16 KB fix, since Android 18.6.0 carries the library item 2 removes. Whether to
+   promote 18.6.0 now or wait for 18.7.0 is the user's call: ask, and record the answer.*
 2. **Android's 16 KB memory pages. Next, now that v18.6.0 is merged.** The Play Console
    warns that the app may crash on devices with 16 KB memory pages. Google Play requires apps
    targeting Android 15 and later to support them. The user's reading on 2026-11-29 was that
    the deadline is a month or two away; unverified, and a recollection that the requirement
    took effect in late 2025 suggests it may already apply. If it does, Play accepting
    v18.5.0's and v18.6.0's uploads is some evidence that those bundles comply, and the
-   warning is about something older. Its own PR, branch `178-16kb-pages` or similar. How to
+   warning is about something older. (*Superseded 2026-11-29: the deadline is 2027-02-01,
+   so Play accepting those uploads says nothing. See the findings.*) Its own PR, branch `178-16kb-pages` or similar. How to
    start:
    1. **Ask the user first.** The Console is theirs; a session here can't see it.
       - The warning's exact text: where it appears, the release it names and its
@@ -556,10 +559,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       4 KB. The Play Console's App bundle explorer may also show this per bundle.
       *Since 2026-11-29 that check isn't enough* (the findings doc's "Android's 16 KB
       memory pages"). The Console says the app is aligned for 16 KB but that some libraries
-      were built with an older NDK. So also read each `.so`'s `.note.android.ident` note
-      (`readelf -n`), which records the NDK that built it, and check how the bundle packs
-      them with `bundletool dump config --bundle=<aab> | grep alignment`, which should print
-      `PAGE_ALIGNMENT_16K`.
+      were built with an older NDK. So also read each `.so`'s `.note.android.ident` note,
+      which records the NDK that built it, and check how the bundle packs them, which
+      `bundletool dump config` would print as `PAGE_ALIGNMENT_16K`. There's no Java here
+      for `bundletool`, so use the commands in the findings' "How to check an Android
+      bundle", which cover all of this.
    4. **If a library does fail,** it's a dependency to update or an Expo setting to change.
       Cut the next version first, then a test build and the same check. The rule in
       `docs/release-pipeline.md`, "The exception: a version that has been released", is
@@ -575,28 +579,38 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    and Jetpack Compose. The branch `178-16kb-pages` removes `expo-router`, and is cut as
    **v18.7.0** (the app's package at 11.2.0), so it is ready to merge once checked. The
    findings doc's "Android's 16 KB memory pages" has the evidence. What remains, in order:
-   1. **A test build of the branch**, Android only, as `docs/release-pipeline.md`, "Running
-      a test build", describes. The user runs it.
+   1. **A test build of the branch, on both platforms**, as `docs/release-pipeline.md`,
+      "Running a test build", describes. The user runs it. Removing `expo-router` drops
+      native modules from the iOS build too, and the merge sends 18.7.0 to Apple's review as
+      well, so iOS is tested alongside. The builds land in closed testing: Play's `internal`
+      track and internal TestFlight. The `.aab` is on the Android build's page on EAS.
    2. **Check its bundle.** The user copies the `.aab` in with `docker cp` (the container's
       ID is its `hostname`) to a path outside the repo. Unzip it into a new, empty directory
       and run the commands in the findings' "How to check an Android bundle". It passes if
       `libandroidx.graphics.path.so` is gone, no library is older than r27, every `LOAD`
-      alignment is `0x4000`, and the packing check prints `PAGE_ALIGNMENT_16K`. Check its
-      manifest says `com.jslog.harpguru` 18.7.0 first: on 2026-11-29 the first file
-      offered was another app's bundle.
-   3. **Use the build on a device**: open both harp faces, the menus, a quiz, the share
+      alignment is `0x4000`, and the packing check prints `16K`. `libc++_shared.so`'s
+      r27-beta1 counts as r27 here: it was in 18.6.0 too, and step 5 says when to look at it.
+      First, check the bundle's package and version name say `com.jslog.harpguru` 18.7.0: on
+      2026-11-29 the first file offered was another app's bundle. Note its version code too,
+      which is the number the Console uses. Record its `classes*.dex` sizes in the findings,
+      as R8's baseline, beside 18.6.0's.
+   3. **Use both builds on a device**, an Android phone and an iPhone: open both harp faces, the menus, a quiz, the share
       sheet and its QR code, and a `/s/` link into the app. A removed dependency can only
       fail at run time.
-   4. **Record the result** in the findings section, dated. Then the user opens the PR and
-      merges it, which releases v18.7.0 to Play's beta track and Apple's review.
-   5. **Promote 18.7.0 to production** (item 1's step, for the newer version), and ask the
+   4. **Record the result** in the findings section, dated, and bump the learning
+      companion's cache stamp again, as `CLAUDE.md` says, giving the owner the new opening
+      URL. Then the user opens the PR and merges it, which releases v18.7.0 to Play's beta
+      track and Apple's review.
+   5. **Promote 18.7.0 to production** in both stores (item 1's step, for the newer
+      version, which overtakes 18.6.0 whether or not that was promoted), and ask the
       user whether the Console's warning clears for its version code. If it doesn't, the
       next suspects are the r27 builds that aren't r27b: `libc++_shared.so` (r27-beta1)
       and `libzstd-kmp.so` (r27, from `com.squareup.zstd:zstd-kmp-okio`). Trace them as
       the findings traced `graphics-path`, through the bundle's `dependencies.pb`.
 
-   Then **R8**, its own PR: see "R8 and Play's DEX optimisation warning", below. Settled
-   2026-11-29 with the user that it doesn't ride in v18.7.0.
+   Then **R8**, its own PR, once v18.7.0 has merged: see "R8 and Play's DEX optimisation
+   warning", below. Settled 2026-11-29 with the user that it doesn't ride in v18.7.0.
+   Whether it comes before item 3 isn't settled: ask.
 3. **The creator tag.** Phase E planned "an optional creator tag in the URL" so a
    publisher's own links can be counted, but the request logs already record the whole
    query, and the URL format ignores unknown keys, so most of it can come now: the
@@ -639,8 +653,6 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 
 Smaller things to keep in view:
 
-- **Play's "DEX code optimisation is below our threshold"**: its own section below, "R8 and
-  Play's DEX optimisation warning".
 - The Console's two recommendations, not requirements: "deprecated APIs or parameters for
   edge-to-edge", whose source is unchecked, and "remove resizability and orientation
   restrictions", which is the deliberate `"orientation": "landscape"`. Neither is planned.
@@ -686,11 +698,17 @@ How to start, on a branch off `master` once v18.7.0 has merged, such as `178-r8`
    `docs/release-pipeline.md`, "Running a test build"), and use it on a device: both harp
    faces, every menu, a quiz, the share sheet and its QR code, and a `/s/` link into the
    app.
-5. **Check the bundle** as in the findings' "How to check an Android bundle". Expected,
-   unverified: the mapping file R8 writes rides in the bundle under
-   `BUNDLE-METADATA/com.android.tools.build.obfuscation/`, so Play can de-obfuscate crash
-   reports. The `classes*.dex` files should be smaller than 18.7.0's.
+5. **Check the bundle.** Its native libraries, as in the findings' "How to check an Android
+   bundle", to be sure nothing regressed. Then its code:
+   `unzip -l <aab> | grep -E 'base/dex/classes|obfuscation'`. Expected, unverified: the
+   `.dex` files are much smaller than the baseline in the findings (18.6.0's, and 18.7.0's
+   once item 2 records them), and a mapping file appears under
+   `BUNDLE-METADATA/com.android.tools.build.obfuscation/`, which Play uses to de-obfuscate
+   crash reports. 18.6.0's bundle has none.
 6. **Record it** in the findings, dated, and bump the learning companion's cache stamp.
+7. **What clears the warning isn't known**: whether a build with R8 on any track is enough,
+   or only one in production. Ask the user to watch Android vitals after the release and
+   after its promotion, and record which one cleared it.
 
 ### App menus and readability · unestimated · this repo
 

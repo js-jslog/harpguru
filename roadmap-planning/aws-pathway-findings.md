@@ -228,8 +228,8 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
   There's no Java here for `bundletool`, so the file was decoded as raw protobuf against
   `config.proto`'s field numbers.
 - **The NDK that built each library** is in its `.note.android.ident` note, read with
-  `readelf -n` (`objcopy` from this container's x86 binutils can't extract it from arm64
-  files, so use `readelf`). Both 64-bit ABIs agree: 18 libraries were built with r27b, from
+  `readelf -p .note.android.ident` (`objcopy` from this container's x86 binutils can't
+  extract it from arm64 files, so use `readelf`). Both 64-bit ABIs agree: 18 libraries were built with r27b, from
   React Native, Hermes, Fresco, Expo and the gesture, screens, Reanimated and worklets
   modules. `libc++_shared.so` was built with r27-beta1, and `libzstd-kmp.so` with r27. One
   library is older: **`libandroidx.graphics.path.so`, built with r25c**, from
@@ -245,6 +245,9 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
   for v17.0.0 is when it brought Compose in. Removing it on `178-16kb-pages` removes
   `@expo/ui` and `expo-glass-effect` too, and leaves no installed Expo module asking for
   Compose. React Native's screens and safe-area modules stay: the app lists them itself.
+- **R8's baseline: 18.6.0's code is four `.dex` files**, `base/dex/classes.dex` to
+  `classes4.dex`, of 13,548,352, 10,469,640, 10,409,588 and 6,019,692 bytes, about 40 MB, with
+  no obfuscation mapping in `BUNDLE-METADATA`.
 - **Not yet checked: that a build without `expo-router` drops `graphics-path`**, and that the
   warning then clears. The roadmap's item 2, "Where it stands", has the remaining steps.
 - **The Console's "View details" on the 16 KB notification opens Android vitals**, which
@@ -267,10 +270,12 @@ directory and run these from inside it:
 ```bash
 # which app and version this is: expect com.jslog.harpguru and the version being checked
 python3 -I -c "import json;c=json.load(open('base/assets/app.config'));print(c['android']['package'],c['version'],c['sdkVersion'])"
+# the version code, the number the Play Console shows
+python3 -I -c "import re;d=open('base/manifest/AndroidManifest.xml','rb').read();m=re.search(rb'versionCode\x1a(.)',d,re.S);print(d[m.end():m.end()+m.group(1)[0]].decode())"
 # alignment of every LOAD segment in the 64-bit libraries: expect only 0x4000
 for f in base/lib/{arm64-v8a,x86_64}/*.so; do readelf -lW $f | awk '/LOAD/{print $NF}'; done | sort | uniq -c
 # the NDK that built each library: expect r27 or newer
-for f in base/lib/arm64-v8a/*.so; do echo "$(readelf -p .note.android.ident $f | grep -oE 'r[0-9]+[a-z]?(-beta[0-9])?' | head -1) $f"; done | sort
+for f in base/lib/{arm64-v8a,x86_64}/*.so; do echo "$(readelf -p .note.android.ident $f | grep -oE 'r[0-9]+[a-z]?(-beta[0-9])?' | head -1) $f"; done | sort
 # how the bundle packs them: these bytes are optimizations.uncompress_native_libraries
 # { enabled: true, alignment: PAGE_ALIGNMENT_16K } in bundletool's config.proto
 python3 -I -c "print('16K' if bytes.fromhex('120408011002') in open('BundleConfig.pb','rb').read() else 'NOT 16K: decode BundleConfig.pb')"
