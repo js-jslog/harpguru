@@ -15,7 +15,8 @@ document says which one wins.
 ## How to use this document
 
 The expected pattern is that an agent takes **one phase** from the list below and produces
-a granular plan for it. Before doing that, read:
+a granular plan for it. Since Phase B, the next items in "After Phase B" are smaller than
+phases: each is its own PR, begun as its item says. Before doing that, read:
 
 1. This file, end to end. The decisions section matters more than the phase list — most
    plausible-looking proposals have already been considered and rejected for reasons that
@@ -23,6 +24,29 @@ a granular plan for it. Before doing that, read:
 2. [`aws-pathway-findings.md`](aws-pathway-findings.md) — verified technical facts, the
    domain vocabulary, the tuning data model, and the repo conventions that constrain any
    change made here. Anything dated there should be re-verified before being relied on.
+
+**Working rules, for any session in this repo.** They were in the Phase B handover, now
+history, and still hold:
+
+- Work on a branch off `master` named `178-<slug>`. Push it; **the user opens the PRs** and
+  merges them. Push normally: the pre-push hook runs the release check, `yarn lint`,
+  `yarn tsc` and `yarn test`, and must pass. Never `--no-verify`.
+- **No AI attribution** in commits or PRs.
+- **No account IDs, portal URLs or email addresses** in either repo. This repo is public.
+- **No AWS credentials or AWS tooling in this repo.** AWS changes are `harpguru-cloud`'s,
+  made by its own agent, through the user. `harpguru-cloud` is public: clone it read-only to
+  read it. Its findings come back here, to the findings doc, on a branch off `master`.
+- **There is no `gh` here.** GitHub's public API answers through `curl`, such as
+  `api.github.com/repos/js-jslog/harpguru/actions/runs` for workflow results. EAS builds, the
+  stores' consoles and Apple sign-ins are the user's.
+- **Record what you find in the findings doc**, dated, as you go: a new section goes at the
+  top of "Verified findings", newest first. Changing a file the learning companion reads
+  means bumping its cache stamp in the same PR: see `CLAUDE.md`.
+- **CHANGELOGs:** a change to a package or app adds an entry under that package's
+  Unreleased heading, with its `MAJOR:` or `MINOR:` marker, as the work happens; the
+  findings' "Repo conventions" says why. A PR that only changes docs needs none.
+- **Commit messages** state what changed as a plain sentence, with no type prefix, and a
+  body saying why; the git log shows the style.
 
 External resources:
 
@@ -32,9 +56,9 @@ External resources:
 - Container conventions: <https://github.com/js-jslog/devcontainer-aws-base>, particularly
   its `docs/aws-conventions.md`
 
-**Status: Phases A and B are complete.** Phase B's last step is the app's v18.6.0, which the
-merge to `master` releases to open testers; it reaches everyone once promoted to production,
-item 1 below. What comes next, and in what order, is under "After Phase B: the order, settled
+**Status: Phases A and B are complete.** Phase B's last step is the app's v18.6.0, merged on
+2026-11-29: that sent it to Play's beta track and submitted it for Apple's Beta App Review.
+It reaches everyone once promoted to production, item 1 of "After Phase B". What comes next, and in what order, is under "After Phase B: the order, settled
 2026-11-29". The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
@@ -443,15 +467,18 @@ In this repo (a new `apps/` workspace — see "Where the new code goes"):
   change?"), and each page declares the bare `/t/<tuning>` as
   its canonical URL. `/s/` and `/e/` are kept out of the index.
 - **A share button in the app**: it builds the `/s/` URL for the setup on screen and draws
-  its QR code on the device. No network, no account, no write.
+  its QR code on the device. No network, no account, no write. *Built in step 7, opened from the
+  scales menu's third page; device-tested 2026-11-29. See "Where Phase B stands".*
 - **Deep-link configuration** (`associatedDomains`, intent filters) and **opening a link,
   app first**: when the app is installed, a `/s/` link opens it, and the app asks where the
   setup goes — harp face 1, harp face 2, or open in the browser. A lesson of several setups
   may work better as browser tabs; the user with the app must never be worse off than the
   one without. "Open in the browser" re-opens the URL with a marker the link rules exclude.
+  *Built in step 7, with the picker listing any number of harp faces; device-tested
+  2026-11-29.*
 - **The app validates every incoming URL.** Anyone's QR code now drives the app's state; a
   malformed or hostile link is refused cleanly, and never crashes the app or corrupts a harp
-  face.
+  face. *Built in step 7: every link is read with `readSetupUrl`.*
 
 In `harpguru-cloud`:
 
@@ -483,17 +510,57 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 1. **Promote v18.6.0 to production in both stores.** The merge reaches open testers only;
    until the production release carries it, almost nobody can make a setup link. The user's
    step, in the stores' consoles.
-2. **Android's 16 KB memory pages.** The Play Console warns that the app may crash on devices
-   with 16 KB pages. Google Play requires apps targeting Android 15 and later to support
-   them, and the user's reading is that the deadline is a month or two away; check it in the
-   Console. Expo 57 and React Native 0.86 should build compatibly, so first find what the
-   warning names: an older release still on a track, which 18.6.0 replacing it clears, or a
-   dependency's native library, which needs updating. An old bundle on the production track
-   is only cleared by promoting a compliant release there (item 1): the merge alone reaches
-   the beta track. To check a build rather than take the warning's word, the Play Console's
-   App bundle explorer lists each bundle's native libraries and their alignment. Any fix
-   after v18.6.0 is out needs the next version cut first (`docs/release-pipeline.md`, "The
-   exception: a version that has been released"). Immediately after v18.6.0 merges.
+2. **Android's 16 KB memory pages. Next, now that v18.6.0 is merged.** The Play Console
+   warns that the app may crash on devices with 16 KB memory pages. Google Play requires apps
+   targeting Android 15 and later to support them. The user's reading on 2026-11-29 was that
+   the deadline is a month or two away; unverified, and a recollection that the requirement
+   took effect in late 2025 suggests it may already apply. If it does, Play accepting
+   v18.5.0's and v18.6.0's uploads is some evidence that those bundles comply, and the
+   warning is about something older. Its own PR, branch `178-16kb-pages` or similar. How to
+   start:
+   1. **Ask the user first.** The Console is theirs; a session here can't see it.
+      - The warning's exact text: where it appears, the release it names and its
+        **version code** (Play names version codes, which EAS owns, not version names; see
+        `docs/release-pipeline.md`, "Build identity is not release version"), the track
+        it's on, any library it names, and the deadline.
+      - What is on the production track now, by version and version code, and whether item
+        1's promotion has happened.
+      - Whether EAS's Android build of 18.6.0 succeeded and Play accepted it on `beta`: the
+        findings record only the workflow runs, not the builds.
+   2. **What the warning names decides the cause.** Every release from v17.0.0 (2026-09-01)
+      to v18.6.0 has the same native stack, Expo 57 and React Native 0.86, and a
+      byte-identical `yarn.lock` (checked 2026-11-29). So:
+      - **If it names v16.x or older** (v16.0.0 was Expo 54 and React Native 0.81), the
+        cause is that old bundle on a track, and it clears when a compliant release is
+        promoted there (item 1). The merge alone only reaches the beta track.
+      - **If it names any 17.x or 18.x**, 18.6.0 almost certainly has the same problem, and
+        promoting it clears nothing: check a build (step 3) and fix (step 4).
+
+      Expo 57 and React Native 0.86 are expected to build 16 KB-compatible, from memory
+      rather than checked, and no native library is prebuilt in `node_modules` (checked
+      2026-11-29: `find node_modules -name '*.so'` finds none, and the prebuilt `.aar`
+      files in Expo modules' local Maven repositories hold none either). Native code is
+      compiled in the EAS build, or comes from React Native's and Hermes's published Maven
+      packages, which is where a 17.x or 18.x problem would be.
+   3. **To check a build, not take the warning's word:** ask the user to download the
+      Android bundle (`.aab`) of **the release build**, the one from the merge commit
+      `caea1d5c` that went to `beta` (branch test builds carry 18.6.0 too), from its build
+      page on EAS, and put it in the container at a path they name, outside the repo (a
+      session here has no EAS access). Unzip it into a new, empty directory. Unzip it: in an `.aab` the native
+      libraries are under `base/lib/<abi>/`, not `lib/<abi>/` as in an APK, so a search of
+      the APK path finds nothing and looks like a pass. For each `.so` under
+      `base/lib/arm64-v8a/` and `base/lib/x86_64/`, the 64-bit ABIs the requirement covers,
+      read its program headers with `readelf -lW` (installed in this container): every
+      `LOAD` segment's alignment should be `0x4000` (16 KB) or more, where `0x1000` means
+      4 KB. The Play Console's App bundle explorer may also show this per bundle.
+   4. **If a library does fail,** it's a dependency to update or an Expo setting to change.
+      Cut the next version first, then a test build and the same check. The rule in
+      `docs/release-pipeline.md`, "The exception: a version that has been released", is
+      Apple's, so an Android-only test build wouldn't hit it, but a changed native
+      dependency ships to both platforms, and cutting early costs nothing.
+   5. **Record what was found**, and the date, as a new section of the findings doc, even if
+      the answer is "nothing to change". The findings doc is a learning-companion source, so
+      the same PR bumps its cache stamp, as `CLAUDE.md` says.
 3. **The creator tag.** Phase E planned "an optional creator tag in the URL" so a
    publisher's own links can be counted, but the request logs already record the whole
    query, and the URL format ignores unknown keys, so most of it can come now: the
@@ -523,11 +590,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    release and deploy pipelines sign in to everything (GitHub secrets and environments,
    OIDC from this side, iOS signing, Play App Signing); deep links from the app's side; the
    widget's deploy workflow; the setup URL as a permanent contract; and release mechanics.
-   *Drafted by harpguru-cloud on 2026-11-29 as `178-learning-companion`, built on
-   `178-app-deep-links`*: `docs/learning/` (the tutor's prompt and its syllabus), the
+   *Built: drafted by harpguru-cloud on 2026-11-29 as `178-learning-companion` (#189)*: `docs/learning/` (the tutor's prompt and its syllabus), the
    `refresh-learning` skill that maintains them, and a `CLAUDE.md` rule that a PR changing a
-   file the tutor reads bumps its cache stamp. Review it, and merge it after
-   `178-app-deep-links`, whose files it teaches from.
+   file the tutor reads bumps its cache stamp.
 5. **Phase D's first half, then Phase C.** *Proposed 2026-11-29, not yet decided*: split
    Phase D (below), do its log-counting half before Phase C, so the monthly report exists
    when the numbers do, and the app telemetry later. Until the owner decides, ask which comes

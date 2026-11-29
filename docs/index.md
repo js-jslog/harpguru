@@ -14,6 +14,7 @@ For details on the API's and what to expect when _using_ the packages, please vi
 Where the project is going and why, for work that extends the product rather than maintains it. Read the roadmap end to end before planning any phase of it; the decisions it records are easier to re-derive badly than to find.
 
 - [ The AWS pathway ](../roadmap-planning/index.md)
+- [ Learning companion ](learning/README.md): the owner's tutor prompt and syllabus for this repo's side of the pathway. A change to a file it lists as a source bumps its cache stamp; see `.claude/skills/refresh-learning`.
 
 # User documentation
 
