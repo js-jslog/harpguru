@@ -14,13 +14,13 @@ step 7, was built on `178-app-deep-links`: the share sheet with its link and QR 
 `associatedDomains` entitlement and the Android intent filter, the picker that opens an
 incoming `/s/` link, and the links to `/privacy`. Test builds of it at v18.6.0 were
 **device-tested on both platforms on 2026-11-29**, and deep links work end to end. It was
-**merged and released the same day**: #186 merged it to `master`, `release.yml` tagged v18.6.0
-and sent it to open testing, and the widget was redeployed with its privacy links. The
-findings' "Where Phase B stands" (item 4) records each workflow's run. It is **not yet in
-production**: promoting it there is the owner's step in each store, after Apple's Beta App
-Review, and no source records it yet, so say so rather than assuming. That completes Phase B;
-what comes next is planned in the roadmap's "After Phase B: the order, settled 2026-11-29",
-and none of it is built.
+**merged the same day, as #186**: the merge tagged v18.6.0, queued its builds for open
+testing, set off the iOS build's submission for Beta App Review, and redeployed the widget
+with its privacy links. The findings' "Where Phase B stands" (item 4) records the merge and
+the three workflows it ran. Whether Apple approved the build, and whether v18.6.0 has reached
+either store's production track, is the owner's to say: no source records it. That completes
+Phase B. What comes next is planned in the roadmap's "After Phase B: the order, settled
+2026-11-29", and none of it is built yet.
 
 **Priority now: topic 3**, the links that open the app, which is the newest must-own topic and
 the one the device test has just proved. Then topic 2, how the pipelines sign in, since the
