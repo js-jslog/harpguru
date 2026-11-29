@@ -32,8 +32,10 @@ External resources:
 - Container conventions: <https://github.com/js-jslog/devcontainer-aws-base>, particularly
   its `docs/aws-conventions.md`
 
-**Status: Phases A and B have shipped**, Phase B's last step with the app's v18.6.0. What
-comes next, and in what order, is under "After Phase B: the order, settled 2026-11-29". The status tables in
+**Status: Phases A and B are complete.** Phase B's last step is the app's v18.6.0, which the
+merge to `master` releases to open testers; it reaches everyone once promoted to production,
+item 1 below. What comes next, and in what order, is under "After Phase B: the order, settled
+2026-11-29". The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -46,7 +48,8 @@ go stale here.
 
 Harp Guru is a harmonica learning tool: a visual harp face showing which scale degree or
 pitch each hole interaction produces, across 51 tunings, 12 keys, 12 pozitions and 23
-scales, with an explore mode and a quiz mode. It is at v18.4.0, in the App Store and Play
+scales, with an explore mode and a quiz mode. It was at v18.4.0 when this was written (v18.6.0 adds
+setup links), in the App Store and Play
 Store, paid, with a supporting YouTube channel.
 
 It has **no backend of any kind** — no accounts, no telemetry, no server state.
@@ -229,6 +232,7 @@ harp face as one composed component.** The evidence is in the findings doc; the 
 | A — Ground the domain    | the browser spike                                           | everything else                                   |
 | B — The public harpface  | widget, tuning pages, share button, deep-link config        | CloudFront routing, deploy role, request logs     |
 | Restyle — the harp face  | bend cells and the brass comb, in the widget and the app    | —                                                 |
+| App menus and readability | the drawer, text size, the efficiency review               | —                                                 |
 | C — The tuning workbench | creator UI, `TuningIds` widening                            | API, DynamoDB, schema, validation, Step Functions |
 | D — Demand signal        | telemetry emission in the app                               | ingestion, Athena, reporting                      |
 | E — Verified publishers  | —                                                           | Cognito, publisher console                        |
@@ -484,7 +488,12 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    them, and the user's reading is that the deadline is a month or two away; check it in the
    Console. Expo 57 and React Native 0.86 should build compatibly, so first find what the
    warning names: an older release still on a track, which 18.6.0 replacing it clears, or a
-   dependency's native library, which needs updating. Immediately after v18.6.0 merges.
+   dependency's native library, which needs updating. An old bundle on the production track
+   is only cleared by promoting a compliant release there (item 1): the merge alone reaches
+   the beta track. To check a build rather than take the warning's word, the Play Console's
+   App bundle explorer lists each bundle's native libraries and their alignment. Any fix
+   after v18.6.0 is out needs the next version cut first (`docs/release-pipeline.md`, "The
+   exception: a version that has been released"). Immediately after v18.6.0 merges.
 3. **The creator tag.** Phase E planned "an optional creator tag in the URL" so a
    publisher's own links can be counted, but the request logs already record the whole
    query, and the URL format ignores unknown keys, so most of it can come now: the
@@ -494,7 +503,20 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    - whether the pages keep it when they correct the address, since today they drop it,
      and a link copied from the address bar would lose it;
    - whether the app gets a way to add it to the links it shares, since the share button
-     writes canonical links and a partner would otherwise add it by hand.
+     writes canonical links and a partner would otherwise add it by hand;
+   - what a tag's value may be, and who gives it out: free text lets anyone use a partner's
+     tag, the provenance problem Phase E's verified publishers solve, so a first version may
+     only need to be good enough for counting, with keys read case-insensitively and the
+     whole query under its 1,000-character limit;
+   - where the reserved key is written down: both the findings' "Phase B: the URL format"
+     table and the header comment in `packages/harpstrata/src/setup-url/setup-url.ts`;
+   - whether `/t/` keeps it as well as `/s/` and `/e/`, and whether `Setup` carries it, so a
+     tagged link opened into a harp face and shared again keeps its tag (today the browser
+     hand-off keeps it, since it passes the query unchanged, and re-sharing drops it);
+   - **the privacy policy**: if the app adds a tag, a shared link carries something about
+     whoever shared it, and the app keeps a setting for the first time. The app's policy says
+     "The link contains the setup and nothing about you" and that nothing is kept, so update
+     it, and check harpguru.com's notice, before that ships.
    Then share a tagged link with Ronnie, per "Partner strategy".
 4. **Learning resources in this repo.** On harpguru-cloud's advice, the material on what
    this repo built goes here rather than into harpguru-cloud's `docs/learning`: how the
@@ -508,9 +530,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    `178-app-deep-links`, whose files it teaches from.
 5. **Phase D's first half, then Phase C.** *Proposed 2026-11-29, not yet decided*: split
    Phase D (below), do its log-counting half before Phase C, so the monthly report exists
-   when the numbers do, and the app telemetry later.
+   when the numbers do, and the app telemetry later. Until the owner decides, ask which comes
+   next rather than assuming either.
 6. **App menus and readability** (below), when it fits; it needs no AWS work, so it can
-   fill a week when AWS work is blocked.
+   fill a week when AWS work is blocked. **Restyle** stays unscheduled, as its section says,
+   and is tried in the widget first.
 
 Smaller things to keep in view:
 
@@ -611,7 +635,9 @@ it needs none, a privacy-label change, and Firehose. D1 would come before Phase 
 - **A privacy notice for harpguru.com, which shouldn't wait for the rest of this phase.**
   *Done 2026-11-27, ahead of the phase: `https://harpguru.com/privacy`, and the logs no longer
   record IP addresses. See the findings doc's "Phase B step 5". The ICO's fee self-assessment
-  said no fee is due while nothing earns money: retake it before the affiliate links.*
+  said no fee is due while nothing earns money: retake it before the affiliate links. What
+  follows is the bullet as raised, kept for its reasoning: the logs no longer hold IP
+  addresses, cookies were never in them (left out at step 3), and the notice is published.*
   Raised 2026-11-17. The CloudFront request logs (Phase B step 3) have recorded every page
   view since the first widget deploy on 2026-11-11, each with the viewer's IP address, user
   agent and full URL, and they are kept for 90 days. An IP address is personal data under
