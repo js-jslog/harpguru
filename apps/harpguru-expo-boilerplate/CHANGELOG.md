@@ -15,6 +15,16 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.6.0...master) - yyyy-mm-dd
 
+### Removed
+
+- MINOR: `expo-router`, left over from the Expo starter template and never
+  imported. Under Expo 57 it depends on `@expo/ui`, which brings Jetpack
+  Compose and `androidx.graphics:graphics-path:1.0.1` into the Android
+  build. That library's native code was built with NDK r25c, the only one in
+  the bundle older than r27, and the likely cause of the Play Console's
+  warning that some libraries "were compiled using an older Android NDK
+  version that can still cause crashes" on 16 KB devices
+
 ## [v11.1.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0) - 2026-11-29
 
 ### Added

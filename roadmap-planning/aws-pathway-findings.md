@@ -220,6 +220,31 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
   `bundletool dump config --bundle=<aab> | grep alignment` should print `PAGE_ALIGNMENT_16K`;
   `PAGE_ALIGNMENT_4K` means the APKs Play builds from the bundle hold 4 KB-aligned libraries,
   whatever the libraries themselves say. From the same guide.
+- **18.6.0's release bundle, checked 2026-11-29**: `com.jslog.harpguru` 18.6.0, version code
+  45, Expo SDK 57, target SDK 36, downloaded by the user from EAS. Both of Google's tests pass.
+  Every `.so` under `base/lib/arm64-v8a/` and `base/lib/x86_64/` has `LOAD` alignment
+  `0x4000`. `BundleConfig.pb` has `uncompress_native_libraries` on, with alignment `2`, which
+  is `PAGE_ALIGNMENT_16K` in bundletool's `config.proto` (it was written by bundletool 1.18.1).
+  There's no Java here for `bundletool`, so the file was decoded as raw protobuf against
+  `config.proto`'s field numbers.
+- **The NDK that built each library** is in its `.note.android.ident` note, read with
+  `readelf -n` (`objcopy` from this container's x86 binutils can't extract it from arm64
+  files, so use `readelf`). Both 64-bit ABIs agree: 18 libraries were built with r27b, from
+  React Native, Hermes, Fresco, Expo and the gesture, screens, Reanimated and worklets
+  modules. `libc++_shared.so` was built with r27-beta1, and `libzstd-kmp.so` with r27. One
+  library is older: **`libandroidx.graphics.path.so`, built with r25c**, from
+  `androidx.graphics:graphics-path:1.0.1`. r27 is the first NDK with 16 KB support, so this
+  is the likely subject of the warning, but Play doesn't name it, and Google doesn't say
+  which NDK version Play treats as old.
+- **It comes from a dependency the app never uses.** The bundle's
+  `BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb` lists 189 Maven
+  libraries. `graphics-path` arrives through Jetpack Compose (`ui-graphics` 1.11.0-beta02),
+  which `@expo/ui` 57 asks for, and `@expo/ui` is a dependency of `expo-router` 57. The app
+  lists `expo-router` because the Expo starter template did in July 2024, and nothing has
+  ever imported it. At v16.0.0 it was `expo-router` 6, under Expo 54, so the Expo 57 upgrade
+  for v17.0.0 is when it brought Compose in. Removing it on `178-16kb-pages` removes
+  `@expo/ui` and `expo-glass-effect` too, and leaves no installed Expo module asking for
+  Compose. React Native's screens and safe-area modules stay: the app lists them itself.
 - **The Console's "View details" on the 16 KB notification opens Android vitals**, which
   shows a different issue: "DEX code optimisation is below our threshold", with
   obfuscation at 1%, against bundle 38. "Percentages under 25% in any category of your app may

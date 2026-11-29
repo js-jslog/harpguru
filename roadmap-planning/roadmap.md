@@ -567,6 +567,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    5. **Record what was found**, and the date, as a new section of the findings doc, even if
       the answer is "nothing to change". The findings doc is a learning-companion source, so
       the same PR bumps its cache stamp, as `CLAUDE.md` says.
+
+   *Found 2026-11-29, on `178-16kb-pages`*: 18.6.0's bundle is aligned for 16 KB. One
+   library, `androidx.graphics:graphics-path`, was built with NDK r25c. It came from
+   `expo-router`, never used, through `@expo/ui` and Jetpack Compose, so the branch removes
+   `expo-router`. What remains is step 4's test build and check, then the release.
 3. **The creator tag.** Phase E planned "an optional creator tag in the URL" so a
    publisher's own links can be counted, but the request logs already record the whole
    query, and the URL format ignores unknown keys, so most of it can come now: the
