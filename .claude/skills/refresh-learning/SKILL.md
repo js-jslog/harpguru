@@ -17,8 +17,10 @@ description: Refresh docs/learning/ so the owner's mobile tutor agent teaches fr
 
 The same arrangement runs in `harpguru-cloud`, for the AWS side, with its own tutor. It was
 built there first, and everything below about the tutor's fetch tool was found there. The two
-tutors are separate: this one covers this repo's side of the AWS pathway, and names a
-`harpguru-cloud` file as a source only where this repo meets it.
+tutors are separate: this one covers this repo's side of the AWS pathway, and **reads only
+this repo's files**. Keep it that way: a source in the other repo would go stale whenever that
+repo changed it, with nothing here to bump the stamp. Where a fact from `harpguru-cloud`
+matters, the findings doc here records it.
 
 Facts the tutor's fetch tool imposes, which the README's design depends on:
 
@@ -46,7 +48,7 @@ Facts the tutor's fetch tool imposes, which the README's design depends on:
 
 Facts about the sources:
 
-- **Every source is read from `master`**, this repo's and `harpguru-cloud`'s alike. Work here
+- **Every source is read from this repo's `master`.** Work here
   lands on `178-…` branches that the owner merges, so `master` is where it settles. Refresh
   after those branches merge, or write the refresh on a branch that merges after them, and say
   which in the hand-over.
@@ -67,7 +69,7 @@ Read both files before changing anything, so you keep their intent.
 
 1. **Find what changed.** Read "Where Phase B stands" in
    `roadmap-planning/aws-pathway-findings.md`, or whatever later section records where the
-   pathway stands, and the status table in `harpguru-cloud`'s `docs/plans/`. Compare them with
+   pathway stands. Compare it with
    the "As of" date in `docs/learning/syllabus.md`. Run `git log --since=<that date> --oneline`
    on `master` and read the new workflows, code and findings. Only work on `master`, or on the
    branch this refresh merges after, belongs. Planned or unbuilt work stays out; the syllabus's
@@ -102,8 +104,7 @@ Read both files before changing anything, so you keep their intent.
    must print nothing. Give the owner the new opening message in the hand-over.
 5. **Check the links and names.** Every URL must point at a file that exists on the branch it
    names: check this repo's paths with `git ls-files` (on the branch the refresh merges after,
-   if there is one), and `harpguru-cloud`'s on its `origin/master`, in a clone or through
-   GitHub's raw URLs. Every quoted name in the syllabus must be a heading, a bold item or the
+   if there is one). Every quoted name in the syllabus must be a heading, a bold item or the
    start of a bullet in the file it names, and the reference must say which. Check that each
    named section actually answers the questions that cite it. Report any that do not resolve.
 6. **Dry-run a session from the README, with a fresh agent.** You know what the files mean, so
@@ -113,7 +114,7 @@ Read both files before changing anything, so you keep their intent.
    this work and have it:
    - Role-play the tutor from the owner's one-line message ("Please read <README raw URL> and
      follow its instructions"), with each URL mapped to `git show <branch>:<path>`, dropping
-     its `?v=` query string, and `harpguru-cloud` URLs to its `origin/master`; any other URL
+     its `?v=` query string; any other URL
      counts as a failed fetch. Fetching a URL that did not arrive in the owner's message counts
      as a failure of the README, and is reported as such.
    - Play the paste exchange: each reply that hands over a batch is answered by the owner

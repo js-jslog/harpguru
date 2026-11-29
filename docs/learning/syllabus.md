@@ -16,8 +16,8 @@ incoming `/s/` link, and the links to `/privacy`. Test builds of it at v18.6.0 w
 **device-tested on both platforms on 2026-11-29**, and deep links work end to end. This
 material is built on top of that branch, so it can only reach `master` with it: if you are
 reading this, step 7 is merged. The findings' "Where Phase B stands" (item 4), written before
-the merge, still lists the merge as what's left, and `harpguru-cloud`'s status table may have
-no row for step 7 yet; both lag this file, and neither means your copy is stale. The merge runs
+the merge, still lists the merge as what's left; it lags this file, and that doesn't mean your copy is
+stale. The merge runs
 `release.yml`, which tags v18.6.0 and sends it to open testing, and redeploys the widget with
 its privacy links. Whether those builds succeeded, and whether Apple's Beta App Review passed,
 is not recorded in any source yet: say so rather than assuming.
@@ -29,8 +29,7 @@ iOS signing failure on 2026-11-28 showed one of its edges.
 Each topic gives its tier and why, what I should be able to answer, and its sources. The
 sources hold the facts; this file deliberately does not restate them. Sources are named by
 path, as listed in the README's sources, and a quoted name after a path is a heading, or a
-bold item or paragraph, inside that file. Two sources are in `harpguru-cloud`, and are named
-with that repo before the path. The tiers are defined in the README, and the tiering here is
+bold item or paragraph, inside that file. The tiers are defined in the README, and the tiering here is
 a proposal, to be argued with.
 
 ---
@@ -101,7 +100,7 @@ a proposal, to be argued with.
   `roadmap-planning/aws-pathway-findings.md` "Phase B step 2 deployed: the deploy role,
   2026-11-08", and "Phase B: the widget built, and checked under the live CSP, 2026-11-09"
   (its paragraph "Where Phase B stands, 2026-11-11", item 3, the bullet "The trust policy held
-  on its first real test"); `harpguru-cloud` `infra/lib/github-stack.ts`.
+  on its first real test").
 
 ### 3. Links that open the app, from the app's side
 
@@ -150,8 +149,7 @@ a proposal, to be argued with.
   the live CSP, 2026-11-09" (its paragraph "Where Phase B stands, 2026-11-11", item 4; item 3,
   the bullets that start "**`assetlinks.json` carries the fingerprint" and "**Devices read the
   AASA from Apple's CDN"; and the paragraph after item 4 that starts "Also open: **a copied
-  `/s/web` address"); `harpguru-cloud` `docs/plans/phase-b.md` "Status" and "Steps" (item 4,
-  and the last item under the paragraph "The first deploy, 2026-11-11").
+  `/s/web` address").
 
 ## Should understand
 
@@ -175,9 +173,7 @@ a proposal, to be argued with.
 - **Sources:** `docs/release-pipeline.md` "iOS signing: what CI can't do";
   `roadmap-planning/aws-pathway-findings.md` "Phase B: the widget built, and checked under the
   live CSP, 2026-11-09" (its paragraph "Where Phase B stands, 2026-11-11", item 3, the bullet
-  that starts "**`assetlinks.json` carries the fingerprint", and item 4, the bullet "The first iOS test build failed to sign");
-  `harpguru-cloud` `docs/plans/phase-b.md` "Steps" (the last item under the paragraph "The
-  first deploy, 2026-11-11"); `apps/harpguru-expo-boilerplate/app.json`.
+  that starts "**`assetlinks.json` carries the fingerprint", and item 4, the bullet "The first iOS test build failed to sign"); `apps/harpguru-expo-boilerplate/app.json`.
   No source yet explains Play App Signing beyond one sentence: say so rather than filling in.
 
 ### 5. The widget's build and deploy
