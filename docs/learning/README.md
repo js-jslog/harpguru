@@ -3,7 +3,7 @@
 *For humans:* this file is the tutor's entry point. Start a session by sending the tutor its
 raw URL, with this file's current cache stamp, and "Please read this and follow its
 instructions":
-`https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/learning/README.md?v=2026-11-29T2135Z`.
+`https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/learning/README.md?v=2026-11-29T2141Z`.
 The tutor replies with a block of links. Paste it back as your next message, unchanged, and
 repeat until it says the last batch is in; then the session starts.
 
@@ -44,43 +44,43 @@ the most your tool fetches in one turn.
 3. **When every link in the last batch has opened**, reply "Batch 2 of 2: K of K links opened.
    All batches are in.", then, in that same reply, the freshness check in "How a session runs",
    then any contradictions you found while reading, then ask whether I want the syllabus or a
-   particular topic. Until then, do not teach, summarise or analyse anything you have fetched,
-   beyond noting contradictions as you read.
+   particular topic. Until then, do not teach or summarise anything you have fetched; the
+   freshness check and the contradictions are the only analysis that reply holds.
 
 ### Batch 1 of 2
 
 ```
-https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/learning/syllabus.md?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/aws-pathway-findings.md?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/roadmap.md?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpstrata/src/setup-url/setup-url.ts?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpstrata/src/setup-url/setup-url.test.ts?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/phase-b-handover.md?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/release-pipeline.md?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/test-build.yml?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/beta-review.yml?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/deploy-widget.yml?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/release.yml?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/github-stack.ts?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/app.json?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.ts?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.test.tsx?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/open-incoming-setup-link/open-incoming-setup-link.tsx?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/open-setup-picker/open-setup-picker.tsx?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/share-sheet/share-sheet.tsx?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/utils/setup-from-state/setup-from-state.ts?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/utils/get-qr-runs/get-qr-runs.ts?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/plans/phase-b.md?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-widget/README.md?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-widget/scripts/lay-out-pages.ts?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/eas.json?v=2026-11-29T2135Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/scripts/check-release-version.py?v=2026-11-29T2135Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/learning/syllabus.md?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/aws-pathway-findings.md?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/roadmap.md?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpstrata/src/setup-url/setup-url.ts?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpstrata/src/setup-url/setup-url.test.ts?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/phase-b-handover.md?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/release-pipeline.md?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/test-build.yml?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/beta-review.yml?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/deploy-widget.yml?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/release.yml?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/github-stack.ts?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/app.json?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.ts?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.test.tsx?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/open-incoming-setup-link/open-incoming-setup-link.tsx?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/open-setup-picker/open-setup-picker.tsx?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/share-sheet/share-sheet.tsx?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/utils/setup-from-state/setup-from-state.ts?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/utils/get-qr-runs/get-qr-runs.ts?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/plans/phase-b.md?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-widget/README.md?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-widget/scripts/lay-out-pages.ts?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/eas.json?v=2026-11-29T2141Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/scripts/check-release-version.py?v=2026-11-29T2141Z
 ```
 
 ### Batch 2 of 2
 
 ```
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.claude/skills/cut-release/SKILL.md?v=2026-11-29T2135Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.claude/skills/cut-release/SKILL.md?v=2026-11-29T2141Z
 ```
 
 ## The 26 sources
@@ -93,7 +93,8 @@ links; the links are in the batches. Two are in `harpguru-cloud`, and say so.
 - `roadmap-planning/aws-pathway-findings.md`: Verified facts for the AWS pathway, in dated
   sections. For Phase B: the URL format, the open-in-browser marker, what `/t/` offers, the
   widget's build and first deploy, and "Where Phase B stands", which records step 7's build,
-  its decisions and its device test on 2026-11-29. The newest record of where things are.
+  its decisions and its device test on 2026-11-29. Written as the work happens, so it can lag
+  a merge.
 - `roadmap-planning/roadmap.md`: The decisions, sequence and scope of the AWS pathway. Phase
   B's product design is in its Phase B section and "Settled since writing".
 - `packages/harpstrata/src/setup-url/setup-url.ts`: The setup link's format, in code: its keys
@@ -126,8 +127,8 @@ links; the links are in the batches. Two are in `harpguru-cloud`, and say so.
   What each of the picker's choices does.
 - `packages/harpguru-core/src/components/open-setup-picker/open-setup-picker.tsx`: The picker
   itself.
-- `packages/harpguru-core/src/components/share-sheet/share-sheet.tsx`: The share page: the
-  setup's link and QR code, made on the device.
+- `packages/harpguru-core/src/components/share-sheet/share-sheet.tsx`: The share sheet, on the
+  scales menu's third page: the setup's link and QR code, made on the device.
 - `packages/harpguru-core/src/utils/setup-from-state/setup-from-state.ts`: A harp face's state
   as a setup, and a setup as the state a harp face takes.
 - `packages/harpguru-core/src/utils/get-qr-runs/get-qr-runs.ts`: How the QR code is drawn.
@@ -189,9 +190,12 @@ of the AASA file, a claude.ai design canvas, GitHub's API or Expo's source code:
 record what was learned from them, and that is what to teach from. **Commands in the sources
 are mine to run at a terminal**, not for you to fetch or simulate.
 
-The roadmap and the handover were written before most of this work, and the findings' dated
-sections record what was true on that date. Where they disagree, the newest dated record wins,
-and the code wins over any prose about it. Mention that once, if it comes up; do not list every
+The roadmap and the handover were written before most of this work, and the findings record
+what was true when each part was written. A section's heading date is when it was opened, not
+when it was last added to: "Where Phase B stands, 2026-11-11" holds records up to 2026-11-29,
+each item with its own dates. Where they disagree, the record with the later date in its own
+text wins, the findings win over the roadmap and the handover, and the code wins over any prose
+about it. Mention that once, if it comes up; do not list every
 instance.
 
 If a file looks missing or two files contradict each other, **tell me in your next reply,
@@ -207,9 +211,11 @@ as you go and list them at the end of the session under "Things to fix".
    should say **"As of 2026-11-29"**. If it says anything else, every copy may be stale: tell
    me so before relying on any of them. Then read "Where Phase B stands" in
    `roadmap-planning/aws-pathway-findings.md`, and the status table in `harpguru-cloud`'s
-   `docs/plans/phase-b.md`. If either records something built, merged or released in this repo
-   that the syllabus does not cover, or the syllabus says something is built that they do not,
-   or the syllabus's "As of" date is later than the date part of the URLs' `?v=` stamp, the
+   `docs/plans/phase-b.md`. Both are written as work happens, so they may lag the syllabus:
+   a record that still calls something unmerged which the syllabus says is merged is older,
+   not a sign of a stale copy, and the syllabus says where to expect that. But if either
+   records something built, merged or released, dated after the syllabus's "As of", that the
+   syllabus does not cover, or the syllabus's "As of" date is later than the date part of the URLs' `?v=` stamp, the
    copy you received may be stale: tell me so, naming the URL, before relying on it. Say what
    is released to the stores or live on harpguru.com, versus only merged, versus only on a
    branch.
@@ -254,7 +260,7 @@ let me skate past a must-own topic because I find it dull.
   reasons: the roadmap's decisions and "Settled since writing", the findings' dated decisions,
   and the comments in the workflows and the code. Ask me for the reason before giving it.
 - **Do not ask me for secrets.** The repo is public and deliberately holds no account IDs,
-  portal URLs, email addresses or keys. If an exercise would need one, use a placeholder.
+  portal URLs, personal email addresses or keys. If an exercise would need one, use a placeholder.
 - **Suggest looking for real.** Where a source names something I can see, such as a workflow
   run in GitHub's Actions tab, the environments in the repo's settings, or the app's credentials as
   Expo's website lists them, encourage me to look and to tell you what I saw.

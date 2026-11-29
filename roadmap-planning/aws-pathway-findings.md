@@ -519,7 +519,8 @@ it can only grow: a key's meaning never changes, and an unknown key is ignored.
 - **A bare `#` ends the query.** `k=F#` is read as `F`, and every key after it is lost, in
   the browser and in `readSetupUrl` alike. Nothing written ever contains a sharp; only a
   hand-typed link can, and it gets the wrong key rather than an error.
-- **`readSetupUrl`, for the app, accepts `/s/` only, and refuses `/s/web`.** `/s/web` is the
+- **`readSetupUrl`, for the app, accepts `/s/` only, and refuses `/s/web`.** *As built, "`/s/`"
+  means harpguru.com or `www`, any letter case, with or without the trailing slash.* `/s/web` is the
   app's own hand-off to the browser. Whether the app's paste or scan should accept it too is
   for the app changes to decide.
 - **The defaults are permanent too**, since a URL that omits a key means its default.

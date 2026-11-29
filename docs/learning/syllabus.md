@@ -10,13 +10,17 @@ here only where this repo meets it.
 2026-11-11: its deploy workflow ran for the first time when #182 merged to `master`, assumed
 the deploy role `harpguru-cloud` made, filled the pages bucket and cleared the cache. The same
 merge released v18.5.0 through the release workflow. The app's side of the links, Phase B's
-step 7, was built on `178-app-deep-links`: the share page with its link and QR code, the
+step 7, was built on `178-app-deep-links`: the share sheet with its link and QR code, the
 `associatedDomains` entitlement and the Android intent filter, the picker that opens an
 incoming `/s/` link, and the links to `/privacy`. Test builds of it at v18.6.0 were
 **device-tested on both platforms on 2026-11-29**, and deep links work end to end. This
-material was written to merge after that branch, so on `master` its code exists. Whether the
-merge has released v18.6.0 to open testing yet is for the findings' "Where Phase B stands"
-(item 4) to say: teach what it says.
+material is built on top of that branch, so it can only reach `master` with it: if you are
+reading this, step 7 is merged. The findings' "Where Phase B stands" (item 4), written before
+the merge, still lists the merge as what's left, and `harpguru-cloud`'s status table may have
+no row for step 7 yet; both lag this file, and neither means your copy is stale. The merge runs
+`release.yml`, which tags v18.6.0 and sends it to open testing, and redeploys the widget with
+its privacy links. Whether those builds succeeded, and whether Apple's Beta App Review passed,
+is not recorded in any source yet: say so rather than assuming.
 
 **Priority now: topic 3**, the links that open the app, which is the newest must-own topic and
 the one the device test has just proved. Then topic 2, how the pipelines sign in, since the
@@ -43,12 +47,13 @@ a proposal, to be argued with.
   defend it against short codes in a database, and say what a careless change would break.
 - **Be able to answer:** what a setup link looks like, and why it is a self-describing URL
   rather than a short code looked up somewhere; why printed QR codes make the format a
-  permanent contract, and which three things about a key may then never change; what each key
+  permanent contract, and what may never change about a key, and what a reader does with a key it doesn't know; what each key
   means and its default, and why the defaults are permanent too; why tunings and scales are
   written as slugs from frozen tables rather than from their names or enum values; what
   "reading is lenient, writing is canonical" means, with an example of each; what happens to a
-  bad value, an unknown key, a repeated key, and a query longer than the limit, and why the
-  limit exists; why `d` wins over `s` when both are given, and why `d` lets `/s/` carry any
+  bad value, an unknown key, a repeated key, and a query longer than the limit, and how
+  `readSetupQuery` and `readSetupUrl` differ there; what happens when both `d` and `s` are
+  given, and why `d` lets `/s/` carry any
   real setup; what a bare `#` does to `k=F#`; why a page rewrites its own address after
   loading, and what that leaves in the request logs; what `/t/` accepts, and why less than
   `/s/`; how the tests show a hostile query never throws.
@@ -82,7 +87,8 @@ a proposal, to be argued with.
   `ASC_KEY` holds the `.p8` file's contents rather than a path; why `beta-review.yml` is
   `master`-only by construction, and what "by a condition" would have risked; how the deploy
   job gets into AWS with no access key: what `environment: harpguru.com` and
-  `permissions: id-token: write` each do, and what the token's subject then says; what the
+  `permissions: id-token: write` each do (the sources only require the second; what it does
+  is general knowledge), and what the token's subject then says; what the
   role on the AWS side requires of that subject, and who decides who may deploy; why the
   build job has neither the environment nor any credentials; what the role may do once
   assumed, and why the deploy needs nothing more; what "Not authorized to perform
@@ -103,7 +109,7 @@ a proposal, to be argued with.
   app takes it. The `associatedDomains` entry and the intent filter in `app.json`, and what
   Expo generates from them; `autoVerify`; a link arriving at a cold start and while the app
   runs; reading every incoming URL as untrusted with `readSetupUrl`; the picker, offering each
-  harp face or the browser; the hand-off to `/s/web`; the share page's link and QR code; and
+  harp face or the browser; the hand-off to `/s/web`; the share sheet's link and QR code; and
   what the device test on 2026-11-29 showed. The website's half, the AASA
   (apple-app-site-association) file and `assetlinks.json`, is `harpguru-cloud`'s, and is
   named here only where the app depends on it.
@@ -113,17 +119,18 @@ a proposal, to be argued with.
   round in a loop between the app and the browser.
 - **Be able to answer:** what `applinks:harpguru.com` and the intent filter each say, and
   which file on harpguru.com each platform checks them against; what `autoVerify` asks Android
-  to do, and which key's fingerprint the check depends on; why the filter matches the exact
+  to do (general knowledge: the sources only set it), and which key's fingerprint the check
+  depends on; why the filter matches the exact
   path `/s/`, and why that leaves `/s/web` out though the query can be anything; why the marker
   is a path rather than a query parameter; how a link reaches the app when it was closed, and
   when it was already running, and why `singleTask` matters for the second; what
   `readSetupUrl` accepts and refuses, why it refuses `/s/web`, and what the app does with a
   refused link; why the browser gets the link's own query at `/s/web` rather than the
   canonical rewrite; what choosing a harp face does to it, and why it switches to Explore;
-  why the picker lists any number of harp faces; why a URL typed into a browser's address bar
+  why the picker lists any number of harp faces; that a URL typed into a browser's address bar
   never opens the app, and how the device test therefore opened its links; what a hand-typed
-  `/s?…` does on each platform, and why both are safe; how the share page builds its link and
-  QR code with no network, and why the QR code is drawn as runs rather than modules; what the
+  `/s?…` does on each platform, and why both are safe; how the share sheet, on the scales menu's third page,
+  builds its link and QR code with no network, and why the QR code is drawn as runs rather than modules; what the
   device test checked, and what is still open about a copied `/s/web` address.
 - **Sources:** `apps/harpguru-expo-boilerplate/app.json`;
   `packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.ts`;
@@ -135,13 +142,16 @@ a proposal, to be argued with.
   `packages/harpguru-core/src/utils/get-qr-runs/get-qr-runs.ts`;
   `packages/harpstrata/src/setup-url/setup-url.ts` (`writeSetupUrl` and `readSetupUrl`);
   `roadmap-planning/roadmap.md` "Phase B — The public harpface" (the last three bullets in
-  this repo's list) and "Settled since writing" (the entries "What happens when a setup link
-  is opened on a phone with the app?" and "What is the open-in-browser marker?");
+  this repo's list), "Settled since writing" (the entries "What happens when a setup link
+  is opened on a phone with the app?" and "What is the open-in-browser marker?") and "Open
+  questions" (the entry "Should the app hold more than two harp faces?");
   `roadmap-planning/aws-pathway-findings.md` "Phase B: the open-in-browser marker, decided
   2026-11-09 (unblocks harpguru-cloud #4)", and "Phase B: the widget built, and checked under
-  the live CSP, 2026-11-09" (its paragraph "Where Phase B stands, 2026-11-11", item 4, and the
-  paragraph after it that starts "Also open: **a copied `/s/web` address"); `harpguru-cloud`
-  `docs/plans/phase-b.md` "Status" and "Steps" (item 4).
+  the live CSP, 2026-11-09" (its paragraph "Where Phase B stands, 2026-11-11", item 4; item 3,
+  the bullets that start "**`assetlinks.json` carries the fingerprint" and "**Devices read the
+  AASA from Apple's CDN"; and the paragraph after item 4 that starts "Also open: **a copied
+  `/s/web` address"); `harpguru-cloud` `docs/plans/phase-b.md` "Status" and "Steps" (item 4,
+  and the last item under the paragraph "The first deploy, 2026-11-11").
 
 ## Should understand
 
@@ -165,8 +175,9 @@ a proposal, to be argued with.
 - **Sources:** `docs/release-pipeline.md` "iOS signing: what CI can't do";
   `roadmap-planning/aws-pathway-findings.md` "Phase B: the widget built, and checked under the
   live CSP, 2026-11-09" (its paragraph "Where Phase B stands, 2026-11-11", item 3, the bullet
-  on `assetlinks.json`, and item 4, the bullet "The first iOS test build failed to sign");
-  `harpguru-cloud` `docs/plans/phase-b.md` "Steps" (item 4); `apps/harpguru-expo-boilerplate/app.json`.
+  that starts "**`assetlinks.json` carries the fingerprint", and item 4, the bullet "The first iOS test build failed to sign");
+  `harpguru-cloud` `docs/plans/phase-b.md` "Steps" (the last item under the paragraph "The
+  first deploy, 2026-11-11"); `apps/harpguru-expo-boilerplate/app.json`.
   No source yet explains Play App Signing beyond one sentence: say so rather than filling in.
 
 ### 5. The widget's build and deploy
