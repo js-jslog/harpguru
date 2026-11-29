@@ -245,19 +245,42 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
   for v17.0.0 is when it brought Compose in. Removing it on `178-16kb-pages` removes
   `@expo/ui` and `expo-glass-effect` too, and leaves no installed Expo module asking for
   Compose. React Native's screens and safe-area modules stay: the app lists them itself.
+- **Not yet checked: that a build without `expo-router` drops `graphics-path`**, and that the
+  warning then clears. The roadmap's item 2, "Where it stands", has the remaining steps.
 - **The Console's "View details" on the 16 KB notification opens Android vitals**, which
   shows a different issue: "DEX code optimisation is below our threshold", with
   obfuscation at 1%, against bundle 38. "Percentages under 25% in any category of your app may
   impact your visibility and publishing capabilities on Google Play … optimise your app by
-  the deadline." The deadline's date wasn't on that page. The cause is in the repo:
+  the deadline." The deadline's date wasn't on that page. The likely cause is in the repo:
   `app.json` has no `expo-build-properties` plugin, so release builds run without R8, which
   shrinks and obfuscates the Java and Kotlin code. Turning it on is a change to every Android
   build and can break code that relies on reflection, so it wants a test build used on a
-  device.
+  device. The roadmap's "R8 and Play's DEX optimisation warning" plans it.
 - **Two recommendations on the same page, not requirements**: "Your app uses deprecated APIs
   or parameters for edge-to-edge", and "Remove resizability and orientation restrictions in
   your app to support large screen devices". The second is `"orientation": "landscape"` in
   `app.json`, which is deliberate: the harp face is laid out for landscape.
+
+**How to check an Android bundle.** No Java is needed. Unzip the `.aab` into a new, empty
+directory and run these from inside it:
+
+```bash
+# which app and version this is: expect com.jslog.harpguru and the version being checked
+python3 -I -c "import json;c=json.load(open('base/assets/app.config'));print(c['android']['package'],c['version'],c['sdkVersion'])"
+# alignment of every LOAD segment in the 64-bit libraries: expect only 0x4000
+for f in base/lib/{arm64-v8a,x86_64}/*.so; do readelf -lW $f | awk '/LOAD/{print $NF}'; done | sort | uniq -c
+# the NDK that built each library: expect r27 or newer
+for f in base/lib/arm64-v8a/*.so; do echo "$(readelf -p .note.android.ident $f | grep -oE 'r[0-9]+[a-z]?(-beta[0-9])?' | head -1) $f"; done | sort
+# how the bundle packs them: these bytes are optimizations.uncompress_native_libraries
+# { enabled: true, alignment: PAGE_ALIGNMENT_16K } in bundletool's config.proto
+python3 -I -c "print('16K' if bytes.fromhex('120408011002') in open('BundleConfig.pb','rb').read() else 'NOT 16K: decode BundleConfig.pb')"
+```
+
+To find which Maven library a `.so` comes from, decode
+`BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb` against bundletool's
+`app_dependencies.proto`. Its `library_dependencies` seem to include Gradle's version
+constraints, so a chain read upward from a library can run backwards (it showed `activity` →
+`activity-compose`). Read which library declares the dependency, not a chain.
 
 ### Phase B step 5: the privacy notice, and no IP addresses in the logs, 2026-11-27
 

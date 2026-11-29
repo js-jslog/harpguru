@@ -59,7 +59,8 @@ External resources:
 **Status: Phases A and B are complete.** Phase B's last step is the app's v18.6.0, merged on
 2026-11-29: that sent it to Play's beta track and submitted it for Apple's Beta App Review.
 It reaches everyone once promoted to production, item 1 of "After Phase B". What comes next, and in what order, is under "After Phase B: the order, settled
-2026-11-29". The status tables in
+2026-11-29". **In progress, 2026-11-29: item 2, the 16 KB warning**, on `178-16kb-pages`, cut
+as v18.7.0 and waiting on a test build; its "Where it stands" says what's left. R8 follows. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -568,10 +569,34 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       the answer is "nothing to change". The findings doc is a learning-companion source, so
       the same PR bumps its cache stamp, as `CLAUDE.md` says.
 
-   *Found 2026-11-29, on `178-16kb-pages`*: 18.6.0's bundle is aligned for 16 KB. One
-   library, `androidx.graphics:graphics-path`, was built with NDK r25c. It came from
-   `expo-router`, never used, through `@expo/ui` and Jetpack Compose, so the branch removes
-   `expo-router`. What remains is step 4's test build and check, then the release.
+   **Where it stands, 2026-11-29.** 18.6.0's bundle is aligned for 16 KB on both of Google's
+   tests. One library, `androidx.graphics:graphics-path`, was built with NDK r25c, and the
+   rest with r27. It came from `expo-router`, which the app never used, through `@expo/ui`
+   and Jetpack Compose. The branch `178-16kb-pages` removes `expo-router`, and is cut as
+   **v18.7.0** (the app's package at 11.2.0), so it is ready to merge once checked. The
+   findings doc's "Android's 16 KB memory pages" has the evidence. What remains, in order:
+   1. **A test build of the branch**, Android only, as `docs/release-pipeline.md`, "Running
+      a test build", describes. The user runs it.
+   2. **Check its bundle.** The user copies the `.aab` in with `docker cp` (the container's
+      ID is its `hostname`) to a path outside the repo. Unzip it into a new, empty directory
+      and run the commands in the findings' "How to check an Android bundle". It passes if
+      `libandroidx.graphics.path.so` is gone, no library is older than r27, every `LOAD`
+      alignment is `0x4000`, and the packing check prints `PAGE_ALIGNMENT_16K`. Check its
+      manifest says `com.jslog.harpguru` 18.7.0 first: on 2026-11-29 the first file
+      offered was another app's bundle.
+   3. **Use the build on a device**: open both harp faces, the menus, a quiz, the share
+      sheet and its QR code, and a `/s/` link into the app. A removed dependency can only
+      fail at run time.
+   4. **Record the result** in the findings section, dated. Then the user opens the PR and
+      merges it, which releases v18.7.0 to Play's beta track and Apple's review.
+   5. **Promote 18.7.0 to production** (item 1's step, for the newer version), and ask the
+      user whether the Console's warning clears for its version code. If it doesn't, the
+      next suspects are the r27 builds that aren't r27b: `libc++_shared.so` (r27-beta1)
+      and `libzstd-kmp.so` (r27, from `com.squareup.zstd:zstd-kmp-okio`). Trace them as
+      the findings traced `graphics-path`, through the bundle's `dependencies.pb`.
+
+   Then **R8**, its own PR: see "R8 and Play's DEX optimisation warning", below. Settled
+   2026-11-29 with the user that it doesn't ride in v18.7.0.
 3. **The creator tag.** Phase E planned "an optional creator tag in the URL" so a
    publisher's own links can be counted, but the request logs already record the whole
    query, and the URL format ignores unknown keys, so most of it can come now: the
@@ -614,11 +639,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 
 Smaller things to keep in view:
 
-- **Play's "DEX code optimisation is below our threshold"**: obfuscation at 1%, against a 25%
-  floor that "may impact your visibility and publishing capabilities", by a deadline the
-  Console didn't date. Release builds don't run R8 because `app.json` has no
-  `expo-build-properties` plugin. Turning R8 on changes every Android build, so it gets a
-  device-tested build of its own. Found 2026-11-29; see the findings doc.
+- **Play's "DEX code optimisation is below our threshold"**: its own section below, "R8 and
+  Play's DEX optimisation warning".
+- The Console's two recommendations, not requirements: "deprecated APIs or parameters for
+  edge-to-edge", whose source is unchecked, and "remove resizability and orientation
+  restrictions", which is the deliberate `"orientation": "landscape"`. Neither is planned.
 
 - A copied `/s/web` address never opens the app: see the findings doc's "Also open". A
   widget fix, best before teachers start copying addresses from browsers.
@@ -628,6 +653,44 @@ Smaller things to keep in view:
   signing: what CI can't do".
 - Deferred until something needs them: the app's own paste or scan accepting `/s/web`, and
   more than two harp faces.
+
+### R8 and Play's DEX optimisation warning · small · this repo
+
+Ships: nothing a user sees; keeps the app's standing on Google Play. Found 2026-11-29 and kept
+apart from the 16 KB fix, with the user, so that each release changes one thing in the
+Android build. It follows item 2's v18.7.0. Where it sits against item 3 isn't settled: ask.
+
+Android vitals, against 18.4.0 (version code 38) on 2026-11-29: "DEX code optimisation is
+below our threshold … Obfuscation (1%) … Percentages under 25% in any category of your app
+may impact your visibility and publishing capabilities on Google Play … optimise your app by
+the deadline." The cause: release builds don't run R8, Android's shrinker and obfuscator,
+because nothing turns it on. `app.json` has no `expo-build-properties` plugin, and Expo
+generates the Android project at build time, so there is no Gradle file in the repo to read.
+
+How to start, on a branch off `master` once v18.7.0 has merged, such as `178-r8`:
+
+1. **Ask the user** for the deadline's date (the issue's "Learn more" in Android vitals may
+   give it) and whether the warning still shows against the newest version code.
+2. **Turn R8 on** with the `expo-build-properties` config plugin, installed with
+   `npx expo install expo-build-properties` so its version matches Expo 57, and listed in
+   `app.json`'s `plugins`. The setting is believed to be `android.enableMinifyInReleaseBuilds:
+   true`, with `enableShrinkResourcesInReleaseBuilds` beside it and `extraProguardRules` for
+   anything R8 breaks. That is from memory: check the names in Expo 57's
+   `expo-build-properties` documentation before relying on them. An app CHANGELOG entry,
+   `MINOR:`.
+3. **The risk is code found by reflection**, which R8 renames or removes. React Native,
+   Hermes and the Expo modules ship their own keep rules, so most of the app should be fine.
+   What breaks shows up only at run time, as a crash at start or a feature that does
+   nothing.
+4. **Cut the version first, then a test build** (as item 2's step 4 says, and
+   `docs/release-pipeline.md`, "Running a test build"), and use it on a device: both harp
+   faces, every menu, a quiz, the share sheet and its QR code, and a `/s/` link into the
+   app.
+5. **Check the bundle** as in the findings' "How to check an Android bundle". Expected,
+   unverified: the mapping file R8 writes rides in the bundle under
+   `BUNDLE-METADATA/com.android.tools.build.obfuscation/`, so Play can de-obfuscate crash
+   reports. The `classes*.dex` files should be smaller than 18.7.0's.
+6. **Record it** in the findings, dated, and bump the learning companion's cache stamp.
 
 ### App menus and readability · unestimated · this repo
 
