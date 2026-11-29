@@ -15,12 +15,13 @@ step 7, was built on `178-app-deep-links`: the share sheet with its link and QR 
 incoming `/s/` link, and the links to `/privacy`. Test builds of it at v18.6.0 were
 **device-tested on both platforms on 2026-11-29**, and deep links work end to end. This
 material is built on top of that branch, so it can only reach `master` with it: if you are
-reading this, step 7 is merged. The findings' "Where Phase B stands" (item 4), written before
-the merge, still lists the merge as what's left; it lags this file, and that doesn't mean your copy is
-stale. The merge runs
-`release.yml`, which tags v18.6.0 and sends it to open testing, and redeploys the widget with
-its privacy links. Whether those builds succeeded, and whether Apple's Beta App Review passed,
-is not recorded in any source yet: say so rather than assuming.
+reading this, step 7 is merged: on 2026-11-29, as #186. The findings' "Where Phase B stands"
+(item 4) records the merge and the three workflows it ran, or, in a copy written before it,
+lists the merge as what's left; the second lags this file, and doesn't mean your copy is
+stale. The merge tagged v18.6.0, queued its builds for open testing, submitted the iOS build
+for Beta App Review, and redeployed the widget with its privacy links. Whether Apple approved
+it, and whether v18.6.0 has reached either store's production track, is the owner's to say:
+no source records it.
 
 **Priority now: topic 3**, the links that open the app, which is the newest must-own topic and
 the one the device test has just proved. Then topic 2, how the pipelines sign in, since the
