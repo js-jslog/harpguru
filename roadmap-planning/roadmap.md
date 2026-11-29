@@ -263,7 +263,7 @@ purchase prompt. Giving the value first means the call to action lands warm — 
 ungates link opens from installs, so the attribution numbers later count a creator's whole
 audience rather than the already-converted fraction. (Since 2026-11-07 a setup link is a
 self-describing URL: the numbers count setups, and telling one creator's links from
-another's waits for Phase E's creator tag.)
+another's waits for the creator tag, brought forward to right after Phase B on 2026-11-29.)
 
 **A browsable gallery is an emergent feature, not a build.** It is worthless until there
 are community tunings to browse. What is worth building now is the canonical page per
@@ -811,7 +811,7 @@ than reviving it cold. A premature approach spends the chance of doing it the be
   only. Short codes in DynamoDB were weighed and dropped. What they would have added: a
   count of opens inside the app, which would cost a network round trip on every open and is
   Phase D's opt-in telemetry's job; telling teachers apart, which an optional creator tag
-  does in Phase E; and a smaller QR code, which is negligible. What dropping them gains: the
+  does (planned for Phase E, brought forward to right after Phase B on 2026-11-29); and a smaller QR code, which is negligible. What dropping them gains: the
   app never writes, so "unauthenticated reads only" holds untouched; links work offline; and
   Phase B has no public write to defend, so WAF and the datastore move to Phase C, where
   tuning documents need both. Settled 2026-11-07, with the user.
