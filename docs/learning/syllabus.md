@@ -13,14 +13,14 @@ merge released v18.5.0 through the release workflow. The app's side of the links
 step 7, was built on `178-app-deep-links`: the share sheet with its link and QR code, the
 `associatedDomains` entitlement and the Android intent filter, the picker that opens an
 incoming `/s/` link, and the links to `/privacy`. Test builds of it at v18.6.0 were
-**device-tested on both platforms on 2026-11-29**, and deep links work end to end. This
-material is built on top of that branch, so it can only reach `master` with it: if you are
-reading this, step 7 is merged. The findings' "Where Phase B stands" (item 4), written before
-the merge, still lists the merge as what's left; it lags this file, and that doesn't mean your copy is
-stale. The merge runs
-`release.yml`, which tags v18.6.0 and sends it to open testing, and redeploys the widget with
-its privacy links. Whether those builds succeeded, and whether Apple's Beta App Review passed,
-is not recorded in any source yet: say so rather than assuming.
+**device-tested on both platforms on 2026-11-29**, and deep links work end to end. It was
+**merged and released the same day**: #186 merged it to `master`, `release.yml` tagged v18.6.0
+and sent it to open testing, and the widget was redeployed with its privacy links. The
+findings' "Where Phase B stands" (item 4) records each workflow's run. It is **not yet in
+production**: promoting it there is the owner's step in each store, after Apple's Beta App
+Review, and no source records it yet, so say so rather than assuming. That completes Phase B;
+what comes next is planned in the roadmap's "After Phase B: the order, settled 2026-11-29",
+and none of it is built.
 
 **Priority now: topic 3**, the links that open the app, which is the newest must-own topic and
 the one the device test has just proved. Then topic 2, how the pipelines sign in, since the
@@ -226,8 +226,20 @@ These are worth your time if they interest you. Skipping them leaves no gap.
 
 ## Not yet built, so not for study
 
+What the roadmap's "After Phase B: the order, settled 2026-11-29" plans, and what is deferred.
+When any of it is built, the topics it touches change, as noted.
+
+- Promoting v18.6.0 to production, the owner's step in each store.
+- Android's 16 KB memory pages: the Play Console warns the app may crash on such devices,
+  and what it names is still to be found.
+- The creator tag: a reserved URL key so a partner's links can be counted. It would change
+  topic 1, since the pages and the app may then keep a key they drop today.
+- The app's menus: the three yellow tabs gathered into one drawer, with share moving into it
+  from the scales menu's third page, which topic 3 describes. Respecting the phone's own text
+  size, app-wide. A review of the animations and of efficiency.
+- Restyle: the harp face's new look, tried in the widget first.
 - Paste or scan of a link inside the app, and whether it should accept `/s/web`.
 - A fix for a copied `/s/web` address, which opens in the browser for everyone.
-- Respecting the phone's own text size, app-wide.
 - Everything in phases C to F, including Phase C's custom tunings, which the URL format leaves
-  room for, and Phase D's counting of the request logs.
+  room for, and Phase D's counting of the request logs, which a proposal would split off and
+  bring before Phase C.
