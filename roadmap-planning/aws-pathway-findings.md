@@ -350,8 +350,9 @@ first design. What is left, in order:
    - **The pages' HTML carries `<meta httpEquiv="X-UA-Compatible" …>`**, the JSX spelling,
      which browsers ignore. Harmless, since the header it would set is obsolete, but it is a
      sign the template's head is written as JSX props; `http-equiv` is the attribute.
-4. **The app changes (step 7): built 2026-11-12 on `178-app-deep-links`, awaiting the device
-   test.** What was asked, on a branch off `master`:
+4. **The app changes (step 7): built on `178-app-deep-links`, and device-tested on both
+   platforms on 2026-11-29: deep links work end to end.** What was asked, on a branch off
+   `master`:
    - the share button, which writes the setup on screen with `writeSetupUrl` and draws its
      QR code on the device. A QR library is a new dependency, not yet chosen;
    - `associatedDomains` with `applinks:harpguru.com`, and an Android intent filter with
@@ -396,11 +397,37 @@ first design. What is left, in order:
      `https://harpguru.com` at `android:path="/s/"`. `MainActivity` is `singleTask`, so a
      link arriving while the app runs reaches the `url` listener.
 
-   #4 is live since 2026-11-11, and on Apple's CDN since 2026-11-12 at the latest. A device
-   test of deep links needs the user to dispatch `test-build.yml`: `/s/?t=major-diatonic&k=C&p=2&s=blues`
-   opens the app, `/s/web?…` stays in the browser, and a hand-typed `/s?…` lands in the
-   browser. Then a further `/cut-release` (v18.6.0 or
-   later), and merging that release to `master` sends it to open testing.
+   **The device test, 2026-11-29**, by the user, on an Android phone and an iPhone, each
+   with a `test-build.yml` build of the branch at v18.6.0, which carries the larger dialogs
+   and the privacy links. Links were tapped from a note or a message, since neither platform
+   opens an app for a URL typed into the browser's address bar. All passed on both:
+   - `https://harpguru.com/s/?t=major-diatonic&k=C&p=2&s=blues` opens the app and the picker;
+   - the same query at `/s/web` stays in the browser;
+   - a QR code of the `/s/` link, scanned with the phone's camera, opens the app and the
+     picker;
+   - the picker and the share sheet fit and read well;
+   - "Privacy notice" in either dialog opens `https://harpguru.com/privacy` in the browser.
+
+   An earlier, informal Android test on 2026-11-13 also covered a link shared from the app
+   to WhatsApp and opened from there, with the app closed and with it open, into either
+   harp face and into the browser.
+
+   - **A link without the slash, `/s?…`, behaves differently on each platform, and both are
+     fine.** On Android it lands in the browser, through CloudFront's redirect to `/s/?…`. On
+     an iPhone it opens the app and the picker. The likely reason is that iOS compares the
+     path with its trailing slash removed, so `/s` matches the AASA's exact path `/s/`; not
+     checked against Apple's documentation. `readSetupUrl` accepts the path without the
+     slash, so the picker shows the right setup. Only a hand-typed link can lack the slash,
+     so nothing was changed for it.
+   - **The first iOS test build failed to sign**, 2026-11-28: the App Store provisioning
+     profile lacked the Associated Domains entitlement, and a CI build can't make a new one.
+     The user regenerated the certificate and profile with `eas credentials`, signed in to
+     Apple; they expire on 2027-11-28. `docs/release-pipeline.md`, "iOS signing: what CI
+     can't do", has the steps.
+
+   What's left: merging `178-app-deep-links` to `master` tags v18.6.0, builds and submits
+   it to open testing, and redeploys the widget with its privacy links. Then
+   harpguru-cloud can record that deep links work end to end.
 
 Also open: **a copied `/s/web` address never opens the app.** After "open in the browser"
 the page's address stays at `/s/web`, so a teacher who copies it from the address bar shares
@@ -464,9 +491,11 @@ opens the same parameters at `https://harpguru.com/s/web?<params>`.
   is given, so `/s/?<anything>` opens the app and `/s/web?<anything>` does not. Ship it
   before, or with, the app release that adds `associatedDomains`; until then nothing claims
   the links. *Shipped 2026-11-11, before the app; see "Where Phase B stands".*
-- **A hand-typed `/s?…` is redirected by CloudFront to `/s/?…`.** Neither platform opens an
-  app from a redirect, so that link opens in the browser, which is the safe failure. The app
-  and the widget only ever write `/s/?`.
+- **A hand-typed `/s?…` is redirected by CloudFront to `/s/?…`.** The app and the widget only
+  ever write `/s/?`. *Corrected by the device test on 2026-11-29:* this was expected to open
+  in the browser on both platforms, and does on Android, but an iPhone opens the app for it
+  before any request is made, apparently treating `/s` as `/s/`. Both are safe; see "Where
+  Phase B stands", item 4.
 
 ### Phase B: the URL format, decided 2026-11-09
 
