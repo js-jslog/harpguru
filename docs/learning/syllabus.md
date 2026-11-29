@@ -20,7 +20,8 @@ with its privacy links. The findings' "Where Phase B stands" (item 4) records th
 the three workflows it ran. Whether Apple approved the build, and whether v18.6.0 has reached
 either store's production track, is the owner's to say: no source records it. That completes
 Phase B. What comes next is planned in the roadmap's "After Phase B: the order, settled
-2026-11-29", and none of it is built yet.
+2026-11-29"; apart from this learning companion, which is its item 4, none of it is built
+yet.
 
 **Priority now: topic 3**, the links that open the app, which is the newest must-own topic and
 the one the device test has just proved. Then topic 2, how the pipelines sign in, since the

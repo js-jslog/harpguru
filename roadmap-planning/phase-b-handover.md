@@ -10,10 +10,9 @@ changes, was device-tested on 2026-11-29 and released as v18.6.0 with the merge 
 `aws-pathway-findings.md`. **This handover is now history.** For what comes next, read the
 roadmap's "After Phase B: the order, settled 2026-11-29". Where this
 handover and the roadmap or findings disagree, the later documents are right: `/t/` starts
-with 10 tuning pages, not 51. Merging #182 also releases v18.5.0 to open testing. **Once
-#182 is merged, `master` holds the current roadmap and
-findings**, and "the feature branch" below means `master`: findings go on a branch off it and
-merge back, and harpguru-cloud reads them there.
+with 10 tuning pages, not 51. #182, merged on 2026-11-11, released v18.5.0; since then
+`master` holds the current roadmap and findings, and "the feature branch" below means
+`master`: findings go on a branch off it and merge back, and harpguru-cloud reads them there.
 
 ## Where you are
 
