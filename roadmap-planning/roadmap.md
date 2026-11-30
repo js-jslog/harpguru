@@ -60,7 +60,7 @@ External resources:
 2026-11-29: that sent it to Play's beta track and submitted it for Apple's Beta App Review.
 It reaches everyone once promoted to production, item 1 of "After Phase B". What comes next, and in what order, is under "After Phase B: the order, settled
 2026-11-29". **In progress, 2026-11-29: item 2, the 16 KB warning**, on `178-16kb-pages`, cut
-as v18.7.0 and waiting on test builds; its "Where it stands" says what's left. R8 follows it. The status tables in
+as v18.7.0, its Android bundle checked and passing, and waiting on use on devices; its "Where it stands" says what's left. R8 follows it. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -511,8 +511,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 1. **Promote v18.6.0 to production in both stores.** The merge reaches open testers only;
    until the production release carries it, almost nobody can make a setup link. The user's
    step, in the stores' consoles. *2026-11-29: promoting 18.6.0 brings the share button but
-   not the 16 KB fix, since Android 18.6.0 carries the library item 2 removes. Whether to
-   promote 18.6.0 now or wait for 18.7.0 is the user's call: ask, and record the answer.*
+   not the 16 KB fix, since Android 18.6.0 carries the library item 2 removes. The user is
+   promoting 18.6.0 as soon as both stores' reviews finish (said 2026-11-30); 18.7.0
+   follows it.*
 2. **Android's 16 KB memory pages. Next, now that v18.6.0 is merged.** The Play Console
    warns that the app may crash on devices with 16 KB memory pages. Google Play requires apps
    targeting Android 15 and later to support them. The user's reading on 2026-11-29 was that
@@ -584,7 +585,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       native modules from the iOS build too, and the merge sends 18.7.0 to Apple's review as
       well, so iOS is tested alongside. The builds land in closed testing: Play's `internal`
       track and internal TestFlight. The `.aab` is on the Android build's page on EAS.
-   2. **Check its bundle.** The user copies the `.aab` in with `docker cp` (the container's
+   2. ***Done 2026-11-30: 18.7.0's bundle passes, version code 46; see the findings.***
+      **Check its bundle.** The user copies the `.aab` in with `docker cp` (the container's
       ID is its `hostname`) to a path outside the repo. Unzip it into a new, empty directory
       and run the commands in the findings' "How to check an Android bundle". It passes if
       `libandroidx.graphics.path.so` is gone, no library is older than r27, every `LOAD`
@@ -610,7 +612,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 
    Then **R8**, its own PR, once v18.7.0 has merged: see "R8 and Play's DEX optimisation
    warning", below. Settled 2026-11-29 with the user that it doesn't ride in v18.7.0.
-   Whether it comes before item 3 isn't settled: ask.
+   It comes before item 3: settled with the user on 2026-11-30.
 3. **The creator tag.** Phase E planned "an optional creator tag in the URL" so a
    publisher's own links can be counted, but the request logs already record the whole
    query, and the URL format ignores unknown keys, so most of it can come now: the
@@ -670,7 +672,8 @@ Smaller things to keep in view:
 
 Ships: nothing a user sees; keeps the app's standing on Google Play. Found 2026-11-29 and kept
 apart from the 16 KB fix, with the user, so that each release changes one thing in the
-Android build. It follows item 2's v18.7.0. Where it sits against item 3 isn't settled: ask.
+Android build. It follows item 2's v18.7.0 and comes before item 3, the creator tag (settled
+with the user on 2026-11-30).
 
 Android vitals, against 18.4.0 (version code 38) on 2026-11-29: "DEX code optimisation is
 below our threshold … Obfuscation (1%) … Percentages under 25% in any category of your app
@@ -701,8 +704,7 @@ How to start, on a branch off `master` once v18.7.0 has merged, such as `178-r8`
 5. **Check the bundle.** Its native libraries, as in the findings' "How to check an Android
    bundle", to be sure nothing regressed. Then its code:
    `unzip -l <aab> | grep -E 'base/dex/classes|obfuscation'`. Expected, unverified: the
-   `.dex` files are much smaller than the baseline in the findings (18.6.0's, and 18.7.0's
-   once item 2 records them), and a mapping file appears under
+   `.dex` files are much smaller than 18.7.0's, the baseline in the findings (about 21.5 MB), and a mapping file appears under
    `BUNDLE-METADATA/com.android.tools.build.obfuscation/`, which Play uses to de-obfuscate
    crash reports. 18.6.0's bundle has none.
 6. **Record it** in the findings, dated, and bump the learning companion's cache stamp.

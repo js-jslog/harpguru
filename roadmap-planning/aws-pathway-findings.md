@@ -248,8 +248,16 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
 - **R8's baseline: 18.6.0's code is four `.dex` files**, `base/dex/classes.dex` to
   `classes4.dex`, of 13,548,352, 10,469,640, 10,409,588 and 6,019,692 bytes, about 40 MB, with
   no obfuscation mapping in `BUNDLE-METADATA`.
-- **Not yet checked: that a build without `expo-router` drops `graphics-path`**, and that the
-  warning then clears. The roadmap's item 2, "Where it stands", has the remaining steps.
+- **18.7.0's test build passes, checked 2026-11-30**: `com.jslog.harpguru` 18.7.0, version
+  code 46, from `178-16kb-pages` with `expo-router` removed. `libandroidx.graphics.path.so` is
+  gone, leaving 20 libraries per ABI. Every library is r27b except `libc++_shared.so`
+  (r27-beta1) and `libzstd-kmp.so` (r27), both as in 18.6.0. All 122 `LOAD` segments in the
+  64-bit libraries are `0x4000`, and the bundle packs at 16 KB. **The code halved without
+  R8**: three `.dex` files of 9,803,276, 10,291,436 and 1,400,880 bytes, about 21.5 MB,
+  against 18.6.0's 40.4 MB in four. Compose was about half the app's code. This is R8's
+  baseline now, not 18.6.0's.
+- **Not yet known: whether the warning clears**, which needs 18.7.0 on a track Play reads.
+  The roadmap's item 2, "Where it stands", has the remaining steps.
 - **The Console's "View details" on the 16 KB notification opens Android vitals**, which
   shows a different issue: "DEX code optimisation is below our threshold", with
   obfuscation at 1%, against bundle 38. "Percentages under 25% in any category of your app may
