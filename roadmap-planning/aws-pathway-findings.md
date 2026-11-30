@@ -263,8 +263,10 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
   - `release.yml`, run `46520880189`, 21:50:14 to 21:51:22 UTC, success: queued the EAS
     builds with `--no-wait` and pushed the `v18.7.0` tag. The builds' own results, and the
     version code Play gives the release build, are on EAS, not in the run.
-  - `beta-review.yml`, run `46521084131`, started 21:51:26 UTC: polling for the iOS build of
-    18.7.0 when this was written. BETA_REVIEW_RESULT
+  - `beta-review.yml`, run `46521084131`, 21:51:26 to 22:08:56 UTC, success: waited for the
+    iOS build of 18.7.0 and submitted it for Beta App Review. A success can also mean the
+    build was already submitted; the run's log, which needs a sign-in, says which. Apple's
+    verdict is not recorded here.
   - `deploy-widget.yml`, run `46520880307`, 21:50:14 to 21:51:25 UTC, success: set off by the
     change to `yarn.lock`, not by any page. The widget's export was checked on the branch
     beforehand, and built as before, at 1.8 MB.

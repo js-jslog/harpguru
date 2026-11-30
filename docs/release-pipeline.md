@@ -18,7 +18,7 @@ Nothing in this pipeline reaches either store's production track, and nothing in
 it is meant to. The submit profile named `production` targets Play `beta` and
 the external TestFlight group — **open testing on both stores**.
 
-The name matches the build profile it is used with, not a destination; in `eas.json` it
+The name matches the build profile it is used with, not a destination: it
 extends the `internal` submit profile, changing only where builds go. `eas.json`
 has one production *build* profile, which every build here uses; the submit
 profiles differ only in where the finished artifact is sent, and neither of them

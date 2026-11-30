@@ -294,8 +294,8 @@ purchase prompt. Giving the value first means the call to action lands warm — 
 ungates link opens from installs, so the attribution numbers later count a creator's whole
 audience rather than the already-converted fraction. (Since 2026-11-07 a setup link is a
 self-describing URL: the numbers count setups, and telling one creator's links from
-another's waits for the creator tag, brought forward on 2026-11-29 to "After Phase B", item
-3.)
+another's waits for the creator tag, brought forward on 2026-11-29 to "After Phase B",
+item 3.)
 
 **A browsable gallery is an emergent feature, not a build.** It is worthless until there
 are community tunings to browse. What is worth building now is the canonical page per
@@ -592,7 +592,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       ID is its `hostname`) to a path outside the repo. Unzip it into a new, empty directory
       and run the commands in the findings' "How to check an Android bundle". It passes if
       `libandroidx.graphics.path.so` is gone, no library is older than r27, every `LOAD`
-      alignment is `0x4000`, and the packing check prints `16K`. `libc++_shared.so`'s
+      alignment is `0x4000` or more, and the packing check prints `16K`. `libc++_shared.so`'s
       r27-beta1 counts as r27 here: it was in 18.6.0 too, and step 5 says when to look at it.
       First, check the bundle's package and version name say `com.jslog.harpguru` 18.7.0: on
       2026-11-29 the first file offered was another app's bundle. Note its version code too,
@@ -1018,8 +1018,8 @@ than reviving it cold. A premature approach spends the chance of doing it the be
   count of opens inside the app, which would cost a network round trip on every open and is
   Phase D's opt-in telemetry's job; telling teachers apart, which an optional creator tag
   does (planned for Phase E, brought forward on 2026-11-29 to "After Phase B", item 3); and a
-  smaller QR code, which is negligible. What dropping them gains: the
-  app never writes, so "unauthenticated reads only" holds untouched; links work offline; and
+  smaller QR code, which is negligible. What dropping them gains: the app never writes, so
+  "unauthenticated reads only" holds untouched; links work offline; and
   Phase B has no public write to defend, so WAF and the datastore move to Phase C, where
   tuning documents need both. Settled 2026-11-07, with the user.
 - **Which page gets which controls?** Configuration and cell interaction never share a page;

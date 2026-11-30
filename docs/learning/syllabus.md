@@ -32,8 +32,8 @@ not built.
 
 **Priority now: topic 3**, the links that open the app, which is the newest must-own topic and
 the one the device test has just proved. Then topic 2, how the pipelines sign in, since the
-iOS signing failure on 2026-11-28 showed one of its edges. Topic 6 is new, and a should
-understand: take it when the 16 KB warning's outcome comes in, or before R8's release.
+iOS signing failure on 2026-11-28 showed one of its edges. Topic 6 is new, a should-understand
+topic: take it when the 16 KB warning's outcome comes in, or before R8's release.
 
 Each topic gives its tier and why, what I should be able to answer, and its sources. The
 sources hold the facts; this file deliberately does not restate them. Sources are named by
@@ -232,8 +232,8 @@ a proposal, to be argued with.
   `.aab` keeps its native libraries, and why searching an APK's path would look like a pass;
   how the NDK that built a library is read, and which library was older than r27; how that
   library was traced to `expo-router`, and why a chain read upward in `dependencies.pb` can
-  run backwards; why a dependency nothing imported was in the build at all, and since which
-  release; what had to be checked about the first `.aab` offered before anything else; what
+  run backwards; why a dependency nothing imported was in the build at all (how Expo links
+  native modules is general knowledge), and since which release; what had to be checked about the first `.aab` offered before anything else; what
   a version code is, and why the Console names those rather than versions; what removing
   `expo-router` did to the code's size, and why that is R8's baseline now; what is still
   unknown, and which libraries would be traced next; why R8 was kept out of v18.7.0, and
