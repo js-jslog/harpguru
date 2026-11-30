@@ -130,6 +130,24 @@ test('Only a harpguru.com setup link is read as one', () => {
   refused.forEach((url) => expect(readSetupUrl(url)).toBeUndefined())
 })
 
+test('Both readers draw the length limit in the same place', () => {
+  // 1,000 characters, not counting the ?: k=D, then an unknown key as padding
+  const atLimit = 'k=D&z=' + 'a'.repeat(994)
+  const overLimit = atLimit + 'a'
+  expect(atLimit).toHaveLength(1000)
+
+  expect(readSetupQuery(atLimit).harpStrataProps.harpKeyId).toBe(PitchIds.D)
+  expect(readSetupQuery('?' + atLimit).harpStrataProps.harpKeyId).toBe(
+    PitchIds.D
+  )
+  expect(
+    readSetupUrl('https://harpguru.com/s/?' + atLimit)?.harpStrataProps.harpKeyId
+  ).toBe(PitchIds.D)
+
+  expect(readSetupQuery(overLimit)).toStrictEqual(defaultSetup)
+  expect(readSetupUrl('https://harpguru.com/s/?' + overLimit)).toBeUndefined()
+})
+
 test('A long list of degrees, inside the length limit, is read', () => {
   expect(
     readSetupQuery('d=' + '1,'.repeat(400) + '5').harpStrataProps.activeIds
