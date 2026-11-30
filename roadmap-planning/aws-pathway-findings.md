@@ -292,7 +292,7 @@ directory and run these from inside it:
 python3 -I -c "import json;c=json.load(open('base/assets/app.config'));print(c['android']['package'],c['version'],c['sdkVersion'])"
 # the version code, the number the Play Console shows
 python3 -I -c "import re;d=open('base/manifest/AndroidManifest.xml','rb').read();m=re.search(rb'versionCode\x1a(.)',d,re.S);print(d[m.end():m.end()+m.group(1)[0]].decode())"
-# alignment of every LOAD segment in the 64-bit libraries: expect only 0x4000
+# alignment of every LOAD segment in the 64-bit libraries: expect 0x4000 (16 KB) or more
 for f in base/lib/{arm64-v8a,x86_64}/*.so; do readelf -lW $f | awk '/LOAD/{print $NF}'; done | sort | uniq -c
 # the NDK that built each library: expect r27 or newer
 for f in base/lib/{arm64-v8a,x86_64}/*.so; do echo "$(readelf -p .note.android.ident $f | grep -oE 'r[0-9]+[a-z]?(-beta[0-9])?' | head -1) $f"; done | sort

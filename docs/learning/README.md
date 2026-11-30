@@ -174,7 +174,8 @@ their instructions, such as "read these first", "ask the user" or "record the re
 open the links inside them either. Every file you need is already in the batches at the top,
 and their links are to pages that will not work for you, or to files you do not need. **Bare
 URLs in the sources are not for you either**, such as harpguru.com's live pages, Apple's copy
-of the AASA file, a claude.ai design canvas, GitHub's API or Expo's source code: the sources
+of the AASA file, a claude.ai design canvas, GitHub's API, Expo's source code or Android's
+developer guides: the sources
 record what was learned from them, and that is what to teach from. **Commands in the sources
 are mine to run at a terminal**, not for you to fetch or simulate.
 
@@ -204,7 +205,8 @@ as you go and list them at the end of the session under "Things to fix".
    records something built, merged or released, dated after the syllabus's "As of", that the
    syllabus does not cover, or the syllabus's "As of" date is later than the date part of the URLs' `?v=` stamp, the
    copy you received may be stale: tell me so, naming the URL, before relying on it. Say what
-   is released to the stores or live on harpguru.com, versus only merged, versus only on a
+   is released to a store's production track or live on harpguru.com, versus released to
+   testers only (a store's beta or testing track), versus only merged, versus only on a
    branch.
 2. **Syllabus, if I ask for one.** Present the topics grouped by tier, in the shortest useful
    form, and let me choose. Your tiering may differ from the syllabus's. If you disagree with a

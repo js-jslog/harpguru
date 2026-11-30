@@ -294,7 +294,8 @@ purchase prompt. Giving the value first means the call to action lands warm — 
 ungates link opens from installs, so the attribution numbers later count a creator's whole
 audience rather than the already-converted fraction. (Since 2026-11-07 a setup link is a
 self-describing URL: the numbers count setups, and telling one creator's links from
-another's waits for the creator tag, brought forward to right after Phase B on 2026-11-29.)
+another's waits for the creator tag, brought forward on 2026-11-29 to "After Phase B", item
+3.)
 
 **A browsable gallery is an emergent feature, not a build.** It is worthless until there
 are community tunings to browse. What is worth building now is the canonical page per
@@ -552,8 +553,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       Android bundle (`.aab`) of **the release build**, the one from the merge commit
       `caea1d5c` that went to `beta` (branch test builds carry 18.6.0 too), from its build
       page on EAS, and put it in the container at a path they name, outside the repo (a
-      session here has no EAS access). Unzip it into a new, empty directory. Unzip it: in an `.aab` the native
-      libraries are under `base/lib/<abi>/`, not `lib/<abi>/` as in an APK, so a search of
+      session here has no EAS access). Unzip it into a new, empty directory. In an `.aab` the
+      native libraries are under `base/lib/<abi>/`, not `lib/<abi>/` as in an APK, so a search of
       the APK path finds nothing and looks like a pass. For each `.so` under
       `base/lib/arm64-v8a/` and `base/lib/x86_64/`, the 64-bit ABIs the requirement covers,
       read its program headers with `readelf -lW` (installed in this container): every
@@ -857,7 +858,8 @@ Well-Architected Review.
   Hohner's attribution and Ronnie's motivation** — one feature, two audiences. A
   self-describing URL says what was shared, not who shared it, so counting a publisher's own
   links needs an optional creator tag in the URL; links without one keep working. *Brought
-  forward on 2026-11-29 to right after Phase B: see "After Phase B", item 3. The dashboard
+  forward on 2026-11-29 to after Phase B: see "After Phase B", item 3, which follows the
+  16 KB fix and R8. The dashboard
   reads it here.*
 - Audit log of who published what, when.
 
@@ -932,8 +934,8 @@ link falls back to a working harp face rather than a store page, **his links wor
 whole audience** — desktop viewers, and people who have never installed the app. He is not
 handing students an advert. That the attribution numbers then count his entire reach is the
 part that matters to us, and it lands better as a consequence than as the pitch. Counting
-*his* links apart from everyone else's needs the creator tag, brought forward to right after
-Phase B on 2026-11-29; until it exists, the numbers are for setups, not people.
+*his* links apart from everyone else's needs the creator tag, brought forward on 2026-11-29 to
+"After Phase B", item 3; until it exists, the numbers are for setups, not people.
 
 **Approach Hohner during Phase D, with a report in hand rather than an idea.** An idea asks
 them to imagine something; a working feature with three months of numbers asks them to make
@@ -1015,7 +1017,8 @@ than reviving it cold. A premature approach spends the chance of doing it the be
   only. Short codes in DynamoDB were weighed and dropped. What they would have added: a
   count of opens inside the app, which would cost a network round trip on every open and is
   Phase D's opt-in telemetry's job; telling teachers apart, which an optional creator tag
-  does (planned for Phase E, brought forward to right after Phase B on 2026-11-29); and a smaller QR code, which is negligible. What dropping them gains: the
+  does (planned for Phase E, brought forward on 2026-11-29 to "After Phase B", item 3); and a
+  smaller QR code, which is negligible. What dropping them gains: the
   app never writes, so "unauthenticated reads only" holds untouched; links work offline; and
   Phase B has no public write to defend, so WAF and the datastore move to Phase C, where
   tuning documents need both. Settled 2026-11-07, with the user.

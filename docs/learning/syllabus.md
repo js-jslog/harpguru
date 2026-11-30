@@ -32,7 +32,8 @@ not built.
 
 **Priority now: topic 3**, the links that open the app, which is the newest must-own topic and
 the one the device test has just proved. Then topic 2, how the pipelines sign in, since the
-iOS signing failure on 2026-11-28 showed one of its edges.
+iOS signing failure on 2026-11-28 showed one of its edges. Topic 6 is new, and a should
+understand: take it when the 16 KB warning's outcome comes in, or before R8's release.
 
 Each topic gives its tier and why, what I should be able to answer, and its sources. The
 sources hold the facts; this file deliberately does not restate them. Sources are named by
@@ -216,7 +217,8 @@ a proposal, to be argued with.
   traced to one library: Google's two tests of a bundle, each library's `LOAD` alignment and
   how the bundle packs them; the NDK (Android's native development kit) each library was
   built with; following a library back to the dependency that brought it, through the
-  bundle's `dependencies.pb`; the fix, removing `expo-router`, released as v18.7.0; and why
+  bundle's `dependencies.pb`; the fix, removing `expo-router`, merged as v18.7.0 and sent to
+  the stores' testers; and why
   R8, which a second warning asks for, gets a release of its own.
 - **Why not must own:** the requirement is Google's, and the fix was one line removed. What is
   worth having is the method: check the artefact rather than take the warning's word, and
@@ -239,8 +241,9 @@ a proposal, to be argued with.
 - **Sources:** `roadmap-planning/aws-pathway-findings.md` "Android's 16 KB memory pages, and
   what else the Play Console flags, 2026-11-29" (its bullets, and the paragraph that starts
   "**How to check an Android bundle.**"); `roadmap-planning/roadmap.md` "After Phase B: the
-  order, settled 2026-11-29" (item 2: its steps 2 and 3, and its paragraph "Where it stands,
-  2026-11-30") and "R8 and Play's DEX optimisation warning"; `docs/release-pipeline.md`
+  order, settled 2026-11-29" (item 2: its "How to start" steps 1 to 3, and its paragraph
+  "Where it stands, 2026-11-30" with the steps under it) and "R8 and Play's DEX optimisation
+  warning"; `docs/release-pipeline.md`
   "Build identity is not release version".
 
 ---
