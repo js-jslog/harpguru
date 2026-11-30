@@ -32,7 +32,11 @@ history, and still hold:
   merges them. Push normally: the pre-push hook runs the release check, `yarn lint`,
   `yarn tsc` and `yarn test`, and must pass. Never `--no-verify`.
 - **No AI attribution** in commits or PRs.
-- **No account IDs, portal URLs or email addresses** in either repo. This repo is public.
+- **No AWS account IDs, portal URLs or email addresses** in either repo. This repo is public.
+  The app's own identifiers are the exception, because the build needs them and each is
+  public anyway: `eas.json`'s `ascAppId` (the App Store app ID, in the store listing's URL)
+  and `appleTeamId` (published in harpguru.com's AASA file), and `app.json`'s EAS
+  `projectId` (in every bundle's `app.config`). Add no others without a reason as strong.
 - **No AWS credentials or AWS tooling in this repo.** AWS changes are `harpguru-cloud`'s,
   made by its own agent, through the user. `harpguru-cloud` is public: clone it read-only to
   read it. Its findings come back here, to the findings doc, on a branch off `master`.
