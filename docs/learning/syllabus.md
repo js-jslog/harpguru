@@ -1,9 +1,10 @@
 # Syllabus
 
-**As of 2026-11-29.** Covers the `harpguru` side of the AWS pathway's Phase B: the widget's
+**As of 2026-11-30.** Covers the `harpguru` side of the AWS pathway's Phase B: the widget's
 build and deploy, the setup link's format, the app's side of the links that open it, and the
 release pipeline that ships the app, with what it takes to sign in to AWS, Expo, Apple and
-Google along the way. The AWS side, in `harpguru-cloud`, has a tutor of its own; it appears
+Google along the way. Since Phase B, it also covers the first item after it: checking an
+Android bundle for Google's 16 KB memory-page requirement. The AWS side, in `harpguru-cloud`, has a tutor of its own; it appears
 here only where this repo meets it.
 
 **What is built.** The widget, `apps/harpguru-widget`, is **live** on harpguru.com since
@@ -20,8 +21,14 @@ with its privacy links. The findings' "Where Phase B stands" (item 4) records th
 the three workflows it ran. Whether Apple approved the build, and whether v18.6.0 has reached
 either store's production track, is the owner's to say: no source records it. That completes
 Phase B. What comes next is planned in the roadmap's "After Phase B: the order, settled
-2026-11-29"; apart from this learning companion, which is its item 4, none of it is built
-yet.
+2026-11-29". Of it, this learning companion (item 4) is built, and so is item 2: the fix for
+the Play Console's 16 KB warning, removing an unused `expo-router`, was **merged on
+2026-11-30, as #191**, which tagged v18.7.0, queued its builds for the stores' testers, and
+redeployed the widget. Its test builds were checked and used on devices first. The findings'
+"Android's 16 KB memory pages" records the evidence and the merge. Whether either store
+has approved it, whether it or v18.6.0 has reached a production track, and whether the
+warning clears, is the owner's to say: no source records it yet. The rest of the order is
+not built.
 
 **Priority now: topic 3**, the links that open the app, which is the newest must-own topic and
 the one the device test has just proved. Then topic 2, how the pipelines sign in, since the
@@ -203,6 +210,39 @@ a proposal, to be argued with.
   live CSP, 2026-11-09" (its paragraph "Where Phase B stands, 2026-11-11", items 2 and 3, and
   the bullet "The deploy workflow is").
 
+### 6. Android's 16 KB memory pages: checking the bundle, not the warning
+
+- **Covers:** the Play Console's warning about devices with 16 KB memory pages, and how it was
+  traced to one library: Google's two tests of a bundle, each library's `LOAD` alignment and
+  how the bundle packs them; the NDK (Android's native development kit) each library was
+  built with; following a library back to the dependency that brought it, through the
+  bundle's `dependencies.pb`; the fix, removing `expo-router`, released as v18.7.0; and why
+  R8, which a second warning asks for, gets a release of its own.
+- **Why not must own:** the requirement is Google's, and the fix was one line removed. What is
+  worth having is the method: check the artefact rather than take the warning's word, and
+  change one thing in the Android build per release. It is the method R8's release repeats.
+- **Be able to answer:** what the warning actually said, and why a check of alignment alone
+  would have looked like a pass; when the requirement starts to block updates, and why Play
+  accepting v18.5.0 and v18.6.0 said nothing about compliance; what a memory page is, and why
+  a library's alignment matters on a 16 KB device (general knowledge: the sources give only
+  the numbers); what `0x4000` and `0x1000` mean in a `LOAD` segment's alignment; what
+  `PAGE_ALIGNMENT_16K` describes, and how it was read with no Java for `bundletool`; where an
+  `.aab` keeps its native libraries, and why searching an APK's path would look like a pass;
+  how the NDK that built a library is read, and which library was older than r27; how that
+  library was traced to `expo-router`, and why a chain read upward in `dependencies.pb` can
+  run backwards; why a dependency nothing imported was in the build at all, and since which
+  release; what had to be checked about the first `.aab` offered before anything else; what
+  a version code is, and why the Console names those rather than versions; what removing
+  `expo-router` did to the code's size, and why that is R8's baseline now; what is still
+  unknown, and which libraries would be traced next; why R8 was kept out of v18.7.0, and
+  where its risk lies.
+- **Sources:** `roadmap-planning/aws-pathway-findings.md` "Android's 16 KB memory pages, and
+  what else the Play Console flags, 2026-11-29" (its bullets, and the paragraph that starts
+  "**How to check an Android bundle.**"); `roadmap-planning/roadmap.md` "After Phase B: the
+  order, settled 2026-11-29" (item 2: its steps 2 and 3, and its paragraph "Where it stands,
+  2026-11-30") and "R8 and Play's DEX optimisation warning"; `docs/release-pipeline.md`
+  "Build identity is not release version".
+
 ---
 
 ## Curiosity
@@ -230,12 +270,11 @@ These are worth your time if they interest you. Skipping them leaves no gap.
 What the roadmap's "After Phase B: the order, settled 2026-11-29" plans, and what is deferred.
 When any of it is built, the topics it touches change, as noted.
 
-- Promoting v18.6.0 to production, the owner's step in each store.
-- Android's 16 KB memory pages: the Play Console warns that some libraries were built with an
-  older NDK. The cause is found (the findings' "Android's 16 KB memory pages") and the fix,
-  removing an unused `expo-router`, is cut as v18.7.0, its test builds checked and used on
-  devices on 2026-11-30, but not yet merged or released. Then R8, which Play's DEX
-  optimisation warning asks for.
+- Promoting v18.6.0 and v18.7.0 to production, the owner's step in each store, and whether
+  the Console's 16 KB warning then clears. If it doesn't, topic 6 gains the next libraries to
+  trace.
+- R8, which Play's DEX optimisation warning asks for: its own release, after v18.7.0. It would
+  extend topic 6, since its check reads the bundle's code as well as its native libraries.
 - The creator tag: a reserved URL key so a partner's links can be counted. It would change
   topic 1, since the pages and the app may then keep a key they drop today.
 - The app's menus: the three yellow tabs gathered into one drawer, with share moving into it

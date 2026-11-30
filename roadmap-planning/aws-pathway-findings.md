@@ -258,6 +258,16 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
   baseline now, not 18.6.0's.
 - **Both 18.7.0 test builds work on devices**, Android and iOS, by the user's test on
   2026-11-30.
+- **Merged 2026-11-30, as #191.** The merge, `eeac4c10`, ran three workflows, read from
+  GitHub's public API the same evening:
+  - `release.yml`, run `46520880189`, 21:50:14 to 21:51:22 UTC, success: queued the EAS
+    builds with `--no-wait` and pushed the `v18.7.0` tag. The builds' own results, and the
+    version code Play gives the release build, are on EAS, not in the run.
+  - `beta-review.yml`, run `46521084131`, started 21:51:26 UTC: polling for the iOS build of
+    18.7.0 when this was written. BETA_REVIEW_RESULT
+  - `deploy-widget.yml`, run `46520880307`, 21:50:14 to 21:51:25 UTC, success: set off by the
+    change to `yarn.lock`, not by any page. The widget's export was checked on the branch
+    beforehand, and built as before, at 1.8 MB.
 - **Not yet known: whether the warning clears**, which needs 18.7.0 on a track Play reads.
   The roadmap's item 2, "Where it stands", has the remaining steps.
 - **The Console's "View details" on the 16 KB notification opens Android vitals**, which

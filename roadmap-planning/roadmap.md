@@ -59,10 +59,10 @@ External resources:
 **Status: Phases A and B are complete.** Phase B's last step is the app's v18.6.0, merged on
 2026-11-29: that sent it to Play's beta track and submitted it for Apple's Beta App Review.
 It reaches everyone once promoted to production, item 1 of "After Phase B". What comes next,
-and in what order, is under "After Phase B: the order, settled 2026-11-29". **In progress,
-2026-11-30: item 2, the 16 KB warning**, on `178-16kb-pages`, cut as v18.7.0, checked and
-device-tested, and ready for the user's PR; its "Where it stands" says what's left. R8
-follows it. The status tables in
+and in what order, is under "After Phase B: the order, settled 2026-11-29". **Item 2, the 16 KB
+warning, merged 2026-11-30 as #191**, releasing v18.7.0 to the stores' testers; what's left is
+its promotion and whether the Console's warning clears, as its "Where it stands" says. R8
+comes next. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -601,7 +601,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       an Android phone and an iPhone: open both harp faces, the menus, a quiz, the share
       sheet and its QR code, and a `/s/` link into the app. A removed dependency can only
       fail at run time.
-   4. ***Recorded 2026-11-30; the PR is the user's to open.*** **Record the result** in the
+   4. ***Done: recorded 2026-11-30, and merged the same day as #191; see the findings.***
+      **Record the result** in the
       findings section, dated, and bump the learning companion's cache stamp again, as
       `CLAUDE.md` says, giving the owner the new opening URL. Then the user opens the PR and
       merges it, which releases v18.7.0 to Play's beta track and Apple's review. The merge
