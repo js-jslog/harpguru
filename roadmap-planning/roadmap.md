@@ -32,7 +32,11 @@ history, and still hold:
   merges them. Push normally: the pre-push hook runs the release check, `yarn lint`,
   `yarn tsc` and `yarn test`, and must pass. Never `--no-verify`.
 - **No AI attribution** in commits or PRs.
-- **No account IDs, portal URLs or email addresses** in either repo. This repo is public.
+- **No AWS account IDs, portal URLs or email addresses** in either repo. This repo is public.
+  The app's own identifiers are the exception, because the build needs them and each is
+  public anyway: `eas.json`'s `ascAppId` (the App Store app ID, in the store listing's URL)
+  and `appleTeamId` (published in harpguru.com's AASA file), and `app.json`'s EAS
+  `projectId` (in every bundle's `app.config`). Add no others without a reason as strong.
 - **No AWS credentials or AWS tooling in this repo.** AWS changes are `harpguru-cloud`'s,
   made by its own agent, through the user. `harpguru-cloud` is public: clone it read-only to
   read it. Its findings come back here, to the findings doc, on a branch off `master`.
@@ -59,10 +63,10 @@ External resources:
 **Status: Phases A and B are complete.** Phase B's last step is the app's v18.6.0, merged on
 2026-11-29: that sent it to Play's beta track and submitted it for Apple's Beta App Review.
 It reaches everyone once promoted to production, item 1 of "After Phase B". What comes next,
-and in what order, is under "After Phase B: the order, settled 2026-11-29". **In progress,
-2026-11-30: item 2, the 16 KB warning**, on `178-16kb-pages`, cut as v18.7.0, checked and
-device-tested, and ready for the user's PR; its "Where it stands" says what's left. R8
-follows it. The status tables in
+and in what order, is under "After Phase B: the order, settled 2026-11-29". **Item 2, the 16 KB
+warning, merged 2026-11-30 as #191**, releasing v18.7.0 to the stores' testers; what's left is
+its promotion and whether the Console's warning clears, as its "Where it stands" says. R8
+comes next. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -294,7 +298,8 @@ purchase prompt. Giving the value first means the call to action lands warm — 
 ungates link opens from installs, so the attribution numbers later count a creator's whole
 audience rather than the already-converted fraction. (Since 2026-11-07 a setup link is a
 self-describing URL: the numbers count setups, and telling one creator's links from
-another's waits for the creator tag, brought forward to right after Phase B on 2026-11-29.)
+another's waits for the creator tag, brought forward on 2026-11-29 to "After Phase B",
+item 3.)
 
 **A browsable gallery is an emergent feature, not a build.** It is worthless until there
 are community tunings to browse. What is worth building now is the canonical page per
@@ -552,8 +557,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       Android bundle (`.aab`) of **the release build**, the one from the merge commit
       `caea1d5c` that went to `beta` (branch test builds carry 18.6.0 too), from its build
       page on EAS, and put it in the container at a path they name, outside the repo (a
-      session here has no EAS access). Unzip it into a new, empty directory. Unzip it: in an `.aab` the native
-      libraries are under `base/lib/<abi>/`, not `lib/<abi>/` as in an APK, so a search of
+      session here has no EAS access). Unzip it into a new, empty directory. In an `.aab` the
+      native libraries are under `base/lib/<abi>/`, not `lib/<abi>/` as in an APK, so a search of
       the APK path finds nothing and looks like a pass. For each `.so` under
       `base/lib/arm64-v8a/` and `base/lib/x86_64/`, the 64-bit ABIs the requirement covers,
       read its program headers with `readelf -lW` (installed in this container): every
@@ -591,7 +596,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       ID is its `hostname`) to a path outside the repo. Unzip it into a new, empty directory
       and run the commands in the findings' "How to check an Android bundle". It passes if
       `libandroidx.graphics.path.so` is gone, no library is older than r27, every `LOAD`
-      alignment is `0x4000`, and the packing check prints `16K`. `libc++_shared.so`'s
+      alignment is `0x4000` or more, and the packing check prints `16K`. `libc++_shared.so`'s
       r27-beta1 counts as r27 here: it was in 18.6.0 too, and step 5 says when to look at it.
       First, check the bundle's package and version name say `com.jslog.harpguru` 18.7.0: on
       2026-11-29 the first file offered was another app's bundle. Note its version code too,
@@ -601,7 +606,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       an Android phone and an iPhone: open both harp faces, the menus, a quiz, the share
       sheet and its QR code, and a `/s/` link into the app. A removed dependency can only
       fail at run time.
-   4. ***Recorded 2026-11-30; the PR is the user's to open.*** **Record the result** in the
+   4. ***Done: recorded 2026-11-30, and merged the same day as #191; see the findings.***
+      **Record the result** in the
       findings section, dated, and bump the learning companion's cache stamp again, as
       `CLAUDE.md` says, giving the owner the new opening URL. Then the user opens the PR and
       merges it, which releases v18.7.0 to Play's beta track and Apple's review. The merge
@@ -856,7 +862,8 @@ Well-Architected Review.
   Hohner's attribution and Ronnie's motivation** — one feature, two audiences. A
   self-describing URL says what was shared, not who shared it, so counting a publisher's own
   links needs an optional creator tag in the URL; links without one keep working. *Brought
-  forward on 2026-11-29 to right after Phase B: see "After Phase B", item 3. The dashboard
+  forward on 2026-11-29 to after Phase B: see "After Phase B", item 3, which follows the
+  16 KB fix and R8. The dashboard
   reads it here.*
 - Audit log of who published what, when.
 
@@ -931,8 +938,8 @@ link falls back to a working harp face rather than a store page, **his links wor
 whole audience** — desktop viewers, and people who have never installed the app. He is not
 handing students an advert. That the attribution numbers then count his entire reach is the
 part that matters to us, and it lands better as a consequence than as the pitch. Counting
-*his* links apart from everyone else's needs the creator tag, brought forward to right after
-Phase B on 2026-11-29; until it exists, the numbers are for setups, not people.
+*his* links apart from everyone else's needs the creator tag, brought forward on 2026-11-29 to
+"After Phase B", item 3; until it exists, the numbers are for setups, not people.
 
 **Approach Hohner during Phase D, with a report in hand rather than an idea.** An idea asks
 them to imagine something; a working feature with three months of numbers asks them to make
@@ -1014,8 +1021,9 @@ than reviving it cold. A premature approach spends the chance of doing it the be
   only. Short codes in DynamoDB were weighed and dropped. What they would have added: a
   count of opens inside the app, which would cost a network round trip on every open and is
   Phase D's opt-in telemetry's job; telling teachers apart, which an optional creator tag
-  does (planned for Phase E, brought forward to right after Phase B on 2026-11-29); and a smaller QR code, which is negligible. What dropping them gains: the
-  app never writes, so "unauthenticated reads only" holds untouched; links work offline; and
+  does (planned for Phase E, brought forward on 2026-11-29 to "After Phase B", item 3); and a
+  smaller QR code, which is negligible. What dropping them gains: the app never writes, so
+  "unauthenticated reads only" holds untouched; links work offline; and
   Phase B has no public write to defend, so WAF and the datastore move to Phase C, where
   tuning documents need both. Settled 2026-11-07, with the user.
 - **Which page gets which controls?** Configuration and cell interaction never share a page;

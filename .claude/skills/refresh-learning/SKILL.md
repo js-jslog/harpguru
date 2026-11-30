@@ -144,7 +144,9 @@ works once the PR is merged. A full refresh is only needed when the topics shoul
 
 ## Rules
 
-- No account IDs, portal URLs, email addresses or keys. The repo is public.
+- No AWS account IDs, portal URLs, email addresses or keys. The repo is public. The app's
+  public identifiers in `eas.json` and `app.json` are the one exception, as the roadmap's
+  working rules say.
 - Do not copy the roadmap, findings or release pipeline doc into this directory; list them as
   sources.
 - Write for a tutor who has not seen the repo.
