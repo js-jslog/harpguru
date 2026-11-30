@@ -15,6 +15,13 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.5.0...HEAD) - yyyy-mm-dd
 
+### Fixed
+
+- MINOR: `readSetupUrl` counted a query's leading `?` against the 1,000
+  character limit, and `readSetupQuery` didn't, so a query of exactly 1,000
+  characters was read by one and refused by the other. Both now leave the `?`
+  out, so a link the app is handed and a page's own query are measured alike
+
 ## [v11.2.0](https://github.com/js-jslog/harpguru/releases/tag/v18.5.0) - 2026-11-11
 
 ### Added

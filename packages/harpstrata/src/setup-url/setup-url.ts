@@ -55,8 +55,12 @@ export const defaultSetup: Setup = {
 } as const
 
 // Long enough for any real setup many times over. Anything longer is refused
-// before it is read.
+// before it is read. The leading ? isn't counted, so every reader measures a
+// query the same way, however it was handed one.
 const maxQueryLength = 1000
+
+const withoutQuestionMark = (query: string): string =>
+  query.startsWith('?') ? query.slice(1) : query
 
 // 'a#' for Bb, from each pitch's own sharp spelling. A Map, not an object, so
 // a key such as 'constructor' finds nothing.
@@ -83,7 +87,7 @@ const safeDecode = (value: string): string => {
 // first of a repeated key wins. Empty when the query is too long to be real.
 export const readSetupParams = (query: string): ReadonlyMap<string, string> => {
   const params = new Map<string, string>()
-  const trimmed = query.startsWith('?') ? query.slice(1) : query
+  const trimmed = withoutQuestionMark(query)
   if (trimmed.length > maxQueryLength) return params
   trimmed.split('&').forEach((pair) => {
     if (pair === '') return
@@ -218,6 +222,6 @@ export const readSetupUrl = (url: string): Setup | undefined => {
   )
   if (match === null) return undefined
   const { 2: query = '' } = match
-  if (query.length > maxQueryLength) return undefined
+  if (withoutQuestionMark(query).length > maxQueryLength) return undefined
   return readSetupQuery(query)
 }
