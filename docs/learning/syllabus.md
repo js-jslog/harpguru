@@ -231,8 +231,11 @@ What the roadmap's "After Phase B: the order, settled 2026-11-29" plans, and wha
 When any of it is built, the topics it touches change, as noted.
 
 - Promoting v18.6.0 to production, the owner's step in each store.
-- Android's 16 KB memory pages: the Play Console warns the app may crash on such devices,
-  and what it names is still to be found.
+- Android's 16 KB memory pages: the Play Console warns that some libraries were built with an
+  older NDK. The cause is found (the findings' "Android's 16 KB memory pages") and the fix,
+  removing an unused `expo-router`, is cut as v18.7.0, its test builds checked and used on
+  devices on 2026-11-30, but not yet merged or released. Then R8, which Play's DEX
+  optimisation warning asks for.
 - The creator tag: a reserved URL key so a partner's links can be counted. It would change
   topic 1, since the pages and the app may then keep a key they drop today.
 - The app's menus: the three yellow tabs gathered into one drawer, with share moving into it

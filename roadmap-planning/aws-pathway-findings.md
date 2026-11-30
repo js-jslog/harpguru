@@ -196,6 +196,107 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### Android's 16 KB memory pages, and what else the Play Console flags, 2026-11-29
+
+The roadmap's "After Phase B", item 2. The Play Console's own words, read by the user on
+2026-11-29; a session here can't see the Console.
+
+- **The warning isn't about alignment.** The notification reads: "Your app is compiled for 16
+  KB devices, but some of its libraries were compiled using an older Android NDK version that
+  can still cause crashes". So the bundle passes the alignment test the roadmap's step 3
+  describes, and a check of `LOAD` alignment alone would look like a pass. What it flags is
+  the NDK that built some libraries. It names neither the libraries nor a version code.
+- **Production holds 18.4.0, version code 38**, uploaded 23 September and active. It is a
+  release of the Expo 57 and React Native 0.86 stack that every release from v17.0.0 to
+  v18.6.0 shares. So, by the roadmap's step 2, 18.6.0 almost certainly carries the same
+  libraries, and promoting it clears nothing: check its bundle, then fix.
+- **The deadline is 2027-02-01.** Android's developer guide,
+  <https://developer.android.com/16kb-page-size>, read 2026-11-29: "Starting February 1, 2027,
+  if your app updates don't support 16 KB memory page sizes, you won't be able to release
+  these updates." It covers apps targeting Android 15 (API 35) and up, on 64-bit devices.
+  Google's May 2025 blog post gave 2025-11-01, which no longer applies. Play accepting
+  v18.5.0's and v18.6.0's uploads therefore says nothing about whether they comply.
+- **A second test, besides each library's alignment**: how the bundle packs them.
+  `bundletool dump config --bundle=<aab> | grep alignment` should print `PAGE_ALIGNMENT_16K`;
+  `PAGE_ALIGNMENT_4K` means the APKs Play builds from the bundle hold 4 KB-aligned libraries,
+  whatever the libraries themselves say. From the same guide.
+- **18.6.0's release bundle, checked 2026-11-29**: `com.jslog.harpguru` 18.6.0, version code
+  45, Expo SDK 57, target SDK 36, downloaded by the user from EAS. Both of Google's tests pass.
+  Every `.so` under `base/lib/arm64-v8a/` and `base/lib/x86_64/` has `LOAD` alignment
+  `0x4000`. `BundleConfig.pb` has `uncompress_native_libraries` on, with alignment `2`, which
+  is `PAGE_ALIGNMENT_16K` in bundletool's `config.proto` (it was written by bundletool 1.18.1).
+  There's no Java here for `bundletool`, so the file was decoded as raw protobuf against
+  `config.proto`'s field numbers.
+- **The NDK that built each library** is in its `.note.android.ident` note, read with
+  `readelf -p .note.android.ident` (`objcopy` from this container's x86 binutils can't
+  extract it from arm64 files, so use `readelf`). Both 64-bit ABIs agree: 18 libraries were built with r27b, from
+  React Native, Hermes, Fresco, Expo and the gesture, screens, Reanimated and worklets
+  modules. `libc++_shared.so` was built with r27-beta1, and `libzstd-kmp.so` with r27. One
+  library is older: **`libandroidx.graphics.path.so`, built with r25c**, from
+  `androidx.graphics:graphics-path:1.0.1`. r27 is the first NDK with 16 KB support, so this
+  is the likely subject of the warning, but Play doesn't name it, and Google doesn't say
+  which NDK version Play treats as old.
+- **It comes from a dependency the app never uses.** The bundle's
+  `BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb` lists 189 Maven
+  libraries. `graphics-path` arrives through Jetpack Compose (`ui-graphics` 1.11.0-beta02),
+  which `@expo/ui` 57 asks for, and `@expo/ui` is a dependency of `expo-router` 57. The app
+  lists `expo-router` because the Expo starter template did in July 2024, and nothing has
+  ever imported it. At v16.0.0 it was `expo-router` 6, under Expo 54, so the Expo 57 upgrade
+  for v17.0.0 is when it brought Compose in. Removing it on `178-16kb-pages` removes
+  `@expo/ui` and `expo-glass-effect` too, and leaves no installed Expo module asking for
+  Compose. React Native's screens and safe-area modules stay: the app lists them itself.
+- **R8's baseline: 18.6.0's code is four `.dex` files**, `base/dex/classes.dex` to
+  `classes4.dex`, of 13,548,352, 10,469,640, 10,409,588 and 6,019,692 bytes, about 40 MB, with
+  no obfuscation mapping in `BUNDLE-METADATA`.
+- **18.7.0's test build passes, checked 2026-11-30**: `com.jslog.harpguru` 18.7.0, version
+  code 46, from `178-16kb-pages` with `expo-router` removed. `libandroidx.graphics.path.so` is
+  gone, leaving 20 libraries per ABI. Every library is r27b except `libc++_shared.so`
+  (r27-beta1) and `libzstd-kmp.so` (r27), both as in 18.6.0. All 122 `LOAD` segments in the
+  64-bit libraries are `0x4000`, and the bundle packs at 16 KB. **The code halved without
+  R8**: three `.dex` files of 9,803,276, 10,291,436 and 1,400,880 bytes, about 21.5 MB,
+  against 18.6.0's 40.4 MB in four. Compose was about half the app's code. This is R8's
+  baseline now, not 18.6.0's.
+- **Both 18.7.0 test builds work on devices**, Android and iOS, by the user's test on
+  2026-11-30.
+- **Not yet known: whether the warning clears**, which needs 18.7.0 on a track Play reads.
+  The roadmap's item 2, "Where it stands", has the remaining steps.
+- **The Console's "View details" on the 16 KB notification opens Android vitals**, which
+  shows a different issue: "DEX code optimisation is below our threshold", with
+  obfuscation at 1%, against bundle 38. "Percentages under 25% in any category of your app may
+  impact your visibility and publishing capabilities on Google Play … optimise your app by
+  the deadline." The deadline's date wasn't on that page. The likely cause is in the repo:
+  `app.json` has no `expo-build-properties` plugin, so release builds run without R8, which
+  shrinks and obfuscates the Java and Kotlin code. Turning it on is a change to every Android
+  build and can break code that relies on reflection, so it wants a test build used on a
+  device. The roadmap's "R8 and Play's DEX optimisation warning" plans it.
+- **Two recommendations on the same page, not requirements**: "Your app uses deprecated APIs
+  or parameters for edge-to-edge", and "Remove resizability and orientation restrictions in
+  your app to support large screen devices". The second is `"orientation": "landscape"` in
+  `app.json`, which is deliberate: the harp face is laid out for landscape.
+
+**How to check an Android bundle.** No Java is needed. Unzip the `.aab` into a new, empty
+directory and run these from inside it:
+
+```bash
+# which app and version this is: expect com.jslog.harpguru and the version being checked
+python3 -I -c "import json;c=json.load(open('base/assets/app.config'));print(c['android']['package'],c['version'],c['sdkVersion'])"
+# the version code, the number the Play Console shows
+python3 -I -c "import re;d=open('base/manifest/AndroidManifest.xml','rb').read();m=re.search(rb'versionCode\x1a(.)',d,re.S);print(d[m.end():m.end()+m.group(1)[0]].decode())"
+# alignment of every LOAD segment in the 64-bit libraries: expect only 0x4000
+for f in base/lib/{arm64-v8a,x86_64}/*.so; do readelf -lW $f | awk '/LOAD/{print $NF}'; done | sort | uniq -c
+# the NDK that built each library: expect r27 or newer
+for f in base/lib/{arm64-v8a,x86_64}/*.so; do echo "$(readelf -p .note.android.ident $f | grep -oE 'r[0-9]+[a-z]?(-beta[0-9])?' | head -1) $f"; done | sort
+# how the bundle packs them: these bytes are optimizations.uncompress_native_libraries
+# { enabled: true, alignment: PAGE_ALIGNMENT_16K } in bundletool's config.proto
+python3 -I -c "print('16K' if bytes.fromhex('120408011002') in open('BundleConfig.pb','rb').read() else 'NOT 16K: decode BundleConfig.pb')"
+```
+
+To find which Maven library a `.so` comes from, decode
+`BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb` against bundletool's
+`app_dependencies.proto`. Its `library_dependencies` seem to include Gradle's version
+constraints, so a chain read upward from a library can run backwards (it showed `activity` →
+`activity-compose`). Read which library declares the dependency, not a chain.
+
 ### Phase B step 5: the privacy notice, and no IP addresses in the logs, 2026-11-27
 
 Asked for by the roadmap's Phase D bullet "A privacy notice for harpguru.com, which shouldn't
