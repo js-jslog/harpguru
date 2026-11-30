@@ -256,6 +256,8 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
   R8**: three `.dex` files of 9,803,276, 10,291,436 and 1,400,880 bytes, about 21.5 MB,
   against 18.6.0's 40.4 MB in four. Compose was about half the app's code. This is R8's
   baseline now, not 18.6.0's.
+- **Both 18.7.0 test builds work on devices**, Android and iOS, by the user's test on
+  2026-11-30.
 - **Not yet known: whether the warning clears**, which needs 18.7.0 on a track Play reads.
   The roadmap's item 2, "Where it stands", has the remaining steps.
 - **The Console's "View details" on the 16 KB notification opens Android vitals**, which

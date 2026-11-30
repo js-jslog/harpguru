@@ -60,7 +60,7 @@ External resources:
 2026-11-29: that sent it to Play's beta track and submitted it for Apple's Beta App Review.
 It reaches everyone once promoted to production, item 1 of "After Phase B". What comes next, and in what order, is under "After Phase B: the order, settled
 2026-11-29". **In progress, 2026-11-29: item 2, the 16 KB warning**, on `178-16kb-pages`, cut
-as v18.7.0, its Android bundle checked and passing, and waiting on use on devices; its "Where it stands" says what's left. R8 follows it. The status tables in
+as v18.7.0, checked and device-tested, and ready for the user's PR; its "Where it stands" says what's left. R8 follows it. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -596,7 +596,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       2026-11-29 the first file offered was another app's bundle. Note its version code too,
       which is the number the Console uses. Record its `classes*.dex` sizes in the findings,
       as R8's baseline, beside 18.6.0's.
-   3. **Use both builds on a device**, an Android phone and an iPhone: open both harp faces, the menus, a quiz, the share
+   3. ***Done 2026-11-30: both work, by the user's test.*** **Use both builds on a device**, an Android phone and an iPhone: open both harp faces, the menus, a quiz, the share
       sheet and its QR code, and a `/s/` link into the app. A removed dependency can only
       fail at run time.
    4. **Record the result** in the findings section, dated, and bump the learning
