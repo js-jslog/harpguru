@@ -196,6 +196,44 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### R8, and what 18.7.0 in production showed, 2026-12-07
+
+The roadmap's "After Phase B", item 2's last step, and the start of "R8 and Play's DEX
+optimisation warning". The Console's words are the user's, read on 2026-12-07; a session here
+can't see the Console.
+
+- **18.7.0 is in production**, by the user's report on 2026-12-07.
+- **The 16 KB notification hasn't come back.** The last one is dated 17 November 2026, before
+  18.6.0 was built, and it appeared only in the Console's unread notifications, never on the
+  dashboard, by the user's reading. Nothing has come for 18.6.0 or 18.7.0. Play never named a
+  library, so this doesn't prove which change cleared it, but with the r25c library gone from
+  18.7.0's bundle (the next section) nothing is left to trace. `libc++_shared.so` and
+  `libzstd-kmp.so` stay untraced unless a notification returns.
+- **The DEX warning still shows, against 18.7.0**: "DEX code optimisation is below our
+  threshold … Obfuscation (1%) … Percentages under 25% in any category of your app may impact
+  your visibility and publishing capabilities on Google Play." Expected: 18.7.0 changed
+  nothing about R8. **Its deadline is February 2027**, by the user's reading; the day wasn't
+  given.
+- **One recommendation is left, of two**: "Your app uses deprecated APIs or parameters for
+  edge-to-edge". "Remove resizability and orientation restrictions" is gone, though 18.7.0 kept
+  `"orientation": "landscape"`. The cause isn't known; nothing here changed it.
+- **Why no release ran R8, confirmed.** `npx expo prebuild --platform android` (run locally on
+  `178-r8`, then deleted) generates an `android/app/build.gradle` whose release build type sets
+  `minifyEnabled` from the Gradle property `android.enableMinifyInReleaseBuilds`, defaulting to
+  `false`. Nothing set it.
+- **The fix, on `178-r8`**: `expo-build-properties` `~57.0.24`, installed with
+  `npx expo install`, and in `app.json`'s plugins with `android.enableMinifyInReleaseBuilds:
+  true`. Prebuild then writes `android.enableMinifyInReleaseBuilds=true` to
+  `gradle.properties`. The option names were checked in the installed package's
+  `build/pluginConfig.d.ts`, not taken from memory. `enableShrinkResourcesInReleaseBuilds` is
+  left off: it removes resources that look unused, React Native finds some images by name at
+  run time, and one change per release is the rule 18.7.0 kept.
+- **Cut as v18.8.0** (the app's package at 11.3.0), with #193's `harpstrata` fix (11.3.0)
+  alongside, which is JavaScript and leaves the Android build alone. **No dedicated test
+  build**: the user chose to test the release build in open testing, before promoting it.
+  So the first R8 build anyone uses is the one open testers get, and a failure there costs a
+  version (`docs/release-pipeline.md`, "An abandoned release still burns a version").
+
 ### Android's 16 KB memory pages, and what else the Play Console flags, 2026-11-29
 
 The roadmap's "After Phase B", item 2. The Play Console's own words, read by the user on
@@ -270,8 +308,8 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
   - `deploy-widget.yml`, run `46520880307`, 21:50:14 to 21:51:25 UTC, success: set off by the
     change to `yarn.lock`, not by any page. The widget's export was checked on the branch
     beforehand, and built as before, at 1.8 MB.
-- **Not yet known: whether the warning clears**, which needs 18.7.0 on a track Play reads.
-  The roadmap's item 2, "Where it stands", has the remaining steps.
+- **Whether the warning clears**: no notification since 17 November, with 18.7.0 in
+  production; see "R8, and what 18.7.0 in production showed, 2026-12-07".
 - **The Console's "View details" on the 16 KB notification opens Android vitals**, which
   shows a different issue: "DEX code optimisation is below our threshold", with
   obfuscation at 1%, against bundle 38. "Percentages under 25% in any category of your app may

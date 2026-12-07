@@ -15,6 +15,15 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.7.0...master) - yyyy-mm-dd
 
+### Added
+
+- MINOR: R8 in Android release builds, through `expo-build-properties` and its
+  `android.enableMinifyInReleaseBuilds`. Expo's generated `build.gradle` sets
+  `minifyEnabled` from that property and defaults it to false, so no release
+  had run R8, and Android vitals put the app's DEX obfuscation at 1%, below
+  Play's 25% threshold, with a deadline in February 2027. Resource shrinking
+  stays off, so this release changes one thing in the Android build
+
 ## [v11.2.0](https://github.com/js-jslog/harpguru/releases/tag/v18.7.0) - 2026-11-29
 
 ### Removed
