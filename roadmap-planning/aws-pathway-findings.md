@@ -229,10 +229,12 @@ can't see the Console.
   left off: it removes resources that look unused, React Native finds some images by name at
   run time, and one change per release is the rule 18.7.0 kept.
 - **Cut as v18.8.0** (the app's package at 11.3.0), with #193's `harpstrata` fix (11.3.0)
-  alongside, which is JavaScript and leaves the Android build alone. **No dedicated test
-  build**: the user chose to test the release build in open testing, before promoting it.
-  So the first R8 build anyone uses is the one open testers get, and a failure there costs a
-  version (`docs/release-pipeline.md`, "An abandoned release still burns a version").
+  alongside, which is JavaScript and leaves the Android build alone. **A test build comes
+  first**, before the PR merges, checked on an Android device as the roadmap's R8 step 4
+  lists. The user first chose to skip it and test in open testing, then chose the test build
+  the same day: otherwise the first R8 build anyone used would be the one open testers got,
+  and a failure there would cost a version (`docs/release-pipeline.md`, "An abandoned
+  release still burns a version").
 
 ### Android's 16 KB memory pages, and what else the Play Console flags, 2026-11-29
 

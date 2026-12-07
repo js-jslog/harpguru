@@ -698,9 +698,10 @@ generates the Android project at build time, so there is no Gradle file in the r
 How to start, on a branch off `master` once v18.7.0 has merged, such as `178-r8`. *Begun
 2026-12-07 on `178-r8`: steps 1 and 2 are done, and the version is cut as v18.8.0, with
 #193's `harpstrata` fix alongside; see the findings' "R8, and what 18.7.0 in production
-showed, 2026-12-07". The user chose, on 2026-12-07, to skip step 4's test build and test
-the release build in open testing instead, before promoting it. Step 5's bundle check can
-use that build's `.aab`.*
+showed, 2026-12-07". Step 4's test build runs before the PR merges: the user first chose
+to skip it and test in open testing, then, the same day, chose the test build, since a
+failure in open testing would cost a version. Step 5's bundle check can use the test
+build's `.aab`.*
 
 1. ***Done: the deadline is February 2027, and the warning shows against 18.7.0.*** **Ask
    the user** for the deadline's date (the issue's "Learn more" in Android vitals may
@@ -718,9 +719,18 @@ use that build's `.aab`.*
    What breaks shows up only at run time, as a crash at start or a feature that does
    nothing.
 4. **Cut the version first, then a test build** (as item 2's step 4 says, and
-   `docs/release-pipeline.md`, "Running a test build"), and use it on a device: both harp
-   faces, every menu, a quiz, the share sheet and its QR code, and a `/s/` link into the
-   app.
+   `docs/release-pipeline.md`, "Running a test build"), before the PR merges. Android is
+   what matters, since R8 doesn't touch iOS. Install it from Play's internal track and check,
+   on a device:
+   - the app starts, from cold, and again after being closed;
+   - both harp faces show and respond;
+   - every menu opens, and a change made in each takes effect;
+   - a quiz runs to the end;
+   - the share sheet opens and shows its QR code;
+   - a `/s/` link opens the app at the shared setup, which also tests #193's fix.
+
+   Something that does nothing, or a crash, is R8's likely signature: stop, and add a keep
+   rule through `extraProguardRules` rather than merging. Only a pass merges the PR.
 5. **Check the bundle.** Its native libraries, as in the findings' "How to check an Android
    bundle", to be sure nothing regressed. Then its code:
    `unzip -l <aab> | grep -E 'base/dex/classes|obfuscation'`. Expected, unverified: the
