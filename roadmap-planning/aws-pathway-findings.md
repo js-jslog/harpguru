@@ -235,6 +235,28 @@ can't see the Console.
   the same day: otherwise the first R8 build anyone used would be the one open testers got,
   and a failure there would cost a version (`docs/release-pipeline.md`, "An abandoned
   release still burns a version").
+- **18.8.0's test build works on Android**, by the user's test on 2026-12-08, through the
+  roadmap's R8 step 4 list.
+- **18.8.0's test build bundle, checked 2026-12-08**: `com.jslog.harpguru` 18.8.0, version
+  code 48, SDK 57.0.0. Native libraries as in 18.7.0: all 122 `LOAD` segments in the 64-bit
+  libraries are `0x4000`, the bundle packs at 16 KB, and every library is r27b except
+  `libc++_shared.so` (r27-beta1) and `libzstd-kmp.so` (r27).
+- **R8 ran.** The code is two `.dex` files of 7,269,872 and 577,988 bytes, about 7.8 MB,
+  against 18.7.0's 21.5 MB in three.
+  `BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map` is there, 24.6 MB (2.8 MB compressed), for Play to de-obfuscate crash reports. The whole
+  `.aab` is still about 61 MB against 18.7.0's 59 MB: the code is a small part of it, and the
+  mapping file and the native libraries' debug symbols in `BUNDLE-METADATA` (23.7 MB
+  compressed) are uploaded to Play but never reach a device. 18.7.0's metadata wasn't listed,
+  so the 2 MB difference isn't fully accounted for.
+- **R8 shrank and obfuscated, but didn't optimise.** Its own report in the bundle,
+  `BUNDLE-METADATA/com.android.tools/r8.json` (R8 8.12.14), has `isShrinkingEnabled` and
+  `isObfuscationEnabled` true and `isOptimizationsEnabled` false, with
+  `noObfuscationPercentage` 11.51, `noShrinkingPercentage` 11.59 and
+  `noOptimizationPercentage` 100.0. So about 88% of the code is now obfuscated, against
+  Play's 1%. Optimisation is off because, it is believed, Expo's generated `build.gradle`
+  uses the `proguard-android.txt` defaults, which say `-dontoptimize`, rather than
+  `proguard-android-optimize.txt`; not checked. Whether Play's warning also counts
+  optimisation isn't known: the warning as recorded names only obfuscation.
 
 ### Android's 16 KB memory pages, and what else the Play Console flags, 2026-11-29
 

@@ -700,8 +700,9 @@ How to start, on a branch off `master` once v18.7.0 has merged, such as `178-r8`
 #193's `harpstrata` fix alongside; see the findings' "R8, and what 18.7.0 in production
 showed, 2026-12-07". Step 4's test build runs before the PR merges: the user first chose
 to skip it and test in open testing, then, the same day, chose the test build, since a
-failure in open testing would cost a version. Step 5's bundle check can use the test
-build's `.aab`.*
+failure in open testing would cost a version. Steps 4 and 5 are done, 2026-12-08: the
+test build works on Android, and its bundle shows R8 shrank and obfuscated the code but
+didn't optimise it; see the findings' R8 section. What's left is merging, then step 7.*
 
 1. ***Done: the deadline is February 2027, and the warning shows against 18.7.0.*** **Ask
    the user** for the deadline's date (the issue's "Learn more" in Android vitals may
@@ -718,10 +719,10 @@ build's `.aab`.*
    Hermes and the Expo modules ship their own keep rules, so most of the app should be fine.
    What breaks shows up only at run time, as a crash at start or a feature that does
    nothing.
-4. **Cut the version first, then a test build** (as item 2's step 4 says, and
-   `docs/release-pipeline.md`, "Running a test build"), before the PR merges. Android is
-   what matters, since R8 doesn't touch iOS. Install it from Play's internal track and check,
-   on a device:
+4. ***Done, 2026-12-08: passed on Android.*** **Cut the version first, then a test
+   build** (as item 2's step 4 says, and `docs/release-pipeline.md`, "Running a test
+   build"), before the PR merges. Android is what matters, since R8 doesn't touch iOS.
+   Install it from Play's internal track and check, on a device:
    - the app starts, from cold, and again after being closed;
    - both harp faces show and respond;
    - every menu opens, and a change made in each takes effect;
@@ -731,9 +732,11 @@ build's `.aab`.*
 
    Something that does nothing, or a crash, is R8's likely signature: stop, and add a keep
    rule through `extraProguardRules` rather than merging. Only a pass merges the PR.
-5. **Check the bundle.** Its native libraries, as in the findings' "How to check an Android
+5. ***Done, 2026-12-08: about 7.8 MB of `.dex`, and a mapping file; optimisation off.***
+   **Check the bundle.** Its native libraries, as in the findings' "How to check an Android
    bundle", to be sure nothing regressed. Then its code:
-   `unzip -l <aab> | grep -E 'base/dex/classes|obfuscation'`. Expected, unverified: the
+   `unzip -l <aab> | grep -E 'base/dex/classes|obfuscation'`, and R8's own report of what it
+   did, `unzip -p <aab> BUNDLE-METADATA/com.android.tools/r8.json`. Expected, unverified: the
    `.dex` files are much smaller than 18.7.0's, the baseline in the findings (about
    21.5 MB), and a mapping file appears under
    `BUNDLE-METADATA/com.android.tools.build.obfuscation/`, which Play uses to de-obfuscate
