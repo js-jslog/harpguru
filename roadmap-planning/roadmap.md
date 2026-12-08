@@ -70,7 +70,8 @@ its section, "R8 and Play's DEX optimisation warning", says what's left. Play's 
 it is February 2027. **Found 2026-12-08: Apple wants the iOS 27 SDK from April 2027**; see
 "The iOS 27 SDK for App Store uploads". **Item 3, the creator tag, is reserved and parked,
 2026-12-08**: its key `c` is reserved, and the rest waits on whether the app may ever send an
-anonymous request; see item 3. The status tables in
+anonymous request; see item 3. **Next is item 5, the redesign, settled 2026-12-08**, starting
+with an Expo upgrade; its table records progress. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -679,13 +680,52 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    *Built: drafted by harpguru-cloud on 2026-11-29 as `178-learning-companion` (#189)*: `docs/learning/` (the tutor's prompt and its syllabus), the
    `refresh-learning` skill that maintains them, and a `CLAUDE.md` rule that a PR changing a
    file the tutor reads bumps its cache stamp.
-5. **Phase D's first half, then Phase C.** *Proposed 2026-11-29, not yet decided*: split
+5. **The redesign, then Ronnie. Next, settled 2026-12-08 with the user.** The app Ronnie is
+   shown should be one he can be newly keen on, so the redesign comes before the approach to
+   him, and before any more AWS work: the user accepted the delay to Phase D, and to sitting
+   SAA, knowingly. No time limit; progress is kept in the table below, so that where it came
+   from and what remains can be checked at any point. Each stage is its own PR, and so its
+   own release to Play's beta track and Apple's review; **production is held until the whole
+   redesign is ready** (promotion is the user's step), so Ronnie meets one coherent app.
+
+   | Stage | What | Status |
+   | --- | --- | --- |
+   | 5a | **Upgrade Expo**, from 57 to the newest SDK, released on its own | not started |
+   | 5b | **Review performance and animation**: a ranked list of findings, no changes | not started |
+   | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started |
+   | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
+   | 5e | **The restyle**: circular bend cells and the brass comb, straight into the app | not started |
+   | 5f | **The review's fixes**, alongside 5d and 5e or after them, as the ranking says | not started |
+   | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
+
+   - **5a first, by the user's choice**, though heavy: the animation and performance work then
+     happens once, on the stack it ships on, rather than being redone after an upgrade the
+     iOS 27 SDK deadline (April 2027) may force anyway. Expo 58 was published on 2026-09-29,
+     after iOS 27, and Expo 59 canaries began on 2026-11-27 (npm, read 2026-12-08). How to
+     start: read Expo's SDK 58 changelog and upgrade guide, and React Native's and
+     Reanimated's for the versions it brings; check whether its EAS build image carries
+     Xcode 27, which would settle "The iOS 27 SDK for App Store uploads"; decide 58 or wait
+     for 59 if 59 is close to stable. Then upgrade with `npx expo install --fix`, cut the
+     version, and run a test build on both platforms (`docs/release-pipeline.md`, "Running a
+     test build"), using it on devices through the R8 step 4 list, and check the Android
+     bundle as in the findings' "How to check an Android bundle", since native code changes.
+   - **5b before the changes it informs.** What could run more smoothly, and what work the app
+     does that it needn't: re-renders, recomputation, animations on the JavaScript thread. It
+     gives the drawer and the restyle a budget, and a baseline to show the fixes help.
+   - **5c, design before code**, on the design canvas
+     (<https://claude.ai/artifact/CnaqHKM1dGhLDvMybpe3Wv>), at phone landscape sizes, the
+     smallest first. Text that matters must read well on a small screen, or not be there;
+     text that doesn't, such as the comb's hole numbers, may be small. The phone's own text
+     size is **not** respected in this redesign (the user, 2026-12-08); designing to keep
+     important text legible stands in for it for now.
+   - **5e goes straight into the app**, not the widget first (the user, 2026-12-08). The
+     harp face is `harpguru-core`'s, so the widget gets the new look too, with the widget
+     deploy that follows the merge; check its pages at phone and sidebar sizes before merging.
+6. **Phase D's first half, then Phase C.** *Proposed 2026-11-29, not yet decided*: split
    Phase D (below), do its log-counting half before Phase C, so the monthly report exists
-   when the numbers do, and the app telemetry later. Until the owner decides, ask which comes
+   when the numbers do, and the app telemetry later. Decide it with whether the app may ever
+   send an anonymous request, which unparks item 3. Until the owner decides, ask which comes
    next rather than assuming either.
-6. **App menus and readability** (below), when it fits; it needs no AWS work, so it can
-   fill a week when AWS work is blocked. **Restyle** stays unscheduled, as its section says,
-   and is tried in the widget first.
 
 Smaller things to keep in view:
 
@@ -771,8 +811,9 @@ didn't optimise it; see the findings' R8 section. What's left is merging, then s
 Ships: nothing a user sees; keeps iOS uploads possible. Found 2026-12-08, from Apple's
 ITMS-90725 warning on 18.8.0: from April 2027, uploads must be built with the iOS 27 SDK
 (Xcode 27) or later, and 18.8.0 was built with iOS 26.5. See the findings' "Apple's iOS 27
-SDK notice, 2026-12-08". Not yet placed in "After Phase B"'s order: settle that with the
-user. It is due after R8's February deadline and before Apple's April one.
+SDK notice, 2026-12-08". *Placed 2026-12-08: the Expo upgrade, "After Phase B" stage 5a,
+is expected to cover it; what follows is what 5a checks.* Due after R8's February deadline and
+before Apple's April one.
 
 What to find out first, none of it checked yet:
 
@@ -789,6 +830,9 @@ What to find out first, none of it checked yet:
 
 Ships: an app that is easier to find your way around and easier to read, for an audience
 with many older users. Added 2026-11-29; the menu idea is the user's, from 2026-11-12.
+*Scheduled 2026-12-08 as "After Phase B" item 5: the drawer is stage 5d and the review 5b.
+Respecting the phone's text size is left out of that redesign, by the user's choice; it stays
+here for later.*
 
 - **Gather the three yellow tabs into one drawer.** The right edge holds seven tabs at 0.14
   of the screen height each, so it is full: share went into the scales menu as a third
@@ -809,7 +853,9 @@ with many older users. Added 2026-11-29; the menu idea is the user's, from 2026-
 
 Ships: a harp face with more impact in less space, in the widget and the app alike.
 
-Not before Phase B is live; possibly not until the rest of the plan is done. Phase B's pages
+*Scheduled 2026-12-08 as "After Phase B" stage 5e, straight into the app rather than the
+widget first; the bullets below are its brief.* Originally: not before Phase B is live, possibly
+not until the rest of the plan was done. Phase B's pages
 are built usable first and dramatic later, so nothing here blocks a working website. Added
 2026-11-10, with the user; the starting points are on the design canvas
 (<https://claude.ai/artifact/CnaqHKM1dGhLDvMybpe3Wv>, "Three bolder directions"; a private
