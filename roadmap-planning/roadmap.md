@@ -65,9 +65,10 @@ External resources:
 It reaches everyone once promoted to production, item 1 of "After Phase B". What comes next,
 and in what order, is under "After Phase B: the order, settled 2026-11-29". **Item 2, the 16 KB
 warning, is done**: merged 2026-11-30 as #191, and v18.7.0 was in production by 2026-12-07,
-with no 16 KB notification since 17 November. **In progress, 2026-12-07: R8**, on `178-r8`;
+with no 16 KB notification since 17 November. **R8 merged 2026-12-08 as #194, v18.8.0**;
 its section, "R8 and Play's DEX optimisation warning", says what's left. Play's deadline for
-it is February 2027. The status tables in
+it is February 2027. **Found 2026-12-08: Apple wants the iOS 27 SDK from April 2027**; see
+"The iOS 27 SDK for App Store uploads". The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -745,6 +746,25 @@ didn't optimise it; see the findings' R8 section. What's left is merging, then s
 7. **What clears the warning isn't known**: whether a build with R8 on any track is enough,
    or only one in production. Ask the user to watch Android vitals after the release and
    after its promotion, and record which one cleared it.
+
+### The iOS 27 SDK for App Store uploads · small · this repo
+
+Ships: nothing a user sees; keeps iOS uploads possible. Found 2026-12-08, from Apple's
+ITMS-90725 warning on 18.8.0: from April 2027, uploads must be built with the iOS 27 SDK
+(Xcode 27) or later, and 18.8.0 was built with iOS 26.5. See the findings' "Apple's iOS 27
+SDK notice, 2026-12-08". Not yet placed in "After Phase B"'s order: settle that with the
+user. It is due after R8's February deadline and before Apple's April one.
+
+What to find out first, none of it checked yet:
+
+1. **Which Xcode EAS uses.** `eas.json` names no build `image`, so EAS uses its default for
+   Expo 57. Read EAS's build server infrastructure page for the images it offers and the
+   Xcode in each, and the build log of 18.8.0's iOS build, which names its image.
+2. **Whether Expo 57 supports Xcode 27**, or whether it takes a newer Expo SDK, which would
+   be a larger piece of work, like the Expo 57 upgrade for v17.0.0.
+3. **The change itself**, if Expo 57 is enough: an `ios.image` in `eas.json`'s `production`
+   profile, which `test-build.yml` and `release.yml` both use. Then a test build on iOS,
+   used on a device, and a check that Apple's warning doesn't come back.
 
 ### App menus and readability · unestimated · this repo
 
