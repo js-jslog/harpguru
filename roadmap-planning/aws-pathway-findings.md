@@ -196,6 +196,35 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### The creator tag: what the logs can count, 2026-12-08
+
+Checked for the roadmap's "After Phase B", item 3, against this repo's `master` at `a11ac753`
+and a clone of `harpguru-cloud` at `537fa6d`. Item 3 says what was decided from it.
+
+- **`harpguru-cloud` needs no change for a tag to be logged.** The request logs carry
+  `cs-uri-query` (`infra/lib/request-logs-stack.ts`); the viewer-request function leaves the
+  query alone and keeps it across its `www` and trailing-slash redirects
+  (`infra/lib/functions/viewer-request.js`); and the cache key ignores the query, so a tag
+  can't split the cache.
+- **A browser's first load is logged with the query as written.** The pages correct their
+  address afterwards, with `history.replaceState` and no request.
+- **Every page drops unknown keys when it corrects its address**, a tag included: `/s/`, `/e/`
+  and `/t/` all write back a query built from what they read (`setup-page.tsx`,
+  `embed-page.tsx`, `tuning-page.tsx`, through `address.ts`). So a bookmark, a reload or an
+  address copied from the browser carries no tag. The embed's "open in the app" link is
+  built from the setup, and carries none either.
+- **Coming back through the original link is logged again every time**, and the logs, with
+  no IP address and no cookie since 2026-11-27, can't tell a new visitor from a returning one.
+  They count opens, not people.
+- **An open straight into the app is never logged.** With the app installed, iOS and Android
+  hand a `/s/` link to it without a request to harpguru.com. Only "open in the browser" is
+  seen: the app passes the link's own query, a tag included, to `/s/web`
+  (`use-incoming-setup-link.ts`).
+- **The app can't carry a tag today**: `Setup` has no field for one, and the share button
+  writes `writeSetupQuery`'s canonical query.
+- **`c` is reserved**, in the URL format table below and the header of `setup-url.ts`, and a
+  test pins that it is read by nothing and never written back.
+
 ### Apple's iOS 27 SDK notice, 2026-12-08
 
 Apple's email to the owner after 18.8.0's TestFlight upload, read by the user on 2026-12-08;
@@ -718,6 +747,7 @@ it can only grow: a key's meaning never changes, and an unknown key is ignored.
 | `s` | a named scale, expanded to its degrees; ignored when `d` is present | a slug from the frozen scale table | none |
 | `m` | display | `degree`, `pitch` | `degree` |
 | `v` | valving | `half` | not valved |
+| `c` | creator tag: **reserved** 2026-12-08, read and written by nothing yet | undecided | none |
 
 - **Reading is lenient, writing is canonical.** Values are read case-insensitively. A bad
   value falls back to that key's default, and the page corrects the address bar with

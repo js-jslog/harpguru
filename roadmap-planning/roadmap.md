@@ -68,7 +68,9 @@ warning, is done**: merged 2026-11-30 as #191, and v18.7.0 was in production by 
 with no 16 KB notification since 17 November. **R8 merged 2026-12-08 as #194, v18.8.0**;
 its section, "R8 and Play's DEX optimisation warning", says what's left. Play's deadline for
 it is February 2027. **Found 2026-12-08: Apple wants the iOS 27 SDK from April 2027**; see
-"The iOS 27 SDK for App Store uploads". The status tables in
+"The iOS 27 SDK for App Store uploads". **Item 3, the creator tag, is reserved and parked,
+2026-12-08**: its key `c` is reserved, and the rest waits on whether the app may ever send an
+anonymous request; see item 3. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -628,30 +630,47 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    Then **R8**, its own PR, once v18.7.0 has merged: see "R8 and Play's DEX optimisation
    warning", below. Settled 2026-11-29 with the user that it doesn't ride in v18.7.0.
    It comes before item 3: settled with the user on 2026-11-30.
-3. **The creator tag.** Phase E planned "an optional creator tag in the URL" so a
-   publisher's own links can be counted, but the request logs already record the whole
-   query, and the URL format ignores unknown keys, so most of it can come now: the
-   evidence for the Hohner approach is a partner's links counted from their first week, not
-   from Phase E. To settle in the PR:
-   - reserve a key, such as `c`, in the frozen URL table, so nothing claims it later;
-   - whether the pages keep it when they correct the address, since today they drop it,
-     and a link copied from the address bar would lose it;
-   - whether the app gets a way to add it to the links it shares, since the share button
-     writes canonical links and a partner would otherwise add it by hand;
-   - what a tag's value may be, and who gives it out: free text lets anyone use a partner's
-     tag, the provenance problem Phase E's verified publishers solve, so a first version may
-     only need to be good enough for counting, with keys read case-insensitively and the
-     whole query under its 1,000-character limit;
-   - where the reserved key is written down: both the findings' "Phase B: the URL format"
-     table and the header comment in `packages/harpstrata/src/setup-url/setup-url.ts`;
-   - whether `/t/` keeps it as well as `/s/` and `/e/`, and whether `Setup` carries it, so a
-     tagged link opened into a harp face and shared again keeps its tag (today the browser
-     hand-off keeps it, since it passes the query unchanged, and re-sharing drops it);
-   - **the privacy policy**: if the app adds a tag, a shared link carries something about
-     whoever shared it, and the app keeps a setting for the first time. The app's policy says
-     "The link contains the setup and nothing about you" and that nothing is kept, so update
-     it, and check harpguru.com's notice, before that ships.
-   Then share a tagged link with Ronnie, per "Partner strategy".
+3. **The creator tag. Reserved, and the rest parked, 2026-12-08, with the user.** The key `c`
+   is reserved in the URL format (the findings' table and the header of `setup-url.ts`), read
+   and written by nothing, so no other meaning can claim it before a printed link needs it.
+   Nothing else is built. The facts behind this are in the findings' "The creator tag: what
+   the logs can count".
+
+   **Why it's parked rather than built.** The tag exists to show a partner's direct reach:
+   loads of the links they handed out, to keep Ronnie motivated, and as supporting evidence
+   for Hohner, whose main pitch is Phase D's aggregate demand signal and needs no tag. Settled
+   with the user: **direct reach only, never passed on.** A re-share, a copied address or a
+   bookmark doesn't count for the creator, and the pages already drop the tag when they
+   correct their address, which is what that needs. Three things stood in the way of building
+   more now:
+   - **Opens straight into the app are never logged.** The operating system hands a `/s/` link
+     to the app without asking harpguru.com. Teachers who promote the app, Ronnie first among
+     them, would look smallest for doing what the product wants. Any tagging built before
+     this is answered builds that bias in.
+   - **The logs count opens, not people.** No IP address and no cookie, by choice since
+     2026-11-27, so a class coming back through the same link many times looks like many
+     visitors. On small numbers, how a link happens to be used can swamp the count. A report
+     says "opens of links handed out", never "people reached".
+   - **Tagging by hand won't happen consistently**, and a partner won't add a tag on every
+     share. Waiting for Phase E doesn't make it automatic: the app has no login, ever (a
+     locked decision), so the share button can't know who is sharing. Phase E can issue a
+     tag, ideally as a link the partner taps once to save it in the app, and check at counting
+     time that it was issued; the app's part is still a saved-tag setting.
+
+   **What unparks it:** the user's decision whether the app may ever send an anonymous request,
+   for example when it opens a link. That is Phase D2's telemetry question arriving early, so
+   it is decided with item 5. Then the tag is designed in one piece: an issued code, a one-tap
+   link that saves it in the app, the app's setting, the app's request on opening a link, and
+   counts from the logs and those requests together. Not checked: whether the UK's Data (Use
+   and Access) Act 2025 exception for analytics used for statistics, with an opt-out, is in
+   force and would cover that request without opt-in consent.
+
+   Settled along the way, for when it is built: values lower-case `[a-z0-9-]` up to about 32
+   characters, read case-insensitively, anything else ignored; the app's privacy policy and
+   harpguru.com's notice gain a line before tagged links are handed out.
+
+   **The approach to Ronnie doesn't wait for it.** Per "Partner strategy", it leads with what
+   he gets, links that work for his whole audience; numbers matter for Hohner, at Phase D.
 4. **Learning resources in this repo.** On harpguru-cloud's advice, the material on what
    this repo built goes here rather than into harpguru-cloud's `docs/learning`: how the
    release and deploy pipelines sign in to everything (GitHub secrets and environments,
@@ -982,7 +1001,8 @@ whole audience** — desktop viewers, and people who have never installed the ap
 handing students an advert. That the attribution numbers then count his entire reach is the
 part that matters to us, and it lands better as a consequence than as the pitch. Counting
 *his* links apart from everyone else's needs the creator tag, brought forward on 2026-11-29 to
-"After Phase B", item 3; until it exists, the numbers are for setups, not people.
+"After Phase B", item 3, which was parked on 2026-12-08 until opens in the app can be counted
+too; until it exists, the numbers are for setups, not people.
 
 **Approach Hohner during Phase D, with a report in hand rather than an idea.** An idea asks
 them to imagine something; a working feature with three months of numbers asks them to make
