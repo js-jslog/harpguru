@@ -196,6 +196,23 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### Apple's iOS 27 SDK notice, 2026-12-08
+
+Apple's email to the owner after 18.8.0's TestFlight upload, read by the user on 2026-12-08;
+a session here can't see App Store Connect.
+
+- **18.8.0 build 48 was delivered, with a warning, ITMS-90725**: "This app was built with
+  the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27
+  SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect
+  or submitted for distribution." Delivery succeeded, so it blocks nothing until April 2027.
+- **The SDK comes from EAS's build image, not this repo.** `eas.json` names no `image` for
+  iOS, so EAS picks its default for Expo 57, which carried Xcode with the iOS 26.5 SDK. The
+  roadmap's "The iOS 27 SDK for App Store uploads" says what is left to find out.
+- **Which upload it was isn't certain.** The test build of `178-r8` included iOS, by the
+  user's choice, as well as the release; both are 18.8.0, and iOS build numbers are counted
+  apart from Android's version codes, so build 48 doesn't say which. It doesn't matter: both
+  were built the same way.
+
 ### R8, and what 18.7.0 in production showed, 2026-12-07
 
 The roadmap's "After Phase B", item 2's last step, and the start of "R8 and Play's DEX
