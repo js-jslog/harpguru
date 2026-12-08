@@ -13,7 +13,18 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 - Fixed: for any bug fixes.
 - Security: to invite users to upgrade in case of vulnerabilities.
 
-## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.7.0...master) - yyyy-mm-dd
+## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.8.0...master) - yyyy-mm-dd
+
+## [v11.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.8.0) - 2026-12-07
+
+### Added
+
+- MINOR: R8 in Android release builds, through `expo-build-properties` and its
+  `android.enableMinifyInReleaseBuilds`. Expo's generated `build.gradle` sets
+  `minifyEnabled` from that property and defaults it to false, so no release
+  had run R8, and Android vitals put the app's DEX obfuscation at 1%, below
+  Play's 25% threshold, with a deadline in February 2027. Resource shrinking
+  stays off, so this release changes one thing in the Android build
 
 ## [v11.2.0](https://github.com/js-jslog/harpguru/releases/tag/v18.7.0) - 2026-11-29
 
@@ -367,7 +378,8 @@ AT THIS POINT THE TAGS ARE NOW MADE IN THE `harpguru` PROJECT AND MAY NO LONGER 
 
 ## Github release list
 
-- [unreleased](https://github.com/js-jslog/harpguru/compare/v18.7.0...HEAD)
+- [unreleased](https://github.com/js-jslog/harpguru/compare/v18.8.0...HEAD)
+- [v11.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.8.0)
 - [v11.2.0](https://github.com/js-jslog/harpguru/releases/tag/v18.7.0)
 - [v11.1.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0)
 - [v11.0.0](https://github.com/js-jslog/harpguru/releases/tag/v18.0.0)

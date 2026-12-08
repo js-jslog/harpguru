@@ -64,9 +64,10 @@ External resources:
 2026-11-29: that sent it to Play's beta track and submitted it for Apple's Beta App Review.
 It reaches everyone once promoted to production, item 1 of "After Phase B". What comes next,
 and in what order, is under "After Phase B: the order, settled 2026-11-29". **Item 2, the 16 KB
-warning, merged 2026-11-30 as #191**, releasing v18.7.0 to the stores' testers; what's left is
-its promotion and whether the Console's warning clears, as its "Where it stands" says. R8
-comes next. The status tables in
+warning, is done**: merged 2026-11-30 as #191, and v18.7.0 was in production by 2026-12-07,
+with no 16 KB notification since 17 November. **In progress, 2026-12-07: R8**, on `178-r8`;
+its section, "R8 and Play's DEX optimisation warning", says what's left. Play's deadline for
+it is February 2027. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -614,7 +615,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       also redeploys the widget, since `deploy-widget.yml` runs on any change to `yarn.lock`.
       Expect that: its export was checked on the branch on 2026-11-30, and builds as before,
       at 1.8 MB, without the packages `expo-router` brought.
-   5. **Promote 18.7.0 to production** in both stores (item 1's step, for the newer
+   5. ***Done 2026-12-07: 18.7.0 is in production, and no 16 KB notification has come since
+      17 November, so nothing more is traced; see the findings.*** **Promote 18.7.0 to
+      production** in both stores (item 1's step, for the newer
       version, which overtakes 18.6.0 whether or not that was promoted), and ask the
       user whether the Console's warning clears for its version code. If it doesn't, the
       next suspects are the r27 builds that aren't r27b: `libc++_shared.so` (r27-beta1)
@@ -692,11 +695,20 @@ the deadline." The cause: release builds don't run R8, Android's shrinker and ob
 because nothing turns it on. `app.json` has no `expo-build-properties` plugin, and Expo
 generates the Android project at build time, so there is no Gradle file in the repo to read.
 
-How to start, on a branch off `master` once v18.7.0 has merged, such as `178-r8`:
+How to start, on a branch off `master` once v18.7.0 has merged, such as `178-r8`. *Begun
+2026-12-07 on `178-r8`: steps 1 and 2 are done, and the version is cut as v18.8.0, with
+#193's `harpstrata` fix alongside; see the findings' "R8, and what 18.7.0 in production
+showed, 2026-12-07". Step 4's test build runs before the PR merges: the user first chose
+to skip it and test in open testing, then, the same day, chose the test build, since a
+failure in open testing would cost a version. Steps 4 and 5 are done, 2026-12-08: the
+test build works on Android, and its bundle shows R8 shrank and obfuscated the code but
+didn't optimise it; see the findings' R8 section. What's left is merging, then step 7.*
 
-1. **Ask the user** for the deadline's date (the issue's "Learn more" in Android vitals may
+1. ***Done: the deadline is February 2027, and the warning shows against 18.7.0.*** **Ask
+   the user** for the deadline's date (the issue's "Learn more" in Android vitals may
    give it) and whether the warning still shows against the newest version code.
-2. **Turn R8 on** with the `expo-build-properties` config plugin, installed with
+2. ***Done: `enableMinifyInReleaseBuilds` only; resource shrinking stays off.*** **Turn R8
+   on** with the `expo-build-properties` config plugin, installed with
    `npx expo install expo-build-properties` so its version matches Expo 57, and listed in
    `app.json`'s `plugins`. The setting is believed to be `android.enableMinifyInReleaseBuilds:
    true`, with `enableShrinkResourcesInReleaseBuilds` beside it and `extraProguardRules` for
@@ -707,13 +719,24 @@ How to start, on a branch off `master` once v18.7.0 has merged, such as `178-r8`
    Hermes and the Expo modules ship their own keep rules, so most of the app should be fine.
    What breaks shows up only at run time, as a crash at start or a feature that does
    nothing.
-4. **Cut the version first, then a test build** (as item 2's step 4 says, and
-   `docs/release-pipeline.md`, "Running a test build"), and use it on a device: both harp
-   faces, every menu, a quiz, the share sheet and its QR code, and a `/s/` link into the
-   app.
-5. **Check the bundle.** Its native libraries, as in the findings' "How to check an Android
+4. ***Done, 2026-12-08: passed on Android.*** **Cut the version first, then a test
+   build** (as item 2's step 4 says, and `docs/release-pipeline.md`, "Running a test
+   build"), before the PR merges. Android is what matters, since R8 doesn't touch iOS.
+   Install it from Play's internal track and check, on a device:
+   - the app starts, from cold, and again after being closed;
+   - both harp faces show and respond;
+   - every menu opens, and a change made in each takes effect;
+   - a quiz runs to the end;
+   - the share sheet opens and shows its QR code;
+   - a `/s/` link opens the app at the shared setup, which also tests #193's fix.
+
+   Something that does nothing, or a crash, is R8's likely signature: stop, and add a keep
+   rule through `extraProguardRules` rather than merging. Only a pass merges the PR.
+5. ***Done, 2026-12-08: about 7.8 MB of `.dex`, and a mapping file; optimisation off.***
+   **Check the bundle.** Its native libraries, as in the findings' "How to check an Android
    bundle", to be sure nothing regressed. Then its code:
-   `unzip -l <aab> | grep -E 'base/dex/classes|obfuscation'`. Expected, unverified: the
+   `unzip -l <aab> | grep -E 'base/dex/classes|obfuscation'`, and R8's own report of what it
+   did, `unzip -p <aab> BUNDLE-METADATA/com.android.tools/r8.json`. Expected, unverified: the
    `.dex` files are much smaller than 18.7.0's, the baseline in the findings (about
    21.5 MB), and a mapping file appears under
    `BUNDLE-METADATA/com.android.tools.build.obfuscation/`, which Play uses to de-obfuscate

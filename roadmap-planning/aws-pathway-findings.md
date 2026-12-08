@@ -196,6 +196,68 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### R8, and what 18.7.0 in production showed, 2026-12-07
+
+The roadmap's "After Phase B", item 2's last step, and the start of "R8 and Play's DEX
+optimisation warning". The Console's words are the user's, read on 2026-12-07; a session here
+can't see the Console.
+
+- **18.7.0 is in production**, by the user's report on 2026-12-07.
+- **The 16 KB notification hasn't come back.** The last one is dated 17 November 2026, before
+  18.6.0 was built, and it appeared only in the Console's unread notifications, never on the
+  dashboard, by the user's reading. Nothing has come for 18.6.0 or 18.7.0. Play never named a
+  library, so this doesn't prove which change cleared it, but with the r25c library gone from
+  18.7.0's bundle (the next section) nothing is left to trace. `libc++_shared.so` and
+  `libzstd-kmp.so` stay untraced unless a notification returns.
+- **The DEX warning still shows, against 18.7.0**: "DEX code optimisation is below our
+  threshold … Obfuscation (1%) … Percentages under 25% in any category of your app may impact
+  your visibility and publishing capabilities on Google Play." Expected: 18.7.0 changed
+  nothing about R8. **Its deadline is February 2027**, by the user's reading; the day wasn't
+  given.
+- **One recommendation is left, of two**: "Your app uses deprecated APIs or parameters for
+  edge-to-edge". "Remove resizability and orientation restrictions" is gone, though 18.7.0 kept
+  `"orientation": "landscape"`. The cause isn't known; nothing here changed it.
+- **Why no release ran R8, confirmed.** `npx expo prebuild --platform android` (run locally on
+  `178-r8`, then deleted) generates an `android/app/build.gradle` whose release build type sets
+  `minifyEnabled` from the Gradle property `android.enableMinifyInReleaseBuilds`, defaulting to
+  `false`. Nothing set it.
+- **The fix, on `178-r8`**: `expo-build-properties` `~57.0.24`, installed with
+  `npx expo install`, and in `app.json`'s plugins with `android.enableMinifyInReleaseBuilds:
+  true`. Prebuild then writes `android.enableMinifyInReleaseBuilds=true` to
+  `gradle.properties`. The option names were checked in the installed package's
+  `build/pluginConfig.d.ts`, not taken from memory. `enableShrinkResourcesInReleaseBuilds` is
+  left off: it removes resources that look unused, React Native finds some images by name at
+  run time, and one change per release is the rule 18.7.0 kept.
+- **Cut as v18.8.0** (the app's package at 11.3.0), with #193's `harpstrata` fix (11.3.0)
+  alongside, which is JavaScript and leaves the Android build alone. **A test build comes
+  first**, before the PR merges, checked on an Android device as the roadmap's R8 step 4
+  lists. The user first chose to skip it and test in open testing, then chose the test build
+  the same day: otherwise the first R8 build anyone used would be the one open testers got,
+  and a failure there would cost a version (`docs/release-pipeline.md`, "An abandoned
+  release still burns a version").
+- **18.8.0's test build works on Android**, by the user's test on 2026-12-08, through the
+  roadmap's R8 step 4 list.
+- **18.8.0's test build bundle, checked 2026-12-08**: `com.jslog.harpguru` 18.8.0, version
+  code 48, SDK 57.0.0. Native libraries as in 18.7.0: all 122 `LOAD` segments in the 64-bit
+  libraries are `0x4000`, the bundle packs at 16 KB, and every library is r27b except
+  `libc++_shared.so` (r27-beta1) and `libzstd-kmp.so` (r27).
+- **R8 ran.** The code is two `.dex` files of 7,269,872 and 577,988 bytes, about 7.8 MB,
+  against 18.7.0's 21.5 MB in three.
+  `BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map` is there, 24.6 MB (2.8 MB compressed), for Play to de-obfuscate crash reports. The whole
+  `.aab` is still about 61 MB against 18.7.0's 59 MB: the code is a small part of it, and the
+  mapping file and the native libraries' debug symbols in `BUNDLE-METADATA` (23.7 MB
+  compressed) are uploaded to Play but never reach a device. 18.7.0's metadata wasn't listed,
+  so the 2 MB difference isn't fully accounted for.
+- **R8 shrank and obfuscated, but didn't optimise.** Its own report in the bundle,
+  `BUNDLE-METADATA/com.android.tools/r8.json` (R8 8.12.14), has `isShrinkingEnabled` and
+  `isObfuscationEnabled` true and `isOptimizationsEnabled` false, with
+  `noObfuscationPercentage` 11.51, `noShrinkingPercentage` 11.59 and
+  `noOptimizationPercentage` 100.0. So about 88% of the code is now obfuscated, against
+  Play's 1%. Optimisation is off because, it is believed, Expo's generated `build.gradle`
+  uses the `proguard-android.txt` defaults, which say `-dontoptimize`, rather than
+  `proguard-android-optimize.txt`; not checked. Whether Play's warning also counts
+  optimisation isn't known: the warning as recorded names only obfuscation.
+
 ### Android's 16 KB memory pages, and what else the Play Console flags, 2026-11-29
 
 The roadmap's "After Phase B", item 2. The Play Console's own words, read by the user on
@@ -270,8 +332,8 @@ The roadmap's "After Phase B", item 2. The Play Console's own words, read by the
   - `deploy-widget.yml`, run `46520880307`, 21:50:14 to 21:51:25 UTC, success: set off by the
     change to `yarn.lock`, not by any page. The widget's export was checked on the branch
     beforehand, and built as before, at 1.8 MB.
-- **Not yet known: whether the warning clears**, which needs 18.7.0 on a track Play reads.
-  The roadmap's item 2, "Where it stands", has the remaining steps.
+- **Whether the warning clears**: no notification since 17 November, with 18.7.0 in
+  production; see "R8, and what 18.7.0 in production showed, 2026-12-07".
 - **The Console's "View details" on the 16 KB notification opens Android vitals**, which
   shows a different issue: "DEX code optimisation is below our threshold", with
   obfuscation at 1%, against bundle 38. "Percentages under 25% in any category of your app may
