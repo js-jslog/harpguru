@@ -1,6 +1,6 @@
 {
   "name": "harpguru-expo-boilerplate",
-  "version": "11.3.0",
+  "version": "12.0.0",
   "description": "An expo based boilerplate to run the harpguru-core app",
   "main": "index.ts",
   "scripts": {
@@ -28,7 +28,7 @@
     "expo-status-bar": "~58.0.6",
     "expo-system-ui": "~58.0.7",
     "expo-web-browser": "~58.1.0",
-    "harpguru-core": "^13.0.0",
+    "harpguru-core": "^14.0.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2",

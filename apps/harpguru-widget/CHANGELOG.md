@@ -13,7 +13,9 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 - Fixed: for any bug fixes.
 - Security: to invite users to upgrade in case of vulnerabilities.
 
-## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.6.0...HEAD) - yyyy-mm-dd
+## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.0.0...HEAD) - yyyy-mm-dd
+
+## [v2.0.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0) - 2026-12-09
 
 ### Changed
 
@@ -57,6 +59,7 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## Github release list
 
-- [unreleased](https://github.com/js-jslog/harpguru/compare/v18.6.0...HEAD)
+- [unreleased](https://github.com/js-jslog/harpguru/compare/v19.0.0...HEAD)
+- [v2.0.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0)
 - [v1.1.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0)
 - [v1.0.0](https://github.com/js-jslog/harpguru/releases/tag/v18.5.0)

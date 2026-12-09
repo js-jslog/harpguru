@@ -1,6 +1,6 @@
 {
   "name": "harpguru-widget",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "The public harp face: harpguru.com's setup links, embeds and tuning pages",
   "main": "index.ts",
   "scripts": {
@@ -16,7 +16,7 @@
   "dependencies": {
     "expo": "~58.1.2",
     "harpcovariance": "^8.0.0",
-    "harpguru-core": "^13.0.0",
+    "harpguru-core": "^14.0.0",
     "harpparts": "^10.0.0",
     "harpstrata": "^11.0.0",
     "react": "19.3.0",
