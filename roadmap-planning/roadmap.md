@@ -781,7 +781,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
         simulator in the container. Expo Go for SDK 55 and later isn't in the app stores,
         only at expo.dev/go (the old plan's §3.13), so ask the user whether to try the app in
         it first (`yarn tunnel` in the app) or go straight to the test build.
-     7. **The user's part**: dispatch a test build on both platforms (`docs/release-pipeline.md`,
+     7. *Steps 3 to 6 done 2026-12-09: upgraded, cut as v19.0.0 and pushed; see the findings'
+        "Expo 57 to 58". Expo Go was skipped for the test build, by the user's choice.*
+        **The user's part**: dispatch a test build on both platforms (`docs/release-pipeline.md`,
         "Running a test build"), use it on both phones through the R8 step 4 list, copy in
         the `.aab`, and report whether Apple's ITMS-90725 warning comes with the iOS upload.
         Check the `.aab` as in the findings' "How to check an Android bundle", including the
