@@ -705,13 +705,18 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      due April 2027, if 5a hasn't settled it), **return to it before the next redesign
      stage**, as its own PR.
 
+   **2026-12-09: 18.8.0 is not yet in production**, by the user at the start of 5a. The user
+   asked that every session keep checking, through the whole redesign and not only at its
+   start, whether the deadlined fixes have done their job in the Play Console (R8's DEX
+   warning) and App Store Connect (ITMS-90725), and return to any that haven't.
+
    Not checked: whether 18.8.0 can still be promoted once a later release has replaced it on
    Play's beta track. If 5a is ready to merge before 18.8.0 is promoted, ask the user before
    merging.
 
    | Stage | What | Status |
    | --- | --- | --- |
-   | 5a | **Upgrade Expo**, from 57 to 58, released on its own | not started |
+   | 5a | **Upgrade Expo**, from 57 to 58, released on its own | in progress on `178-expo-58` |
    | 5b | **Review performance and animation**: a ranked list of findings, no changes | not started |
    | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started |
    | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
@@ -746,7 +751,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
         by `docs/release-pipeline.md`: it bumps `ios.buildNumber` and `android.versionCode`,
         which the release check now refuses, builds Android only, locally, and tests in Expo
         Go. Don't follow those.
-     2. **Read Expo's SDK 58 changelog and upgrade guide**, and React Native's and
+     2. ***Done 2026-12-09, steps 1 and 2: see the findings' "Expo 57 to 58: what the upgrade
+        brings". SDK 58's default EAS image has Xcode 27.1, and its Android template turns R8
+        optimisation on.*** **Read Expo's SDK 58 changelog and upgrade guide**, and React Native's and
         Reanimated's for the versions it brings, against what this app uses. Check whether
         SDK 58's default EAS build image carries Xcode 27 (see "The iOS 27 SDK for App Store
         uploads" for what to do if not). Record the analysis as a dated section of the
@@ -762,7 +769,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      4. **The root's `app.json` and `eas.json` are stale leftovers** (`com.jslog.root`, another
         project ID, no submit profiles); the real ones are under
         `apps/harpguru-expo-boilerplate/`. Don't upgrade from the root. Propose deleting the
-        root copies to the user, in 5a or apart.
+        root copies to the user, in 5a or apart. *Agreed 2026-12-09: deleted in 5a.*
      5. **CHANGELOGs**: an Expo SDK or React Native upgrade has always been `MAJOR:` (the
         app's 17.0.0, 10.0.0 and earlier; `harpguru-core`'s React Native peer), exact pins
         `MINOR:`. Entries in the app's, `harpguru-core`'s and the widget's CHANGELOGs, so the
@@ -892,7 +899,9 @@ didn't optimise it; see the findings' R8 section. Merged 2026-12-08 as #194; wha
    `BUNDLE-METADATA/com.android.tools.build.obfuscation/`, which Play uses to de-obfuscate
    crash reports. 18.6.0's bundle has none; 18.7.0's wasn't checked for one.
 6. **Record it** in the findings, dated, and bump the learning companion's cache stamp.
-7. **What clears the warning isn't known**: whether a build with R8 on any track is enough,
+7. *2026-12-09: Expo 58, stage 5a, builds with `proguard-android-optimize.txt`, so R8 will
+   optimise from v19.0.0; see the findings' "Expo 57 to 58". Watch which release clears the
+   warning.* **What clears the warning isn't known**: whether a build with R8 on any track is enough,
    or only one in production. Ask the user to watch Android vitals after the release and
    after its promotion, and record which one cleared it.
 
@@ -916,6 +925,8 @@ What to find out first, none of it checked yet:
    profile, which `test-build.yml` and `release.yml` both use. Then a test build on iOS,
    used on a device, and a check that Apple's warning doesn't come back.
 
+*Checked 2026-12-09: SDK 58's default EAS image is `macos-tahoe-26.6-xcode-27.1`, so 5a needs
+no `ios.image`; what is left is the test build's upload arriving without ITMS-90725.*
 *Since 2026-12-08 the Expo 58 upgrade, stage 5a, answers this: if SDK 58's default EAS image
 carries Xcode 27, nothing more is needed; if not, set an explicit `ios.image` that does, in
 `apps/harpguru-expo-boilerplate/eas.json`'s `production` profile, as part of 5a.*
