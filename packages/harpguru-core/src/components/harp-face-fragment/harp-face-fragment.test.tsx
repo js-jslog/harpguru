@@ -1,7 +1,7 @@
 import 'react-native'
 import React from 'react'
-import { render } from '@testing-library/react-native'
 
+import { renderInGestureRoot } from '../../testing'
 import {
   inactiveCellsHarpStrata,
   mockStoreImplementation,
@@ -19,7 +19,7 @@ test('A snapshot of an unbounded HarpFaceFragment', () => {
       sourceHarpStrata: inactiveCellsHarpStrata,
     })
   )
-  const { toJSON } = render(
+  const { toJSON } = renderInGestureRoot(
     <HarpFaceFragment
       xRange={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
       harpfaceIndex={'harpface1'}
@@ -37,7 +37,7 @@ test('A snapshot of a bounded HarpFaceFragment - we should expect fewer rows sin
     })
   )
 
-  const { toJSON } = render(
+  const { toJSON } = renderInGestureRoot(
     <HarpFaceFragment
       xRange={[0, 1, 2, 3, 4, 5, 6, 7, 8]}
       harpfaceIndex={'harpface1'}

@@ -1,6 +1,6 @@
 import { DegreeIds } from 'harpparts'
-import { render } from '@testing-library/react-native'
 
+import { renderInGestureRoot } from '../../../../testing'
 import { mockStoreImplementation } from '../../../../test-resources'
 import { useHarpGuruStore } from '../../../../store'
 
@@ -22,9 +22,9 @@ test('getHarpCells returns an array of HarpCells, with a sample containing the e
   const yCoord = 2
   const xRange = [1, 2, 3]
   const harpCells = getHarpCells(yCoord, xRange, 'harpface1')
-  const { getByText: getByText_0 } = render(harpCells[0])
-  const { getByText: getByText_1 } = render(harpCells[1])
-  const { getByText: getByText_2 } = render(harpCells[2])
+  const { getByText: getByText_0 } = renderInGestureRoot(harpCells[0])
+  const { getByText: getByText_1 } = renderInGestureRoot(harpCells[1])
+  const { getByText: getByText_2 } = renderInGestureRoot(harpCells[2])
 
   expect(getByText_0(DegreeIds.Sixth)).toBeTruthy()
   expect(getByText_1(DegreeIds.Root)).toBeTruthy()

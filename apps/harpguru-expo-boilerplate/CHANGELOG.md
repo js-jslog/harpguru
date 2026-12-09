@@ -15,6 +15,20 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.8.0...master) - yyyy-mm-dd
 
+### Changed
+
+- MAJOR: Expo SDK upgraded from 57 to 58, whose default EAS image builds iOS
+  with Xcode 27, as Apple requires for uploads from April 2027 (ITMS-90725)
+- MAJOR: React upgraded from 19.2 to 19.3
+- MAJOR: React Native upgraded from 0.86 to 0.88
+- MAJOR: react-native-gesture-handler upgraded from 2.32 to 3.3
+- MINOR: react-native-reanimated upgraded to 4.7.1 and react-native-worklets to
+  0.13.0, both pinned exactly to Expo 58's own pins
+- MINOR: Android release builds are optimised by R8 as well as shrunk and
+  obfuscated: Expo 58's generated `build.gradle` uses
+  `proguard-android-optimize.txt` where 57's used `proguard-android.txt`
+- MINOR: Jest upgraded from 29 to 30, with `jest-expo` 58
+
 ## [v11.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.8.0) - 2026-12-07
 
 ### Added

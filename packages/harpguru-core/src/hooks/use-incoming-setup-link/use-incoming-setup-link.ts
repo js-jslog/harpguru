@@ -44,8 +44,8 @@ export const useIncomingSetupLink = (): readonly [
 
   useEffect(() => {
     let isMounted = true
-    const receive = (url: string | null) => {
-      if (!isMounted || url === null) return
+    const receive = (url: string | null | undefined) => {
+      if (!isMounted || url === null || url === undefined) return
       const incoming = readIncomingSetupLink(url)
       if (incoming !== undefined) setLink(incoming)
     }
