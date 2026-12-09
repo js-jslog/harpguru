@@ -689,13 +689,25 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    record of where it came from and what remains. Each stage is its own PR, and so its own
    release to Play's beta track and Apple's review.
 
-   **Production is held for the redesign's releases**, from 5a's on, until the whole redesign
-   is ready (promotion is the user's step), so Ronnie meets one coherent app. 18.8.0 is from
-   before the redesign, and promoting it doesn't break the hold; it is also R8 step 7's
-   evidence for Play's February 2027 DEX deadline. *Recommended to the user 2026-12-08, not
-   yet confirmed: promote 18.8.0 before 5a's release reaches beta.* If the redesign runs
-   into February with the DEX warning still showing, ask the user before then whether to
-   promote anyway.
+   **Production is held for the redesign's look**: the releases that change how the app looks
+   or is laid out (5d, 5e and 5f) aren't promoted until all of them are ready (promotion is
+   the user's step), so Ronnie meets one coherent app. 5a, the Expo upgrade, changes nothing
+   to see, so it isn't held: it merges and may be promoted on its own.
+
+   **Watch for 18.8.0's promotion, and the deadlines behind it.** The user wants 18.8.0 in
+   production as soon as Play allows: it waits up to a week for its testing view to
+   complete, then a review for production (the user, 2026-12-09). The redesign doesn't wait
+   for it. Every session working on item 5 asks the user, at its start, whether 18.8.0 (or
+   a later release) has reached production, and records it here. Once it has:
+   - ask whether Android vitals still shows the DEX optimisation warning (R8 step 7, Play's
+     deadline February 2027), and record the answer in the findings;
+   - if any deadlined warning is unresolved (the DEX warning, or Apple's iOS 27 SDK notice,
+     due April 2027, if 5a hasn't settled it), **return to it before the next redesign
+     stage**, as its own PR.
+
+   Not checked: whether 18.8.0 can still be promoted once a later release has replaced it on
+   Play's beta track. If 5a is ready to merge before 18.8.0 is promoted, ask the user before
+   merging.
 
    | Stage | What | Status |
    | --- | --- | --- |
