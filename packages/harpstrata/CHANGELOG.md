@@ -15,6 +15,12 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.8.0...HEAD) - yyyy-mm-dd
 
+### Changed
+
+- MINOR: Reserved the setup URL key `c` for a creator tag. Nothing reads or
+  writes it yet, and a page correcting its address drops it, so a tag is never
+  passed on. A test pins that behaviour.
+
 ## [v11.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.8.0) - 2026-12-07
 
 ### Fixed

@@ -68,7 +68,12 @@ warning, is done**: merged 2026-11-30 as #191, and v18.7.0 was in production by 
 with no 16 KB notification since 17 November. **R8 merged 2026-12-08 as #194, v18.8.0**;
 its section, "R8 and Play's DEX optimisation warning", says what's left. Play's deadline for
 it is February 2027. **Found 2026-12-08: Apple wants the iOS 27 SDK from April 2027**; see
-"The iOS 27 SDK for App Store uploads". The status tables in
+"The iOS 27 SDK for App Store uploads". **Item 3, the creator tag, is reserved and parked,
+2026-12-08**: its key `c` is reserved, and the rest waits on whether the app may ever send an
+anonymous request; see item 3. **Next is item 5, the redesign, settled 2026-12-08**, starting
+with an Expo upgrade; its table records progress. Item 5 and item 3's reservation were
+written on `178-creator-tag`: **if `master` has no item 5, that branch's PR hasn't merged
+yet**; ask the user to merge it before branching for 5a. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -517,12 +522,12 @@ AWS: S3 · CloudFront behaviours · Cache policies · Response headers policies 
 Recorded with the user on 2026-11-29, as v18.6.0 was about to merge, so the plan doesn't live
 only in one session's memory. Each item is its own PR in this repo unless it says otherwise.
 
-1. **Promote v18.6.0 to production in both stores.** The merge reaches open testers only;
+1. ***Done: overtaken by 18.7.0, in production by 2026-12-07.*** **Promote v18.6.0 to production in both stores.** The merge reaches open testers only;
    until the production release carries it, almost nobody can make a setup link. The user's
    step, in the stores' consoles. *2026-11-30: promoting 18.6.0 brings the share button but
    not the 16 KB fix, since Android 18.6.0 carries the library item 2 removes. The user is
    promoting 18.6.0 as soon as both stores' reviews finish; 18.7.0 follows it.*
-2. **Android's 16 KB memory pages. Next, now that v18.6.0 is merged.** The Play Console
+2. ***Done: merged 2026-11-30 as #191, v18.7.0.*** **Android's 16 KB memory pages.** The Play Console
    warns that the app may crash on devices with 16 KB memory pages. Google Play requires apps
    targeting Android 15 and later to support them. The user's reading on 2026-11-29 was that
    the deadline is a month or two away; unverified, and a recollection that the requirement
@@ -628,30 +633,47 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    Then **R8**, its own PR, once v18.7.0 has merged: see "R8 and Play's DEX optimisation
    warning", below. Settled 2026-11-29 with the user that it doesn't ride in v18.7.0.
    It comes before item 3: settled with the user on 2026-11-30.
-3. **The creator tag.** Phase E planned "an optional creator tag in the URL" so a
-   publisher's own links can be counted, but the request logs already record the whole
-   query, and the URL format ignores unknown keys, so most of it can come now: the
-   evidence for the Hohner approach is a partner's links counted from their first week, not
-   from Phase E. To settle in the PR:
-   - reserve a key, such as `c`, in the frozen URL table, so nothing claims it later;
-   - whether the pages keep it when they correct the address, since today they drop it,
-     and a link copied from the address bar would lose it;
-   - whether the app gets a way to add it to the links it shares, since the share button
-     writes canonical links and a partner would otherwise add it by hand;
-   - what a tag's value may be, and who gives it out: free text lets anyone use a partner's
-     tag, the provenance problem Phase E's verified publishers solve, so a first version may
-     only need to be good enough for counting, with keys read case-insensitively and the
-     whole query under its 1,000-character limit;
-   - where the reserved key is written down: both the findings' "Phase B: the URL format"
-     table and the header comment in `packages/harpstrata/src/setup-url/setup-url.ts`;
-   - whether `/t/` keeps it as well as `/s/` and `/e/`, and whether `Setup` carries it, so a
-     tagged link opened into a harp face and shared again keeps its tag (today the browser
-     hand-off keeps it, since it passes the query unchanged, and re-sharing drops it);
-   - **the privacy policy**: if the app adds a tag, a shared link carries something about
-     whoever shared it, and the app keeps a setting for the first time. The app's policy says
-     "The link contains the setup and nothing about you" and that nothing is kept, so update
-     it, and check harpguru.com's notice, before that ships.
-   Then share a tagged link with Ronnie, per "Partner strategy".
+3. **The creator tag. Reserved, and the rest parked, 2026-12-08, with the user.** The key `c`
+   is reserved in the URL format (the findings' table and the header of `setup-url.ts`), read
+   and written by nothing, so no other meaning can claim it before a printed link needs it.
+   Nothing else is built. The facts behind this are in the findings' "The creator tag: what
+   the logs can count".
+
+   **Why it's parked rather than built.** The tag exists to show a partner's direct reach:
+   loads of the links they handed out, to keep Ronnie motivated, and as supporting evidence
+   for Hohner, whose main pitch is Phase D's aggregate demand signal and needs no tag. Settled
+   with the user: **direct reach only, never passed on.** A re-share, a copied address or a
+   bookmark doesn't count for the creator, and the pages already drop the tag when they
+   correct their address, which is what that needs. Three things stood in the way of building
+   more now:
+   - **Opens straight into the app are never logged.** The operating system hands a `/s/` link
+     to the app without asking harpguru.com. Teachers who promote the app, Ronnie first among
+     them, would look smallest for doing what the product wants. Any tagging built before
+     this is answered builds that bias in.
+   - **The logs count opens, not people.** No IP address and no cookie, by choice since
+     2026-11-27, so a class coming back through the same link many times looks like many
+     visitors. On small numbers, how a link happens to be used can swamp the count. A report
+     says "opens of links handed out", never "people reached".
+   - **Tagging by hand won't happen consistently**, and a partner won't add a tag on every
+     share. Waiting for Phase E doesn't make it automatic: the app has no login, ever (a
+     locked decision), so the share button can't know who is sharing. Phase E can issue a
+     tag, ideally as a link the partner taps once to save it in the app, and check at counting
+     time that it was issued; the app's part is still a saved-tag setting.
+
+   **What unparks it:** the user's decision whether the app may ever send an anonymous request,
+   for example when it opens a link. That is Phase D2's telemetry question arriving early, so
+   it is decided with item 6: ask the user at stage 5g, before item 6 begins. Then the tag is designed in one piece: an issued code, a one-tap
+   link that saves it in the app, the app's setting, the app's request on opening a link, and
+   counts from the logs and those requests together. Not checked: whether the UK's Data (Use
+   and Access) Act 2025 exception for analytics used for statistics, with an opt-out, is in
+   force and would cover that request without opt-in consent.
+
+   Settled along the way, for when it is built: values lower-case `[a-z0-9-]` up to about 32
+   characters, read case-insensitively, anything else ignored; the app's privacy policy and
+   harpguru.com's notice gain a line before tagged links are handed out.
+
+   **The approach to Ronnie doesn't wait for it.** Per "Partner strategy", it leads with what
+   he gets, links that work for his whole audience; numbers matter for Hohner, at Phase D.
 4. **Learning resources in this repo.** On harpguru-cloud's advice, the material on what
    this repo built goes here rather than into harpguru-cloud's `docs/learning`: how the
    release and deploy pipelines sign in to everything (GitHub secrets and environments,
@@ -660,13 +682,140 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    *Built: drafted by harpguru-cloud on 2026-11-29 as `178-learning-companion` (#189)*: `docs/learning/` (the tutor's prompt and its syllabus), the
    `refresh-learning` skill that maintains them, and a `CLAUDE.md` rule that a PR changing a
    file the tutor reads bumps its cache stamp.
-5. **Phase D's first half, then Phase C.** *Proposed 2026-11-29, not yet decided*: split
+5. **The redesign, then Ronnie. Next, settled 2026-12-08 with the user.** The app Ronnie is
+   shown should be one he can be newly keen on, so the redesign comes before the approach to
+   him, and before any more AWS work: the user accepted the delay to Phase D, and to sitting
+   SAA, knowingly. No time limit; the user checks in on progress, so the table below is the
+   record of where it came from and what remains. Each stage is its own PR, and so its own
+   release to Play's beta track and Apple's review.
+
+   **Production is held for the redesign's look**: the releases that change how the app looks
+   or is laid out (5d, 5e and 5f) aren't promoted until all of them are ready (promotion is
+   the user's step), so Ronnie meets one coherent app. 5a, the Expo upgrade, changes nothing
+   to see, so it isn't held: it merges and may be promoted on its own.
+
+   **Watch for 18.8.0's promotion, and the deadlines behind it.** The user wants 18.8.0 in
+   production as soon as Play allows: it waits up to a week for its testing view to
+   complete, then a review for production (the user, 2026-12-09). The redesign doesn't wait
+   for it. Every session working on item 5 asks the user, at its start, whether 18.8.0 (or
+   a later release) has reached production, and records it here. Once it has:
+   - ask whether Android vitals still shows the DEX optimisation warning (R8 step 7, Play's
+     deadline February 2027), and record the answer in the findings;
+   - if any deadlined warning is unresolved (the DEX warning, or Apple's iOS 27 SDK notice,
+     due April 2027, if 5a hasn't settled it), **return to it before the next redesign
+     stage**, as its own PR.
+
+   Not checked: whether 18.8.0 can still be promoted once a later release has replaced it on
+   Play's beta track. If 5a is ready to merge before 18.8.0 is promoted, ask the user before
+   merging.
+
+   | Stage | What | Status |
+   | --- | --- | --- |
+   | 5a | **Upgrade Expo**, from 57 to 58, released on its own | not started |
+   | 5b | **Review performance and animation**: a ranked list of findings, no changes | not started |
+   | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started |
+   | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
+   | 5e | **The restyle**: circular bend cells and the brass comb, straight into the app | not started |
+   | 5f | **The review's fixes**, alongside 5d and 5e or after them, as the ranking says | not started |
+   | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
+
+   **Keeping the table:** a stage's status is `not started`, `in progress on 178-<slug>`, then
+   `merged as #NNN, vX.Y.Z` (or `done, <date>` for a stage with no PR). The session doing a
+   stage updates its row on that stage's branch; the merge itself is recorded on the next
+   branch, as "Record … merge" commits have been (for example `f09fdea5`). Anything a stage
+   learns goes in the findings, dated, newest first.
+
+   **Who does what, throughout:** a session here edits, tests, commits and pushes. The user
+   opens and merges PRs, dispatches test builds (Actions → "Test build"), uses builds on an
+   Android phone and an iPhone, reads the Play Console, App Store Connect and Apple's emails,
+   copies files in with `docker cp` (the container's ID is its `hostname`), and promotes.
+
+   - **5a, Expo 57 to 58, first, by the user's choice**, though heavy: the animation and
+     performance work then happens once, on the stack it ships on, rather than being redone
+     after an upgrade the iOS 27 SDK deadline (April 2027) may force anyway. Expo 58 was
+     published on 2026-09-29, after iOS 27, and is npm's `latest`; 59 is in canary (npm, read
+     2026-12-08). **Go to 58 now; don't wait for 59** (the user, 2026-12-08): 58 to 59 later is
+     a smaller step than holding the redesign. On a branch off `master` such as
+     `178-expo-58`:
+     1. **Read how the last upgrade went**, for its traps only. The Expo 54 to 57 upgrade
+        (#165, v17.0.0) was planned in `EXPO_57_UPGRADE_PLAN.md`, deleted once done: read it
+        with `git show a89ffe4d:EXPO_57_UPGRADE_PLAN.md`. Traps that may recur:
+        `react-native-worklets` and Reanimated pinned exactly to the versions Expo's own
+        native binary carries; config keys removed from `app.json`'s schema; a Hermes
+        regression with worklets in one SDK. **Its build and release steps are superseded**
+        by `docs/release-pipeline.md`: it bumps `ios.buildNumber` and `android.versionCode`,
+        which the release check now refuses, builds Android only, locally, and tests in Expo
+        Go. Don't follow those.
+     2. **Read Expo's SDK 58 changelog and upgrade guide**, and React Native's and
+        Reanimated's for the versions it brings, against what this app uses. Check whether
+        SDK 58's default EAS build image carries Xcode 27 (see "The iOS 27 SDK for App Store
+        uploads" for what to do if not). Record the analysis as a dated section of the
+        findings before changing anything, and ask the user about anything that changes the
+        plan.
+     3. **Upgrade all three workspaces that pin the stack, in lockstep**:
+        `apps/harpguru-expo-boilerplate` (the app), `apps/harpguru-widget` and
+        `packages/harpguru-core`, each of which pins `expo` or Reanimated and worklets. In
+        each app, from its own directory (Yarn 1 workspaces), `npx expo install expo@^58.0.0
+        --fix`; `--fix` alone only aligns with the Expo already installed. Edit
+        `harpguru-core`'s `package.json` by hand to match. Reinstall from clean, then run
+        `npx expo-doctor` in the app.
+     4. **The root's `app.json` and `eas.json` are stale leftovers** (`com.jslog.root`, another
+        project ID, no submit profiles); the real ones are under
+        `apps/harpguru-expo-boilerplate/`. Don't upgrade from the root. Propose deleting the
+        root copies to the user, in 5a or apart.
+     5. **CHANGELOGs**: an Expo SDK or React Native upgrade has always been `MAJOR:` (the
+        app's 17.0.0, 10.0.0 and earlier; `harpguru-core`'s React Native peer), exact pins
+        `MINOR:`. Entries in the app's, `harpguru-core`'s and the widget's CHANGELOGs, so the
+        cut is expected to be the app's v19.0.0. Cut it with `/cut-release`, early.
+     6. **Check what can be checked here**: `yarn lint`, `yarn tsc`, `yarn test` (the pre-push
+        hook runs them), and the widget's web export, which the merge redeploys since
+        `deploy-widget.yml` runs on `yarn.lock`: it should build at about 1.8 MB with no
+        fonts, as in the findings' "Phase B: the widget built". There is no device or
+        simulator in the container. Expo Go for SDK 55 and later isn't in the app stores,
+        only at expo.dev/go (the old plan's §3.13), so ask the user whether to try the app in
+        it first (`yarn tunnel` in the app) or go straight to the test build.
+     7. **The user's part**: dispatch a test build on both platforms (`docs/release-pipeline.md`,
+        "Running a test build"), use it on both phones through the R8 step 4 list, copy in
+        the `.aab`, and report whether Apple's ITMS-90725 warning comes with the iOS upload.
+        Check the `.aab` as in the findings' "How to check an Android bundle", including the
+        R8 report, since native code changes.
+     8. **Done when** the builds work on both phones, the bundle check passes, no ITMS-90725
+        warning comes, and the findings record it; the cache stamp is bumped (`CLAUDE.md`);
+        then the user merges.
+   - **5b before the changes it informs.** What could run more smoothly, and what work the app
+     does that it needn't: re-renders, recomputation, animations on the JavaScript thread
+     rather than the UI thread. It gives the drawer and the restyle a budget, and a baseline
+     to show the fixes help. Start with a reading of the code, which the container allows;
+     measuring needs a device, so agree with the user what to measure and how (for example a
+     development build with React's profiler) before relying on numbers. The ranked list
+     goes in the findings, dated; then update the 5f row with what the user chose to fix.
+   - **5c, design before code**, on the design canvas,
+     <https://claude.ai/artifact/CnaqHKM1dGhLDvMybpe3Wv>, a private claude.ai artifact read
+     and published with the `claude-artifacts` tools (`read_artifact`, `edit_version`,
+     `publish_version`). Read it first: page "proposal" holds Phase B's boards (ending `B`),
+     and "Three bolder directions" holds the restyle's starting points. Add a new page for the
+     redesign rather than changing existing boards. At phone landscape sizes, the smallest
+     first. Text that matters must read well on a small screen, or not be there; text that
+     doesn't, such as the comb's hole numbers, may be small. The phone's own text size is
+     **not** respected in this redesign (the user, 2026-12-08); designing to keep important
+     text legible stands in for it for now. **5c ends with the user's sign-off** on the
+     boards.
+   - **5d, the drawer**: its brief is the first bullet of "App menus and readability", below,
+     drawn in 5c. The right edge holds seven tabs today; existing users know where things
+     are, so the drawer should make the three yellow tabs' contents easy to find again.
+   - **5e goes straight into the app**, not the widget first (the user, 2026-12-08); its brief
+     is "Restyle", below, as drawn in 5c. The harp face is `harpguru-core`'s, so the widget
+     gets the new look too, with the widget deploy that follows the merge; check its pages at
+     phone and sidebar sizes before merging.
+   - **5g**: the user promotes the last of the redesign's releases to production. A session
+     can draft the message to Ronnie, along "Partner strategy"'s lines; the user sends it.
+     Then ask the user to decide item 6, and with it whether the app may ever send an
+     anonymous request (item 3).
+6. **Phase D's first half, then Phase C.** *Proposed 2026-11-29, not yet decided*: split
    Phase D (below), do its log-counting half before Phase C, so the monthly report exists
-   when the numbers do, and the app telemetry later. Until the owner decides, ask which comes
+   when the numbers do, and the app telemetry later. Decide it with whether the app may ever
+   send an anonymous request, which unparks item 3. Until the owner decides, ask which comes
    next rather than assuming either.
-6. **App menus and readability** (below), when it fits; it needs no AWS work, so it can
-   fill a week when AWS work is blocked. **Restyle** stays unscheduled, as its section says,
-   and is tried in the widget first.
 
 Smaller things to keep in view:
 
@@ -703,7 +852,7 @@ showed, 2026-12-07". Step 4's test build runs before the PR merges: the user fir
 to skip it and test in open testing, then, the same day, chose the test build, since a
 failure in open testing would cost a version. Steps 4 and 5 are done, 2026-12-08: the
 test build works on Android, and its bundle shows R8 shrank and obfuscated the code but
-didn't optimise it; see the findings' R8 section. What's left is merging, then step 7.*
+didn't optimise it; see the findings' R8 section. Merged 2026-12-08 as #194; what's left is step 7, the user watching Android vitals.*
 
 1. ***Done: the deadline is February 2027, and the warning shows against 18.7.0.*** **Ask
    the user** for the deadline's date (the issue's "Learn more" in Android vitals may
@@ -752,8 +901,9 @@ didn't optimise it; see the findings' R8 section. What's left is merging, then s
 Ships: nothing a user sees; keeps iOS uploads possible. Found 2026-12-08, from Apple's
 ITMS-90725 warning on 18.8.0: from April 2027, uploads must be built with the iOS 27 SDK
 (Xcode 27) or later, and 18.8.0 was built with iOS 26.5. See the findings' "Apple's iOS 27
-SDK notice, 2026-12-08". Not yet placed in "After Phase B"'s order: settle that with the
-user. It is due after R8's February deadline and before Apple's April one.
+SDK notice, 2026-12-08". *Placed 2026-12-08: the Expo upgrade, "After Phase B" stage 5a,
+is expected to cover it; what follows is what 5a checks.* Due after R8's February deadline and
+before Apple's April one.
 
 What to find out first, none of it checked yet:
 
@@ -766,10 +916,17 @@ What to find out first, none of it checked yet:
    profile, which `test-build.yml` and `release.yml` both use. Then a test build on iOS,
    used on a device, and a check that Apple's warning doesn't come back.
 
+*Since 2026-12-08 the Expo 58 upgrade, stage 5a, answers this: if SDK 58's default EAS image
+carries Xcode 27, nothing more is needed; if not, set an explicit `ios.image` that does, in
+`apps/harpguru-expo-boilerplate/eas.json`'s `production` profile, as part of 5a.*
+
 ### App menus and readability · unestimated · this repo
 
 Ships: an app that is easier to find your way around and easier to read, for an audience
 with many older users. Added 2026-11-29; the menu idea is the user's, from 2026-11-12.
+*Scheduled 2026-12-08 as "After Phase B" item 5: the drawer is stage 5d and the review 5b.
+Respecting the phone's text size is left out of that redesign, by the user's choice; it stays
+here for later.*
 
 - **Gather the three yellow tabs into one drawer.** The right edge holds seven tabs at 0.14
   of the screen height each, so it is full: share went into the scales menu as a third
@@ -790,7 +947,9 @@ with many older users. Added 2026-11-29; the menu idea is the user's, from 2026-
 
 Ships: a harp face with more impact in less space, in the widget and the app alike.
 
-Not before Phase B is live; possibly not until the rest of the plan is done. Phase B's pages
+*Scheduled 2026-12-08 as "After Phase B" stage 5e, straight into the app rather than the
+widget first; the bullets below are its brief.* Originally: not before Phase B is live, possibly
+not until the rest of the plan was done. Phase B's pages
 are built usable first and dramatic later, so nothing here blocks a working website. Added
 2026-11-10, with the user; the starting points are on the design canvas
 (<https://claude.ai/artifact/CnaqHKM1dGhLDvMybpe3Wv>, "Three bolder directions"; a private
@@ -982,7 +1141,8 @@ whole audience** — desktop viewers, and people who have never installed the ap
 handing students an advert. That the attribution numbers then count his entire reach is the
 part that matters to us, and it lands better as a consequence than as the pitch. Counting
 *his* links apart from everyone else's needs the creator tag, brought forward on 2026-11-29 to
-"After Phase B", item 3; until it exists, the numbers are for setups, not people.
+"After Phase B", item 3, which was parked on 2026-12-08 until opens in the app can be counted
+too; until it exists, the numbers are for setups, not people.
 
 **Approach Hohner during Phase D, with a report in hand rather than an idea.** An idea asks
 them to imagine something; a working feature with three months of numbers asks them to make

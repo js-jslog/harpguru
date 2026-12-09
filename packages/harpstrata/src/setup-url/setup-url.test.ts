@@ -96,6 +96,12 @@ test('Unknown keys are ignored, and the first of a repeated key wins', () => {
   ).toBe(TuningIds.Country)
 })
 
+test('The reserved creator tag, c, is read by nothing and never written back', () => {
+  const tagged = readSetupQuery('t=country&k=D&p=2&d=1&c=ronnie')
+  expect(tagged).toStrictEqual(readSetupQuery('t=country&k=D&p=2&d=1'))
+  expect(writeSetupQuery(tagged)).toBe('t=country&k=D&p=2&d=1')
+})
+
 test('Hostile queries never throw', () => {
   const hostile = [
     '%E0%A4%A',
