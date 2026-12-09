@@ -48,7 +48,7 @@ history, and still hold:
   means bumping its cache stamp in the same PR: see `CLAUDE.md`.
 - **CHANGELOGs:** a change to a package or app adds an entry under that package's
   Unreleased heading, with its `MAJOR:` or `MINOR:` marker, as the work happens; the
-  findings' "Repo conventions" says why. A PR that only changes docs, or only tests and comments, needs none.
+  findings' "Repo conventions" says why. A PR that only changes docs needs none.
 - **Commit messages** state what changed as a plain sentence, with no type prefix, and a
   body saying why; the git log shows the style.
 
