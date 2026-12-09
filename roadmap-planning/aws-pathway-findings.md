@@ -198,6 +198,39 @@ new workspace needs both, or it will be linted inconsistently.
 
 ### Expo 57 to 58: what the upgrade brings, checked 2026-12-09
 
+**The upgrade, done 2026-12-09 on `178-expo-58`.** Lint, `tsc` and every workspace's tests
+pass with the baseline's counts (covariance 30, parts 176, strata 41, core 318 and 1 skipped,
+widget 15); `expo-doctor` passes 20/20; the widget exports at 1.8 MB with no fonts. What it
+took, beyond the pins:
+
+- **`npx expo install expo@^58.0.0 --fix` crashed** (yarn, `SIGABRT`) after writing the app's
+  dependencies but before its devDependencies, which were set by hand to the versions it had
+  printed, as were the widget's. Checked afterwards: `npx expo install --check` says both
+  apps' dependencies are up to date, and `--fix` re-run with
+  `NODE_OPTIONS=--max-old-space-size=8192` completes and changes nothing but TypeScript, which
+  is held at 5.9 in both apps by `expo.install.exclude`. The cause of the crash wasn't found;
+  a larger heap is the first thing to try if it recurs. `harpguru-core`'s pins are always by
+  hand, since Expo's tools don't read it; Yarn installed one copy of each.
+- It also added config plugins for `expo-font`, `expo-status-bar` and `expo-web-browser`
+  to `app.json`: reverted, since the app uses none of them and `expo-doctor` passes without.
+- **React Native 0.88 publishes its types only through `exports`**, which
+  `moduleResolution: "node"` ignores: `tsconfig.base.json` now resolves as `bundler`, as
+  Expo's own base config does. The stricter types needed `Linking.getInitialURL()`'s
+  `undefined` handled, and three test mocks corrected.
+- **Gesture handler 3 throws if a `GestureDetector` has no `GestureHandlerRootView` above it**,
+  in development builds and tests, not in release builds or on the web. The app and
+  `StandaloneHarpFace` have one; tests drawing part of the harp face alone now render through
+  `renderInGestureRoot`. Their 16 snapshots gained only that outer view, checked with
+  `git diff -w`.
+- **`react-test-renderer` came from `jest-expo` 57 and not 58**, so `harpguru-core` declares
+  it. Jest 30 is hoisted, so `harpguru-core` and the domain packages run on it too, and it
+  rewrote every snapshot file's header link.
+- **Yarn 1 hoisting broke the widget's export**: with two `@babel/helper-compilation-targets`
+  (7.28.6 and 7.29.17), `lru-cache` 5 was nested under the older only, and the nested newer
+  copies reached the root's `lru-cache` 10, so the worklets Babel plugin failed with
+  `_lruCache is not a constructor`. Deduplicated to 7.29.17 in `yarn.lock`, then reinstalled
+  from clean.
+
 The roadmap's "After Phase B" stage 5a, steps 1 and 2, on `178-expo-58` from `master` at
 `2c54d46c`. Versions are from the npm packages themselves (`expo@58.1.2`'s
 `bundledNativeModules.json`, the pins `npx expo install --fix` applies); the release notes

@@ -25,6 +25,11 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   0.13.0, both pinned exactly to Expo 58's own pins
 - MINOR: Jest upgraded from 29 to 30, with `jest-expo` 58
 
+### Added
+
+- MINOR: `expo.install.exclude` holds TypeScript at 5.9, as the app's does, so
+  `npx expo install --check` and `--fix` leave it alone
+
 ## [v1.1.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0) - 2026-11-29
 
 ### Added
