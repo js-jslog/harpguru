@@ -231,6 +231,28 @@ took, beyond the pins:
   `_lruCache is not a constructor`. Deduplicated to 7.29.17 in `yarn.lock`, then reinstalled
   from clean.
 
+**v19.0.0's test builds, checked 2026-12-10**, from the user's dispatch of "Test build" on
+`178-expo-58` at `e43e8982`; the `.aab` and `.ipa` were copied in by the user.
+
+- **Both work on a device**, by the user's first pass on an Android phone and an iPhone on
+  2026-12-10; the full R8 step 4 list was still to be gone through.
+- **No ITMS-90725 came with the iOS upload**, by the user. The `.ipa`'s `Info.plist` agrees:
+  `com.jslog.harpguru` 19.0.0 build 50, `DTSDKName` `iphoneos27.1`, `DTXcode` 2710
+  (`27A9275`, Xcode 27.1, EAS's `sdk-58` image), `MinimumOSVersion` 16.4, and a
+  `UIApplicationSceneManifest` naming the generated `HarpGuru.SceneDelegate`. Apple's
+  April 2027 requirement is met.
+- **The `.aab`**: `com.jslog.harpguru` 19.0.0, version code 50, SDK 58.0.0. Native libraries
+  as in 18.8.0: all 146 `LOAD` segments in the 64-bit libraries are `0x4000`, the bundle
+  packs at 16 KB, and every library is r27b except `libc++_shared.so` (r27-beta1) and
+  `libzstd-kmp.so` (r27).
+- **R8 now optimises.** Its report (R8 9.2.14) has `isOptimizationsEnabled` true, with
+  shrinking and obfuscation, and `noOptimizationPercentage` 25.74, `noObfuscationPercentage`
+  25.24 and `noShrinkingPercentage` 25.39: about three quarters of the code in each category,
+  against 18.8.0's 100% unoptimised. The code is one `.dex` of 5,731,468 bytes, against 18.8.0's
+  7.8 MB in two; `proguard.map` is 48 MB. The unobfuscated share rose from 11.51%, which
+  isn't explained; each category is still well above the 25% that Play's warning names as
+  its threshold, if Play counts as R8 does, which isn't known.
+
 The roadmap's "After Phase B" stage 5a, steps 1 and 2, on `178-expo-58` from `master` at
 `2c54d46c`. Versions are from the npm packages themselves (`expo@58.1.2`'s
 `bundledNativeModules.json`, the pins `npx expo install --fix` applies); the release notes

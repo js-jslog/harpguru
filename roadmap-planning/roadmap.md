@@ -788,7 +788,10 @@ only in one session's memory. Each item is its own PR in this repo unless it say
         the `.aab`, and report whether Apple's ITMS-90725 warning comes with the iOS upload.
         Check the `.aab` as in the findings' "How to check an Android bundle", including the
         R8 report, since native code changes.
-     8. **Done when** the builds work on both phones, the bundle check passes, no ITMS-90725
+     8. *2026-12-10: the bundle check passes, R8 now optimises, the `.ipa` is built with the iOS
+        27.1 SDK and no ITMS-90725 came; the user's first pass on both phones went well, and
+        the full R8 step 4 list is what's left before merging. See the findings.*
+        **Done when** the builds work on both phones, the bundle check passes, no ITMS-90725
         warning comes, and the findings record it; the cache stamp is bumped (`CLAUDE.md`);
         then the user merges.
    - **5b before the changes it informs.** What could run more smoothly, and what work the app
