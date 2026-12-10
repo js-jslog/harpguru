@@ -196,6 +196,33 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### 18.8.0's iOS release never reached App Store Connect, 2026-12-10
+
+Found because `beta-review.yml` for the R8 merge (run 48094767779) timed out twice, on
+2026-12-08 and 2026-12-09, each time after its full 90 minutes: "no build of 18.8.0 in External
+Testers yet". The facts are the user's, read from App Store Connect and EAS on 2026-12-10; a
+session here sees neither, and the job logs need a GitHub sign-in.
+
+- **The release built, and its upload failed.** EAS's iOS build of `f22a03e5`, 18.8.0 build
+  49 on the `production` profile, succeeded on 2026-12-08. Its auto-submission failed in
+  "Upload to App Store Connect", after "Reading App information for Apple app identifier",
+  with "App Store Connect returned an unexpected server error … verify whether the requested
+  operation completed in App Store Connect before trying again." Nothing retried it.
+- **App Store Connect holds no build 49.** Its 18.8.0 is build 48, the R8 branch's test
+  build, in the internal group only, as the `internal` profile intends; 19.0.0's test build
+  is 50, likewise. So 18.8.0 has no build in External Testers, and none in Beta App Review,
+  on iOS.
+- **The test build coming first was not the cause**, though 18.8.0 was the first release
+  with that order: the error is Apple's, at upload.
+- **Nothing in the pipeline noticed.** `release.yml` queues with `--no-wait`, so it finished
+  green and tagged; the failure showed only as `beta-review.yml` waiting for a build that
+  would never come, and its message says to re-run, which can't help. A failed submission is
+  on EAS, under the project's submissions.
+- **Recovery:** resubmit build 49 with the `production` profile (EAS's submission retry, or
+  `eas submit -p ios --id <build id> --profile production`), then re-run `beta-review.yml`;
+  its wait finds the newest 18.8.0 build in External Testers, which build 49 then is. The
+  artifact is kept 27 days from 2026-12-08.
+
 ### Expo 57 to 58: what the upgrade brings, checked 2026-12-09
 
 **The upgrade, done 2026-12-09 on `178-expo-58`.** Lint, `tsc` and every workspace's tests
