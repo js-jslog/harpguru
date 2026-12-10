@@ -40,7 +40,7 @@ test('It draws the harp face\'s QR code beside its setup in full', () => {
 test('Share link hands the link to the system share sheet, and Close closes', () => {
   const share = jest
     .spyOn(Share, 'share')
-    .mockResolvedValue({ action: Share.sharedAction })
+    .mockResolvedValue({ action: Share.sharedAction, activityType: undefined })
   const onDismiss = jest.fn()
   const { getByText } = renderWithSetup(true, onDismiss)
 
@@ -52,7 +52,7 @@ test('Share link hands the link to the system share sheet, and Close closes', ()
 })
 
 test('The privacy notice is a tap away, since the link it shares opens harpguru.com', () => {
-  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true)
+  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue()
   const { getByText } = renderWithSetup(true)
   fireEvent.press(getByText('Privacy notice'))
   expect(openURL).toHaveBeenCalledWith('https://harpguru.com/privacy')

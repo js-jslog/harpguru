@@ -3,7 +3,7 @@
 *For humans:* this file is the tutor's entry point. Start a session by sending the tutor its
 raw URL, with this file's current cache stamp, and "Please read this and follow its
 instructions":
-`https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/learning/README.md?v=2026-12-09T2117Z`.
+`https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/learning/README.md?v=2026-12-10T2224Z`.
 The tutor replies with a block of links. Paste it back as your next message, unchanged, and
 repeat until it says the last batch is in; then the session starts.
 
@@ -49,30 +49,30 @@ the most your tool fetches in one turn.
 ### Batch 1 of 1
 
 ```
-https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/learning/syllabus.md?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/aws-pathway-findings.md?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/roadmap.md?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpstrata/src/setup-url/setup-url.ts?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpstrata/src/setup-url/setup-url.test.ts?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/phase-b-handover.md?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/release-pipeline.md?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/test-build.yml?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/beta-review.yml?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/deploy-widget.yml?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/release.yml?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/app.json?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.ts?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.test.tsx?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/open-incoming-setup-link/open-incoming-setup-link.tsx?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/open-setup-picker/open-setup-picker.tsx?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/share-sheet/share-sheet.tsx?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/utils/setup-from-state/setup-from-state.ts?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/utils/get-qr-runs/get-qr-runs.ts?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-widget/README.md?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-widget/scripts/lay-out-pages.ts?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/eas.json?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/scripts/check-release-version.py?v=2026-12-09T2117Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/.claude/skills/cut-release/SKILL.md?v=2026-12-09T2117Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/learning/syllabus.md?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/aws-pathway-findings.md?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/roadmap.md?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpstrata/src/setup-url/setup-url.ts?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpstrata/src/setup-url/setup-url.test.ts?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/phase-b-handover.md?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/docs/release-pipeline.md?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/test-build.yml?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/beta-review.yml?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/deploy-widget.yml?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.github/workflows/release.yml?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/app.json?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.ts?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.test.tsx?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/open-incoming-setup-link/open-incoming-setup-link.tsx?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/open-setup-picker/open-setup-picker.tsx?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/components/share-sheet/share-sheet.tsx?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/utils/setup-from-state/setup-from-state.ts?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/packages/harpguru-core/src/utils/get-qr-runs/get-qr-runs.ts?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-widget/README.md?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-widget/scripts/lay-out-pages.ts?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/eas.json?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/apps/harpguru-expo-boilerplate/scripts/check-release-version.py?v=2026-12-10T2224Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/.claude/skills/cut-release/SKILL.md?v=2026-12-10T2224Z
 ```
 
 ## The 24 sources

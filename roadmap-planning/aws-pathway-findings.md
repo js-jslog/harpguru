@@ -196,6 +196,196 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### 18.8.0's iOS release never reached App Store Connect, 2026-12-10
+
+Found because `beta-review.yml` for the R8 merge (run 48094767779) timed out twice, on
+2026-12-08 and 2026-12-09, each time after its full 90 minutes: "no build of 18.8.0 in External
+Testers yet". The facts are the user's, read from App Store Connect and EAS on 2026-12-10; a
+session here sees neither, and the job logs need a GitHub sign-in.
+
+- **The release built, and its upload failed.** EAS's iOS build of `f22a03e5`, 18.8.0 build
+  49 on the `production` profile, succeeded on 2026-12-08. Its auto-submission failed in
+  "Upload to App Store Connect", after "Reading App information for Apple app identifier",
+  with "App Store Connect returned an unexpected server error … verify whether the requested
+  operation completed in App Store Connect before trying again." Nothing retried it.
+- **App Store Connect holds no build 49.** Its 18.8.0 is build 48, the R8 branch's test
+  build, in the internal group only, as the `internal` profile intends; 19.0.0's test build
+  is 50, likewise. So 18.8.0 has no build in External Testers, and none in Beta App Review,
+  on iOS.
+- **The test build coming first was not the cause**, though 18.8.0 was the first release
+  with that order: the error is Apple's, at upload.
+- **Nothing in the pipeline noticed.** `release.yml` queues with `--no-wait`, so it finished
+  green and tagged; the failure showed only as `beta-review.yml` waiting for a build that
+  would never come, and its message says to re-run, which can't help. A failed submission is
+  on EAS, under the project's submissions.
+- **Recovery:** resubmit build 49 with the `production` profile (EAS's submission retry, or
+  `eas submit -p ios --id <build id> --profile production`), then re-run `beta-review.yml`;
+  its wait finds the newest 18.8.0 build in External Testers, which build 49 then is. The
+  artifact is kept 27 days from 2026-12-08.
+- **Not recovered, by the user's choice on 2026-12-10**: 18.8.0 adds nothing an iPhone user
+  sees, so it isn't released on iOS. 19.0.0 is released on both platforms instead.
+
+### Expo 57 to 58: what the upgrade brings, checked 2026-12-09
+
+**The upgrade, done 2026-12-09 on `178-expo-58`.** Lint, `tsc` and every workspace's tests
+pass with the baseline's counts (covariance 30, parts 176, strata 41, core 318 and 1 skipped,
+widget 15); `expo-doctor` passes 20/20; the widget exports at 1.8 MB with no fonts. What it
+took, beyond the pins:
+
+- **`npx expo install expo@^58.0.0 --fix` crashed** (yarn, `SIGABRT`) after writing the app's
+  dependencies but before its devDependencies, which were set by hand to the versions it had
+  printed, as were the widget's. Checked afterwards: `npx expo install --check` says both
+  apps' dependencies are up to date, and `--fix` re-run with
+  `NODE_OPTIONS=--max-old-space-size=8192` completes and changes nothing but TypeScript, which
+  is held at 5.9 in both apps by `expo.install.exclude`. The cause of the crash wasn't found;
+  a larger heap is the first thing to try if it recurs. `harpguru-core`'s pins are always by
+  hand, since Expo's tools don't read it; Yarn installed one copy of each.
+- It also added config plugins for `expo-font`, `expo-status-bar` and `expo-web-browser`
+  to `app.json`: reverted, since the app uses none of them and `expo-doctor` passes without.
+- **React Native 0.88 publishes its types only through `exports`**, which
+  `moduleResolution: "node"` ignores: `tsconfig.base.json` now resolves as `bundler`, as
+  Expo's own base config does. The stricter types needed `Linking.getInitialURL()`'s
+  `undefined` handled, and three test mocks corrected.
+- **Gesture handler 3 throws if a `GestureDetector` has no `GestureHandlerRootView` above it**,
+  in development builds and tests, not in release builds or on the web. The app and
+  `StandaloneHarpFace` have one; tests drawing part of the harp face alone now render through
+  `renderInGestureRoot`. Their 16 snapshots gained only that outer view, checked with
+  `git diff -w`.
+- **`react-test-renderer` came from `jest-expo` 57 and not 58**, so `harpguru-core` declares
+  it. Jest 30 is hoisted, so `harpguru-core` and the domain packages run on it too, and it
+  rewrote every snapshot file's header link.
+- **Yarn 1 hoisting broke the widget's export**: with two `@babel/helper-compilation-targets`
+  (7.28.6 and 7.29.17), `lru-cache` 5 was nested under the older only, and the nested newer
+  copies reached the root's `lru-cache` 10, so the worklets Babel plugin failed with
+  `_lruCache is not a constructor`. Deduplicated to 7.29.17 in `yarn.lock`, then reinstalled
+  from clean.
+
+**v19.0.0's test builds, checked 2026-12-10**, from the user's dispatch of "Test build" on
+`178-expo-58` at `e43e8982`; the `.aab` and `.ipa` were copied in by the user.
+
+- **Both work on a device**, by the user's first pass on an Android phone and an iPhone on
+  2026-12-10, and through the full R8 step 4 list on both, later the same day.
+- **No ITMS-90725 came with the iOS upload**, by the user. The `.ipa`'s `Info.plist` agrees:
+  `com.jslog.harpguru` 19.0.0 build 50, `DTSDKName` `iphoneos27.1`, `DTXcode` 2710
+  (`27A9275`, Xcode 27.1, EAS's `sdk-58` image), `MinimumOSVersion` 16.4, and a
+  `UIApplicationSceneManifest` naming the generated `HarpGuru.SceneDelegate`. Apple's
+  April 2027 requirement is met.
+- **The `.aab`**: `com.jslog.harpguru` 19.0.0, version code 50, SDK 58.0.0. Native libraries
+  as in 18.8.0: all 146 `LOAD` segments in the 64-bit libraries are `0x4000`, the bundle
+  packs at 16 KB, and every library is r27b except `libc++_shared.so` (r27-beta1) and
+  `libzstd-kmp.so` (r27).
+- **R8 now optimises.** Its report (R8 9.2.14) has `isOptimizationsEnabled` true, with
+  shrinking and obfuscation, and `noOptimizationPercentage` 25.74, `noObfuscationPercentage`
+  25.24 and `noShrinkingPercentage` 25.39: about three quarters of the code in each category,
+  against 18.8.0's 100% unoptimised. The code is one `.dex` of 5,731,468 bytes, against 18.8.0's
+  7.8 MB in two; `proguard.map` is 48 MB. The unobfuscated share rose from 11.51%, which
+  isn't explained; each category is still well above the 25% that Play's warning names as
+  its threshold, if Play counts as R8 does, which isn't known.
+
+The roadmap's "After Phase B" stage 5a, steps 1 and 2, on `178-expo-58` from `master` at
+`2c54d46c`. Versions are from the npm packages themselves (`expo@58.1.2`'s
+`bundledNativeModules.json`, the pins `npx expo install --fix` applies); the release notes
+were read on 2026-12-09 and are cited where used.
+
+**What moves.** npm's `latest` is `expo@58.1.2`; `canary` is 59.
+
+| | Expo 57 (now) | Expo 58 |
+| --- | --- | --- |
+| `react-native` | 0.86.2 | 0.88.2 |
+| `react`, `react-dom` | 19.2.3 | 19.3.0 |
+| `react-native-reanimated` | 4.5.1 | 4.7.1 (peers: RN 0.86–0.88, worklets 0.13.x) |
+| `react-native-worklets` | 0.10.1 | 0.13.0 |
+| `react-native-gesture-handler` | ~2.32.0 | **~3.3.0, a major** |
+| `react-native-safe-area-context` | ~5.7.0 | ~5.11.1 |
+| `react-native-screens` | ~4.26.0 | ~4.31.0 |
+| `react-native-web` | ~0.21.0 | ~0.21.4 |
+| `jest-expo` | ~57.0.4 | ~58.0.16, **built on Jest 30** |
+| `@react-native/jest-preset` (`harpguru-core`) | 0.86.2 | 0.88.2, still Jest 29 |
+| `expo-*` modules | ~57.x | ~58.x |
+
+Node: React Native 0.88 wants `^22.13 || ^24.3 || >=26`; the container has 24.19.0.
+
+**The iOS 27 SDK is settled by this upgrade.** EAS's build infrastructure page
+(<https://docs.expo.dev/build-reference/infrastructure/>) gives SDK 58's default iOS image as
+`macos-tahoe-26.6-xcode-27.1` (Xcode 27.1 RC), against SDK 57's `macos-tahoe-26.5-xcode-26.6`.
+`eas.json` names no image, so SDK 58 builds with Xcode 27 and needs no `ios.image`. Expo's
+SDK 58 notes (<https://expo.dev/changelog/sdk-58>) say iOS 27 needs the UIKit scene life
+cycle, which prebuild now generates; this app has no native directories and no custom
+`AppDelegate`, so it is generated for us. Whether ITMS-90725 stops is checked on the test
+build's upload.
+
+**R8 optimisation turns on, which bears on Play's DEX deadline.** The bare template that
+prebuild works from (`expo-template-bare-minimum`) differs on exactly the line the R8 section
+suspected: 57.0.36's `android/app/build.gradle` uses `proguard-android.txt` (which says
+`-dontoptimize`), 58.0.38's uses `proguard-android-optimize.txt`, and its `gradle.properties`
+sets `android.enableMinifyInReleaseBuilds=true` by default. So a 58 build should report
+`isOptimizationsEnabled` true in `r8.json`, where 18.8.0's was false. That may help clear the
+DEX warning, and is also new risk: optimisation inlines and removes more than shrinking does,
+so code found by reflection is likelier to break. The R8 step 4 device list applies in full.
+`app.json`'s explicit `enableMinifyInReleaseBuilds: true` stays: it now restates the default.
+
+**Gesture handler 3 keeps the legacy API this app uses**, read from `react-native-gesture-handler@3.3.0`'s
+`src/index.ts`:
+
+- `PanGestureHandler`, `PanGestureHandlerGestureEvent`, `TouchableOpacity`,
+  `GestureHandlerRootView`, `Gesture` and `GestureType` are still exported under their names.
+- `GestureDetector` is now v3's, and hands a legacy `Gesture.Tap()` (a `BaseGesture`) to the
+  old detector (`src/v3/detectors/GestureDetector.tsx`), so the tap logic keeps working.
+- **`FlatList` changed meaning**: the name now exports v3's new `FlatList`, and the old one is
+  `LegacyFlatList`. `option-list.tsx` imports `FlatList`, so menu scrolling changes
+  implementation silently. Either take the new one and test the menus, or import
+  `LegacyFlatList` to keep this upgrade to one change; the menus' scrolling is a device check
+  either way.
+- `jestSetup.js` is still at the package root, where `harpguru-core/jest-setup.js` reaches
+  for it.
+- **A conflict to resolve:** gesture handler's own compatibility table (its getting-started
+  page, read 2026-12-09) gives 3.3.x as supporting React Native up to 0.87, not 0.88; 3.4.x and
+  3.5.x support 0.88. Expo 58.1.2 still pins `~3.3.0`, and 3.3.0 is the only 3.3 release.
+  Unresolved: Expo's pin is what Expo tested, and `expo-doctor` will flag a departure.
+
+**React Native 0.87 and 0.88 touch little here** (<https://reactnative.dev/blog/2026/08/11/react-native-0.87>,
+<https://reactnative.dev/blog/2026/10/19/react-native-0.88>):
+
+- 0.87 removes `InteractionManager`, Modal's `animated` prop, `StatusBar`'s `backgroundColor`
+  and `translucent`, the `Touchable` root export and the `NativeMethods` types, and makes the
+  strict TypeScript API the default, so deep imports from `react-native/Libraries/*` are type
+  errors. A search of `apps/` and `packages/` finds none of them: `App.tsx` uses only
+  `<StatusBar hidden />`, and the link dialogs' `Modal` uses `animationType`. `yarn tsc` is the
+  check for the stricter types.
+- 0.88 says it has no user-facing breaking changes. Event dispatch becomes web-based by
+  default, "the touch responder system is unchanged", and `useWindowDimensions` updates under
+  the scene life cycle, which the harp face's sizing relies on. Both are device checks.
+- `ImageBackground` is deprecated; not used.
+
+**Reanimated 4.7 and worklets 0.13.** `runOnJS` and `runOnUI` are still exported by
+Reanimated 4.7.1, and worklets 0.13.0 exports both `runOnJS` and `scheduleOnRN`; the nine
+uses in `harpguru-core` need no change. Pin both exactly, in the app and `harpguru-core`, as
+before. The release notes for 4.6 and 4.7 weren't found; Reanimated 4.8, already out, drops
+React Native 0.86, which is a reason not to drift past Expo's pin.
+
+**Jest.** `jest-expo@58` depends on Jest 30's packages (`babel-jest`, `@jest/globals`,
+`jest-environment-*` at `^30`) and accepts `jest` `^29 || ^30`. The app and the widget test
+through `jest-expo`; `harpguru-core` tests through `@react-native/jest-preset` 0.88.2, which
+is still on Jest 29, and the domain packages use the hoisted `jest`. With Yarn 1 hoisting,
+which Jest the root gets is the thing to watch at install; decided on what installs cleanly,
+and recorded then. `react-test-renderer` 19.3.x exists for `@testing-library/react-native` 7.
+
+**Expo Go.** Expo's SDK 58 post (2026-10-15) says Expo Go for 58 would reach the stores
+"within a few weeks"; not checked since. The test build is the trustworthy check either way.
+
+**The root's `app.json` and `eas.json` are leftovers, and nothing reads them.** Added in
+`adc9a15e` (the zustand conversion), with EAS project `e81e29f5-…` and package
+`com.jslog.root`, against the app's `74089c1e-…` and `com.jslog.harpguru`. No workflow,
+script or document refers to them: `release.yml` and `test-build.yml` run `eas build` with
+`working-directory: apps/harpguru-expo-boilerplate`, and the root scripts all go through
+`yarn workspace`. Deleted in 5a, with the user's agreement on 2026-12-09.
+
+**From the last upgrade's plan** (`git show a89ffe4d:EXPO_57_UPGRADE_PLAN.md`), the traps
+that still apply: pin Reanimated and worklets exactly, in both the app and `harpguru-core`,
+or Yarn 1's hoisting resolves a mismatch silently; keep Reanimated and gesture handler in the
+app's own `dependencies`, or the build crashes on open; review snapshot changes one by one
+rather than `jest -u`; reinstall from clean. Its §3.8 splash migration is already done.
+
 ### The creator tag: what the logs can count, 2026-12-08
 
 Checked for the roadmap's "After Phase B", item 3, against this repo's `master` at `a11ac753`

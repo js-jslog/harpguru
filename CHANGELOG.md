@@ -13,7 +13,22 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 - Fixed: for any bug fixes.
 - Security: to invite users to upgrade in case of vulnerabilities.
 
-## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.5.0...master) - yyyy-mm-dd
+## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.0.0...master) - yyyy-mm-dd
+
+## [v5.5.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0) - 2026-12-09
+
+### Changed
+
+- MINOR: `tsconfig.base.json` resolves modules as `bundler`, with `module`
+  `esnext`: React Native 0.88 publishes its types only through `exports`
+- MINOR: `yarn.lock` holds one `@babel/helper-compilation-targets`, 7.29.17.
+  With two, Yarn 1 hoisted `lru-cache` 5 under the older copy only, and the
+  worklets Babel plugin failed on the widget's web export
+
+### Removed
+
+- MINOR: the root `app.json` and `eas.json`, leftovers that nothing read, with
+  another EAS project and the package `com.jslog.root`
 
 ## [v5.4.0](https://github.com/js-jslog/harpguru/releases/tag/v18.5.0) - 2026-11-11
 
@@ -177,7 +192,8 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## Github release list
 
-- [unreleased](https://github.com/js-jslog/harpguru/compare/v18.5.0...HEAD)
+- [unreleased](https://github.com/js-jslog/harpguru/compare/v19.0.0...HEAD)
+- [v5.5.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0)
 - [v5.4.0](https://github.com/js-jslog/harpguru/releases/tag/v18.5.0)
 - [v5.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.3.0)
 - [v5.2.0](https://github.com/js-jslog/harpguru/releases/tag/v18.2.0)
