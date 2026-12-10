@@ -235,7 +235,7 @@ took, beyond the pins:
 `178-expo-58` at `e43e8982`; the `.aab` and `.ipa` were copied in by the user.
 
 - **Both work on a device**, by the user's first pass on an Android phone and an iPhone on
-  2026-12-10; the full R8 step 4 list was still to be gone through.
+  2026-12-10, and through the full R8 step 4 list on both, later the same day.
 - **No ITMS-90725 came with the iOS upload**, by the user. The `.ipa`'s `Info.plist` agrees:
   `com.jslog.harpguru` 19.0.0 build 50, `DTSDKName` `iphoneos27.1`, `DTXcode` 2710
   (`27A9275`, Xcode 27.1, EAS's `sdk-58` image), `MinimumOSVersion` 16.4, and a

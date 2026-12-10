@@ -790,7 +790,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
         R8 report, since native code changes.
      8. *2026-12-10: the bundle check passes, R8 now optimises, the `.ipa` is built with the iOS
         27.1 SDK and no ITMS-90725 came; the user's first pass on both phones went well, and
-        the full R8 step 4 list is what's left before merging. See the findings.*
+        the full R8 step 4 list passed on both, 2026-12-10. See the findings. Not merged yet:
+        18.8.0 isn't in production, so the merge waits on the user (see "Watch for 18.8.0's
+        promotion").*
         **Done when** the builds work on both phones, the bundle check passes, no ITMS-90725
         warning comes, and the findings record it; the cache stamp is bumped (`CLAUDE.md`);
         then the user merges.
