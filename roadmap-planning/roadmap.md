@@ -710,6 +710,12 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    start, whether the deadlined fixes have done their job in the Play Console (R8's DEX
    warning) and App Store Connect (ITMS-90725), and return to any that haven't.
 
+   **2026-12-10, settled with the user:** 18.8.0 is released on Android only. Its iOS release
+   build never reached App Store Connect (the findings' "18.8.0's iOS release never reached
+   App Store Connect"), and it isn't resubmitted, since it adds nothing an iPhone user sees.
+   5a merges once Android's 18.8.0 is in production, and 19.0.0 is then released on both
+   platforms together.
+
    Not checked: whether 18.8.0 can still be promoted once a later release has replaced it on
    Play's beta track. If 5a is ready to merge before 18.8.0 is promoted, ask the user before
    merging.
@@ -842,6 +848,10 @@ Smaller things to keep in view:
 - Retake the ICO's fee self-assessment before anything earns money.
 - The iOS signing credentials expire on 2027-11-28: `docs/release-pipeline.md`, "iOS
   signing: what CI can't do".
+- A failed EAS submission at release passes silently: `release.yml` finishes green, and
+  `beta-review.yml` times out after 90 minutes saying to re-run, which can't help. Its message
+  could point at the EAS submission. Seen once, on 18.8.0; not worth a PR yet, by the user's
+  judgement on 2026-12-10.
 - Deferred until something needs them: the app's own paste or scan accepting `/s/web`, and
   more than two harp faces.
 

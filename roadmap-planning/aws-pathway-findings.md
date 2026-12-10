@@ -222,6 +222,8 @@ session here sees neither, and the job logs need a GitHub sign-in.
   `eas submit -p ios --id <build id> --profile production`), then re-run `beta-review.yml`;
   its wait finds the newest 18.8.0 build in External Testers, which build 49 then is. The
   artifact is kept 27 days from 2026-12-08.
+- **Not recovered, by the user's choice on 2026-12-10**: 18.8.0 adds nothing an iPhone user
+  sees, so it isn't released on iOS. 19.0.0 is released on both platforms instead.
 
 ### Expo 57 to 58: what the upgrade brings, checked 2026-12-09
 
