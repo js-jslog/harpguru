@@ -720,6 +720,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    Play's beta track. If 5a is ready to merge before 18.8.0 is promoted, ask the user before
    merging.
 
+   **2026-12-16: 18.8.0 is in production on Android, and the DEX warning has cleared** (the
+   findings' "18.8.0 in production clears the DEX warning"). 5a can merge. Keep checking
+   Apple's ITMS-90725 once 19.0.0 is uploaded, and the Console's R8 recommendation once 19.0.0
+   is in production.
+
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | in progress on `178-expo-58` |
@@ -842,6 +847,12 @@ Smaller things to keep in view:
 - The Console's two recommendations, not requirements: "deprecated APIs or parameters for
   edge-to-edge", whose source is unchecked, and "remove resizability and orientation
   restrictions", which is the deliberate `"orientation": "landscape"`. Neither is planned.
+  *2026-12-16: the orientation one no longer shows, and R8's recommendation joins the
+  edge-to-edge one.*
+- R8 resource shrinking, the one part of the Console's R8 recommendation that 19.0.0 doesn't
+  bring: `enableShrinkResourcesInReleaseBuilds: true` in `app.json`, with its own test build.
+  A recommendation, no deadline. See the findings' "18.8.0 in production clears the DEX
+  warning".
 - A copied `/s/web` address never opens the app: see the findings doc's "Also open". A
   widget fix, best before teachers start copying addresses from browsers.
 - Harmonic minor's draw 6 and 10 want checking before the tuning gets a page.
@@ -920,7 +931,11 @@ didn't optimise it; see the findings' R8 section. Merged 2026-12-08 as #194; wha
    optimise from v19.0.0; see the findings' "Expo 57 to 58". Watch which release clears the
    warning.* **What clears the warning isn't known**: whether a build with R8 on any track is enough,
    or only one in production. Ask the user to watch Android vitals after the release and
-   after its promotion, and record which one cleared it.
+   after its promotion, and record which one cleared it.* **2026-12-16: cleared by 18.8.0 in
+   production**, without optimisation; the user looked only after promotion. A
+   recommendation remains, not a requirement: optimisation, resource shrinking and Android
+   Gradle plug-in 9. 19.0.0 brings optimisation and plug-in 9.2.1; resource shrinking is
+   under "Smaller things to keep in view".*
 
 ### The iOS 27 SDK for App Store uploads · small · this repo
 

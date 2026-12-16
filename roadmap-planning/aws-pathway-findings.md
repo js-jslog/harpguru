@@ -196,6 +196,33 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### 18.8.0 in production clears the DEX warning, 2026-12-16
+
+The user, 2026-12-16: 18.8.0 is in production on Android, and the Play Console's red warning
+on the production summary has gone. That is the DEX optimisation warning (Play's deadline,
+February 2027), so R8 with shrinking and obfuscation, without optimisation, was enough to clear
+it. Whether a release on a testing track alone would have cleared it isn't known: the user
+looked only after promotion. Two recommendations remain, against release 18.8.0:
+
+- **"Your app uses deprecated APIs or parameters for edge-to-edge"**, as before. Its source is
+  still unchecked.
+- **"Improve your app's memory and performance with R8 optimisation"**, naming three things:
+  optimisation isn't enabled, resource shrinking isn't enabled, and the Android Gradle plug-in
+  should be 9.0 or higher.
+
+v19.0.0 (stage 5a) settles two of the three, by its bundles' metadata
+(`BUNDLE-METADATA/com.android.tools.build.gradle/app-metadata.properties` and
+`BUNDLE-METADATA/com.android.tools/r8.json`):
+
+| Bundle | Android Gradle plug-in | R8 optimisation |
+| --- | --- | --- |
+| 18.8.0's R8 test build | 8.12.0 | off |
+| 19.0.0's test build (versionCode 50) | 9.2.1 | on |
+
+Resource shrinking stays off in both: `app.json` sets only `enableMinifyInReleaseBuilds`. Turning
+it on is `enableShrinkResourcesInReleaseBuilds: true` beside it, and wants its own test build,
+since resources looked up by name at runtime are its risk. Neither recommendation has a deadline.
+
 ### 18.8.0's iOS release never reached App Store Connect, 2026-12-10
 
 Found because `beta-review.yml` for the R8 merge (run 48094767779) timed out twice, on
