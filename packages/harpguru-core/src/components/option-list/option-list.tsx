@@ -2,7 +2,7 @@ import Animated, {
   interpolate,
   useAnimatedStyle,
 } from 'react-native-reanimated'
-import { FlatList } from 'react-native-gesture-handler'
+import { LegacyFlatList as FlatList } from 'react-native-gesture-handler'
 import { StyleSheet, View } from 'react-native'
 import React from 'react'
 

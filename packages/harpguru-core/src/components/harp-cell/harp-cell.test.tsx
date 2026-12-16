@@ -1,8 +1,9 @@
 import React from 'react'
 import { DegreeIds, PitchIds } from 'harpparts'
-import { render, fireEvent } from '@testing-library/react-native'
+import { fireEvent } from '@testing-library/react-native'
 
 import { DisplayModes, ExperienceModes } from '../../types'
+import { renderInGestureRoot } from '../../testing'
 import {
   inactiveCellsHarpStrata,
   mockStoreImplementation,
@@ -20,7 +21,7 @@ test('A component is rendered with the Degree or Pitch value in its text view de
     yxCoord: [3, 0] as [3, 0],
     harpfaceIndex: 'harpface1',
   } as const
-  const { getByText, rerender } = render(<HarpCell {...harpCellProps} />)
+  const { getByText, rerender } = renderInGestureRoot(<HarpCell {...harpCellProps} />)
 
   expect(getByText(DegreeIds.Fifth)).toBeTruthy()
 
@@ -41,7 +42,7 @@ test('A component is rendered with an a11y role of button', () => {
     yxCoord: [3, 0] as [3, 0],
     harpfaceIndex: 'harpface1',
   } as const
-  const { getByRole } = render(<HarpCell {...harpCellProps} />)
+  const { getByRole } = renderInGestureRoot(<HarpCell {...harpCellProps} />)
 
   expect(getByRole('button')).toBeTruthy()
 })
@@ -52,7 +53,7 @@ test('A component is rendered without an a11y role of button if it has no conten
     yxCoord: [0, 0] as [0, 0],
     harpfaceIndex: 'harpface1',
   } as const
-  const { queryByRole } = render(<HarpCell {...harpCellProps} />)
+  const { queryByRole } = renderInGestureRoot(<HarpCell {...harpCellProps} />)
 
   expect(queryByRole('button')).toBeNull()
 })
@@ -67,7 +68,7 @@ test.skip('A press of the componenet results in toggled active ids in the harpst
     harpfaceIndex: 'harpface1',
   } as const
 
-  const { getByText } = render(<HarpCell {...harpCellProps} />)
+  const { getByText } = renderInGestureRoot(<HarpCell {...harpCellProps} />)
 
   fireEvent.press(getByText(DegreeIds.Second))
 
@@ -98,7 +99,7 @@ test('A snapshot of a populated cell', () => {
     harpfaceIndex: 'harpface1',
   } as const
 
-  const { toJSON } = render(<HarpCell {...harpCellProps} />)
+  const { toJSON } = renderInGestureRoot(<HarpCell {...harpCellProps} />)
   expect(toJSON()).toMatchSnapshot()
 })
 
@@ -109,7 +110,7 @@ test('A snapshot of an active cell', () => {
     harpfaceIndex: 'harpface1',
   } as const
 
-  const { toJSON } = render(<HarpCell {...harpCellProps} />)
+  const { toJSON } = renderInGestureRoot(<HarpCell {...harpCellProps} />)
   expect(toJSON()).toMatchSnapshot()
 })
 
@@ -124,7 +125,7 @@ test('A snapshot of an empty cell', () => {
     harpfaceIndex: 'harpface1',
   } as const
 
-  const { toJSON } = render(<HarpCell {...harpFaceProps} />)
+  const { toJSON } = renderInGestureRoot(<HarpCell {...harpFaceProps} />)
   expect(toJSON()).toMatchSnapshot()
 })
 
@@ -140,7 +141,7 @@ test('A snapshot of an inactive cell in Explore mode', () => {
     harpfaceIndex: 'harpface1',
   } as const
 
-  const { toJSON } = render(<HarpCell {...harpCellProps} />)
+  const { toJSON } = renderInGestureRoot(<HarpCell {...harpCellProps} />)
   expect(toJSON()).toMatchSnapshot()
 })
 
@@ -158,6 +159,6 @@ test('A snapshot of an inactive cell in Quiz mode', () => {
     harpfaceIndex: 'harpface1',
   } as const
 
-  const { toJSON } = render(<HarpCell {...harpCellProps} />)
+  const { toJSON } = renderInGestureRoot(<HarpCell {...harpCellProps} />)
   expect(toJSON()).toMatchSnapshot()
 })

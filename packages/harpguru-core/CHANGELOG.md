@@ -13,7 +13,34 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 - Fixed: for any bug fixes.
 - Security: to invite users to upgrade in case of vulnerabilities.
 
-## [Unreleased](https://github.com/js-jslog/harpguru/compare/v18.6.0...master) - yyyy-mm-dd
+## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.0.0...master) - yyyy-mm-dd
+
+## [v14.0.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0) - 2026-12-09
+
+### Changed
+
+- MAJOR: React Native upgraded from 0.86 to 0.88, and React from 19.2 to 19.3
+- MAJOR: react-native-gesture-handler upgraded from 2.32 to 3.3. A
+  `GestureDetector` must now sit inside a `GestureHandlerRootView`, which
+  `HarpGuru` and `StandaloneHarpFace` both provide at their root
+- MINOR: the option lists use gesture handler's `LegacyFlatList`: in 3.x the
+  name `FlatList` is a new implementation, left for a change of its own
+- MINOR: react-native-reanimated upgraded to 4.7.1 and react-native-worklets to
+  0.13.0, both pinned exactly to Expo 58's own pins
+- MINOR: `@react-native/babel-preset` and `@react-native/jest-preset` pinned to
+  0.88.2
+
+### Added
+
+- MINOR: `react-test-renderer` 19.3.0 as a devDependency, which `jest-expo` 57
+  used to bring in and 58 doesn't
+- MINOR: `renderInGestureRoot`, a test helper that renders inside a
+  `GestureHandlerRootView` as the app does
+
+### Fixed
+
+- MINOR: an initial URL of `undefined`, which React Native 0.88's types allow,
+  is ignored as `null` is, rather than read as a setup link
 
 ## [v13.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0) - 2026-11-29
 
@@ -378,7 +405,8 @@ AT THIS POINT THE TAGS ARE NOW MADE IN THE `harpguru` PROJECT AND MAY NO LONGER 
 
 ## Github release list
 
-- [unreleased](https://github.com/js-jslog/harpguru/compare/v18.6.0...HEAD)
+- [unreleased](https://github.com/js-jslog/harpguru/compare/v19.0.0...HEAD)
+- [v14.0.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0)
 - [v13.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0)
 - [v13.2.0](https://github.com/js-jslog/harpguru/releases/tag/v18.5.0)
 - [v13.1.0](https://github.com/js-jslog/harpguru/releases/tag/v18.4.0)

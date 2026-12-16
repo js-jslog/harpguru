@@ -65,7 +65,7 @@ test('The harp face chosen takes the setup, in Explore, and is shown; the other 
 })
 
 test('The browser is handed the link at /s/web, as it was written, and no harp face changes', async () => {
-  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true)
+  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue()
   const { getByText, queryByText, stores, showHarpFace } =
     await renderOpenedBy(link)
   const before = stores.map(propsOf)

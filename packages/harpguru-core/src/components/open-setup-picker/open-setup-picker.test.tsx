@@ -81,7 +81,7 @@ test('The browser and cancel are always offered', () => {
 })
 
 test('The privacy notice is a tap away, since the browser choice opens harpguru.com', () => {
-  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true)
+  const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue()
   const { getByText } = render(
     <OpenSetupPicker
       setup={setup}

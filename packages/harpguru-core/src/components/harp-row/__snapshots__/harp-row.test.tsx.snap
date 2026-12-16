@@ -1,932 +1,940 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`A snapshot of a blow home row 1`] = `
 <View
   style={
     {
-      "alignItems": "center",
-      "backgroundColor": "#ddd",
-      "borderBottomLeftRadius": 0,
-      "borderBottomRightRadius": 0,
-      "borderBottomWidth": 0,
-      "borderColor": "#555",
-      "borderLeftWidth": 0,
-      "borderRightWidth": 0,
-      "borderTopLeftRadius": 22.034250207026385,
-      "borderTopRightRadius": 22.034250207026385,
-      "borderTopWidth": 0,
       "flex": 1,
-      "flexDirection": "row",
-      "justifyContent": "space-around",
     }
   }
 >
   <View
-    collapsable={false}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#ddd",
+        "borderBottomLeftRadius": 0,
+        "borderBottomRightRadius": 0,
+        "borderBottomWidth": 0,
+        "borderColor": "#555",
+        "borderLeftWidth": 0,
+        "borderRightWidth": 0,
+        "borderTopLeftRadius": 22.034250207026385,
+        "borderTopRightRadius": 22.034250207026385,
+        "borderTopWidth": 0,
+        "flex": 1,
+        "flexDirection": "row",
+        "justifyContent": "space-around",
+      }
+    }
   >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            4
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              4
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            6
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              6
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            1
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              1
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            4
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              4
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            6
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              6
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            1
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              1
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            4
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              4
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            6
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              6
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            1
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              1
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            4
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              4
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
@@ -938,933 +946,941 @@ exports[`A snapshot of a draw home row 1`] = `
 <View
   style={
     {
-      "alignItems": "center",
-      "backgroundColor": "#ddd",
-      "borderBottomLeftRadius": 22.034250207026385,
-      "borderBottomRightRadius": 22.034250207026385,
-      "borderBottomWidth": 0,
-      "borderColor": "#555",
-      "borderLeftWidth": 0,
-      "borderRightWidth": 0,
-      "borderTopLeftRadius": 0,
-      "borderTopRightRadius": 0,
-      "borderTopWidth": 0,
       "flex": 1,
-      "flexDirection": "row",
-      "justifyContent": "space-around",
     }
   }
 >
   <View
-    collapsable={false}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#ddd",
+        "borderBottomLeftRadius": 22.034250207026385,
+        "borderBottomRightRadius": 22.034250207026385,
+        "borderBottomWidth": 0,
+        "borderColor": "#555",
+        "borderLeftWidth": 0,
+        "borderRightWidth": 0,
+        "borderTopLeftRadius": 0,
+        "borderTopRightRadius": 0,
+        "borderTopWidth": 0,
+        "flex": 1,
+        "flexDirection": "row",
+        "justifyContent": "space-around",
+      }
+    }
   >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            5
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              5
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            1
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              1
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            3
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              3
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            5
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              5
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            7
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              7
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            b
-          </Text>
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            >
+              b
+            </Text>
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            2
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              2
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            3
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              3
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            5
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              5
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            7
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              7
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            b
-          </Text>
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            >
+              b
+            </Text>
+          </View>
         </View>
       </View>
     </View>
-  </View>
-  <View
-    collapsable={false}
-  >
     <View
-      style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
-      }
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            2
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              2
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
-          />
+          >
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            />
+          </View>
         </View>
       </View>
     </View>
@@ -1876,229 +1892,237 @@ exports[`A snapshot of a non-home row 1`] = `
 <View
   style={
     {
-      "alignItems": "center",
-      "backgroundColor": "transparent",
-      "borderBottomLeftRadius": 0,
-      "borderBottomRightRadius": 0,
-      "borderBottomWidth": 0,
-      "borderColor": "#555",
-      "borderLeftWidth": 0,
-      "borderRightWidth": 0,
-      "borderTopLeftRadius": 0,
-      "borderTopRightRadius": 0,
-      "borderTopWidth": 0,
       "flex": 1,
-      "flexDirection": "row",
-      "justifyContent": "space-around",
     }
   }
 >
   <View
-    accessible={false}
     style={
       {
         "alignItems": "center",
-        "borderRadius": 22.034250207026385,
+        "backgroundColor": "transparent",
+        "borderBottomLeftRadius": 0,
+        "borderBottomRightRadius": 0,
+        "borderBottomWidth": 0,
+        "borderColor": "#555",
+        "borderLeftWidth": 0,
+        "borderRightWidth": 0,
+        "borderTopLeftRadius": 0,
+        "borderTopRightRadius": 0,
+        "borderTopWidth": 0,
+        "flex": 1,
         "flexDirection": "row",
-        "height": 71.30434368167384,
-        "justifyContent": "center",
-        "width": 71.30434368167384,
+        "justifyContent": "space-around",
       }
     }
-  />
-  <View
-    accessible={false}
-    style={
-      {
-        "alignItems": "center",
-        "borderRadius": 22.034250207026385,
-        "flexDirection": "row",
-        "height": 71.30434368167384,
-        "justifyContent": "center",
-        "width": 71.30434368167384,
-      }
-    }
-  />
-  <View
-    accessible={false}
-    style={
-      {
-        "alignItems": "center",
-        "borderRadius": 22.034250207026385,
-        "flexDirection": "row",
-        "height": 71.30434368167384,
-        "justifyContent": "center",
-        "width": 71.30434368167384,
-      }
-    }
-  />
-  <View
-    accessible={false}
-    style={
-      {
-        "alignItems": "center",
-        "borderRadius": 22.034250207026385,
-        "flexDirection": "row",
-        "height": 71.30434368167384,
-        "justifyContent": "center",
-        "width": 71.30434368167384,
-      }
-    }
-  />
-  <View
-    accessible={false}
-    style={
-      {
-        "alignItems": "center",
-        "borderRadius": 22.034250207026385,
-        "flexDirection": "row",
-        "height": 71.30434368167384,
-        "justifyContent": "center",
-        "width": 71.30434368167384,
-      }
-    }
-  />
-  <View
-    accessible={false}
-    style={
-      {
-        "alignItems": "center",
-        "borderRadius": 22.034250207026385,
-        "flexDirection": "row",
-        "height": 71.30434368167384,
-        "justifyContent": "center",
-        "width": 71.30434368167384,
-      }
-    }
-  />
-  <View
-    accessible={false}
-    style={
-      {
-        "alignItems": "center",
-        "borderRadius": 22.034250207026385,
-        "flexDirection": "row",
-        "height": 71.30434368167384,
-        "justifyContent": "center",
-        "width": 71.30434368167384,
-      }
-    }
-  />
-  <View
-    accessible={false}
-    style={
-      {
-        "alignItems": "center",
-        "borderRadius": 22.034250207026385,
-        "flexDirection": "row",
-        "height": 71.30434368167384,
-        "justifyContent": "center",
-        "width": 71.30434368167384,
-      }
-    }
-  />
-  <View
-    accessible={false}
-    style={
-      {
-        "alignItems": "center",
-        "borderRadius": 22.034250207026385,
-        "flexDirection": "row",
-        "height": 71.30434368167384,
-        "justifyContent": "center",
-        "width": 71.30434368167384,
-      }
-    }
-  />
-  <View
-    collapsable={false}
   >
     <View
+      accessible={false}
       style={
-        [
-          {
-            "transform": [
-              {
-                "scale": 1,
-              },
-            ],
-          },
-        ]
+        {
+          "alignItems": "center",
+          "borderRadius": 22.034250207026385,
+          "flexDirection": "row",
+          "height": 71.30434368167384,
+          "justifyContent": "center",
+          "width": 71.30434368167384,
+        }
       }
+    />
+    <View
+      accessible={false}
+      style={
+        {
+          "alignItems": "center",
+          "borderRadius": 22.034250207026385,
+          "flexDirection": "row",
+          "height": 71.30434368167384,
+          "justifyContent": "center",
+          "width": 71.30434368167384,
+        }
+      }
+    />
+    <View
+      accessible={false}
+      style={
+        {
+          "alignItems": "center",
+          "borderRadius": 22.034250207026385,
+          "flexDirection": "row",
+          "height": 71.30434368167384,
+          "justifyContent": "center",
+          "width": 71.30434368167384,
+        }
+      }
+    />
+    <View
+      accessible={false}
+      style={
+        {
+          "alignItems": "center",
+          "borderRadius": 22.034250207026385,
+          "flexDirection": "row",
+          "height": 71.30434368167384,
+          "justifyContent": "center",
+          "width": 71.30434368167384,
+        }
+      }
+    />
+    <View
+      accessible={false}
+      style={
+        {
+          "alignItems": "center",
+          "borderRadius": 22.034250207026385,
+          "flexDirection": "row",
+          "height": 71.30434368167384,
+          "justifyContent": "center",
+          "width": 71.30434368167384,
+        }
+      }
+    />
+    <View
+      accessible={false}
+      style={
+        {
+          "alignItems": "center",
+          "borderRadius": 22.034250207026385,
+          "flexDirection": "row",
+          "height": 71.30434368167384,
+          "justifyContent": "center",
+          "width": 71.30434368167384,
+        }
+      }
+    />
+    <View
+      accessible={false}
+      style={
+        {
+          "alignItems": "center",
+          "borderRadius": 22.034250207026385,
+          "flexDirection": "row",
+          "height": 71.30434368167384,
+          "justifyContent": "center",
+          "width": 71.30434368167384,
+        }
+      }
+    />
+    <View
+      accessible={false}
+      style={
+        {
+          "alignItems": "center",
+          "borderRadius": 22.034250207026385,
+          "flexDirection": "row",
+          "height": 71.30434368167384,
+          "justifyContent": "center",
+          "width": 71.30434368167384,
+        }
+      }
+    />
+    <View
+      accessible={false}
+      style={
+        {
+          "alignItems": "center",
+          "borderRadius": 22.034250207026385,
+          "flexDirection": "row",
+          "height": 71.30434368167384,
+          "justifyContent": "center",
+          "width": 71.30434368167384,
+        }
+      }
+    />
+    <View
+      collapsable={false}
     >
       <View
-        accessibilityRole="button"
-        accessible={true}
         style={
           [
             {
-              "alignItems": "center",
-              "borderRadius": 22.034250207026385,
-              "flexDirection": "row",
-              "height": 71.30434368167384,
-              "justifyContent": "center",
-              "width": 71.30434368167384,
-            },
-            {
-              "backgroundColor": "#fefefe",
-              "borderColor": "#555",
-              "borderWidth": 1.9868575479735244,
-              "elevation": 0,
+              "transform": [
+                {
+                  "scale": 1,
+                },
+              ],
             },
           ]
         }
       >
         <View
+          accessibilityRole="button"
+          accessible={true}
           style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
+            [
+              {
+                "alignItems": "center",
+                "borderRadius": 22.034250207026385,
+                "flexDirection": "row",
+                "height": 71.30434368167384,
+                "justifyContent": "center",
+                "width": 71.30434368167384,
+              },
+              {
+                "backgroundColor": "#fefefe",
+                "borderColor": "#555",
+                "borderWidth": 1.9868575479735244,
+                "elevation": 0,
+              },
+            ]
           }
         >
-          <Text
+          <View
             style={
               {
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 35.65217184083692,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            3
-          </Text>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "bottom": 0,
-              "justifyContent": "center",
-              "left": 0,
-              "position": "absolute",
-              "right": 0,
-              "top": 0,
-            }
-          }
-        >
-          <Text
+            <Text
+              style={
+                {
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 35.65217184083692,
+                }
+              }
+            >
+              3
+            </Text>
+          </View>
+          <View
             style={
               {
-                "bottom": 13.617921633810537,
-                "color": "#555",
-                "display": "flex",
-                "fontSize": 22.034250207026385,
-                "left": 13.617921633810537,
+                "alignItems": "center",
+                "bottom": 0,
+                "justifyContent": "center",
+                "left": 0,
+                "position": "absolute",
+                "right": 0,
+                "top": 0,
               }
             }
           >
-            b
-          </Text>
+            <Text
+              style={
+                {
+                  "bottom": 13.617921633810537,
+                  "color": "#555",
+                  "display": "flex",
+                  "fontSize": 22.034250207026385,
+                  "left": 13.617921633810537,
+                }
+              }
+            >
+              b
+            </Text>
+          </View>
         </View>
       </View>
     </View>
