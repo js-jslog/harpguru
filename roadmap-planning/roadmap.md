@@ -821,6 +821,13 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      development build with React's profiler) before relying on numbers. The ranked list
      goes in the findings, dated; then update the 5f row with what the user chose to fix.
 
+     ***The review is written, 2026-12-17***: the findings' "The performance and animation
+     review, stage 5b". It lists three faults and a time limit (F1 to F4), thirteen animations to
+     judge (A1 to A13) and eight pieces of needless work (W1 to W8), with a budget for 5d and 5e
+     and an order for 5f. **5b is done when the user has judged them on a phone**: record the choices under
+     the review's "What the user decided", then update the 5b and 5f rows. No development build
+     is needed: render counts taken in Jest serve as the baseline.
+
      **Widened 2026-12-17, with the user**, who has noticed no jank but wants to improve
      animations that are ill-conceived, over the top or too subtle; for example, they find the
      swell on the menu tabs ugly. So 5b reviews taste as well as cost:
@@ -838,11 +845,12 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 
      The worked example, read 2026-12-17: `use-scale-and-callback-on-tap.ts` drives the menu
      tabs' swell. `menu-access-open.tsx` passes `inflation = 50` and `menu-access-close.tsx`
-     passes 5, so a tap springs the tab toward 50 times (or 5 times) its size, on
-     Reanimated's default spring, which overshoots. And the tap goes through React state on
-     the JavaScript thread (`runOnJS(setIsTapped)`) before the spring starts: a re-render
-     and a delay at the moment feedback should be immediate. So it is a taste finding and a
-     performance one.
+     passes 5. *Corrected in the review:* on screen that is 7 times the tab icon's resting size,
+     since it is drawn inside a shrunken menu, and 5 times the close cross's; and Reanimated 4's
+     default spring doesn't overshoot, as Reanimated 3's did. And the tap goes through React
+     state on the JavaScript thread (`runOnJS(setIsTapped)`) before the spring starts: a
+     re-render and a delay at the moment feedback should be immediate. So it is a taste finding
+     and a performance one.
 
      **Measuring, agreed 2026-12-17.** Cheapest first: on Android, Developer options →
      "Profile HWUI rendering" → "On screen as bars" works on any build, test builds
