@@ -196,6 +196,13 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### 19.0.0 merged, and no ITMS-90725, 2026-12-17
+
+5a merged as #197 and was tagged v19.0.0. No ITMS-90725 email followed its iOS upload (the
+user), which confirms what the test build's `.ipa` showed: built with Xcode 27.1 and the iOS
+27.1 SDK, so Apple's April 2027 requirement is met. Not yet known: what the Play Console's R8
+recommendation says once 19.0.0 is in production.
+
 ### 18.8.0 in production clears the DEX warning, 2026-12-16
 
 The user, 2026-12-16: 18.8.0 is in production on Android, and the Play Console's red warning
