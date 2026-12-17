@@ -284,8 +284,9 @@ so the development build, and the unchecked question of React Native DevTools fr
 can both wait. Optional, on Android: "Profile HWUI rendering" bars while opening a menu, before
 and after W1.
 
-**Proposed order for 5f:** the faults, W1 and A1 to A4 with W3 as one small release, before 5d;
-then W2 with A5; A7, A8 and A10 once their designs are settled in 5c; W5 and W8 inside 5d.
+**Proposed order for 5f**, with the user's choices below: F1, F2, F4, W1, and A1, A2 and A4 with
+W3, as one small release before 5d; then W2 with A5, A9 and A12; A7, A8 and A10 once chosen in
+5c; W5 and W8 inside 5d; W6 whenever the slider is next touched.
 
 #### How the counts were taken
 
@@ -347,7 +348,24 @@ and `CallbackOnSourceGlobalProps` in `React.memo`. The tap sizes are computed fr
 
 #### What the user decided
 
-*Not yet: waiting on the user trying A1 to A13 and F1 to F4 on a phone.*
+*2026-12-17, after trying them on a phone.*
+
+- **F1, F2 and F4 are confirmed** as described, and **F3** too, though the user isn't sure it is
+  a problem. So F3 isn't fixed for its own sake: W2 should remove most of its cost, so count its
+  renders again after W2, and ask the user then.
+- **F4 was probably deliberate at first**, as a way to cancel a tap; the user isn't sure it
+  helps. Proposed, not yet agreed: lengthen the limit, since sliding the finger off before
+  lifting already cancels a tap (`Gesture.Tap()` fails outside its view, read in the library's
+  source; not tried on a phone), and is how the phones' own buttons cancel.
+- **The views on A1 to A6, A9 and A11 to A13 are accepted.**
+- **A5 must not hurry the quiz**: the user values the wait there as time to find the next note.
+  Read in the code: it needn't. A5's one-second wait (`use-regular-flush-buffered-activity-toggles.ts`)
+  is off during a quiz, which has its own timers in `use-quiz-question-cycle.ts`: 5 seconds for a
+  first answer, and 3 more after each right one. Leave those alone. But outside the quiz the same
+  wait also stops a half-entered scale from being named, so shortening it would set off A7 more
+  often: give the naming its own one-second wait.
+- **A7, A8 and A10 wait for 5c**: the user wants to see each beside today's version before
+  choosing.
 
 ### 19.0.0 merged, and no ITMS-90725, 2026-12-17
 

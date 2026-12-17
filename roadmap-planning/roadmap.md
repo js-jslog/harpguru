@@ -734,11 +734,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
-   | 5b | **Review performance and animation**: a ranked list of findings, no changes | in progress on `178-perf-review` |
+   | 5b | **Review performance and animation**: a ranked list of findings, no changes | in progress on `178-perf-review`: judged by the user 2026-12-17, ready to merge |
    | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started |
    | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
    | 5e | **The restyle**: circular bend cells and the brass comb, straight into the app | not started |
-   | 5f | **The review's fixes**, alongside 5d and 5e or after them, as the ranking says | not started |
+   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | not started |
    | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
 
    **Keeping the table:** a stage's status is `not started`, `in progress on 178-<slug>`, then
@@ -824,9 +824,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      ***The review is written, 2026-12-17***: the findings' "The performance and animation
      review, stage 5b". It lists three faults and a time limit (F1 to F4), thirteen animations to
      judge (A1 to A13) and eight pieces of needless work (W1 to W8), with a budget for 5d and 5e
-     and an order for 5f. **5b is done when the user has judged them on a phone**: record the choices under
-     the review's "What the user decided", then update the 5b and 5f rows. No development build
-     is needed: render counts taken in Jest serve as the baseline.
+     and an order for 5f. **The user judged them on a phone the same day**: the review's "What the
+     user decided". No development build is needed: render counts taken in Jest serve as the
+     baseline.
 
      **Widened 2026-12-17, with the user**, who has noticed no jank but wants to improve
      animations that are ill-conceived, over the top or too subtle; for example, they find the
@@ -873,7 +873,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      doesn't, such as the comb's hole numbers, may be small. The phone's own text size is
      **not** respected in this redesign (the user, 2026-12-08); designing to keep important
      text legible stands in for it for now. **5c ends with the user's sign-off** on the
-     boards.
+     boards. **Also in 5c, from 5b:** play A7, A8 and A10 (the scale flash, the quiz question
+     and the menu lists' movement) beside today's versions, for the user to choose.
    - **5d, the drawer**: its brief is the first bullet of "App menus and readability", below,
      drawn in 5c. The right edge holds seven tabs today; existing users know where things
      are, so the drawer should make the three yellow tabs' contents easy to find again.
