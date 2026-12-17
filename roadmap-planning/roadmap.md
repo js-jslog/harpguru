@@ -67,11 +67,12 @@ and in what order, is under "After Phase B: the order, settled 2026-11-29". **It
 warning, is done**: merged 2026-11-30 as #191, and v18.7.0 was in production by 2026-12-07,
 with no 16 KB notification since 17 November. **R8 merged 2026-12-08 as #194, v18.8.0**;
 its section, "R8 and Play's DEX optimisation warning", says what's left. Play's deadline for
-it is February 2027. **Found 2026-12-08: Apple wants the iOS 27 SDK from April 2027**; see
+it is February 2027, and **18.8.0 in production cleared it, 2026-12-16**. **Found 2026-12-08: Apple wants the iOS 27 SDK from April 2027**; see
 "The iOS 27 SDK for App Store uploads". **Item 3, the creator tag, is reserved and parked,
 2026-12-08**: its key `c` is reserved, and the rest waits on whether the app may ever send an
 anonymous request; see item 3. **Next is item 5, the redesign, settled 2026-12-08**, starting
-with an Expo upgrade; its table records progress. Item 5 and item 3's reservation were
+with an Expo upgrade; its table records progress. **5a merged 2026-12-17 as #197, v19.0.0**,
+with no ITMS-90725 email; **5b is next**, on `178-perf-review`. Item 5 and item 3's reservation were
 written on `178-creator-tag`: **if `master` has no item 5, that branch's PR hasn't merged
 yet**; ask the user to merge it before branching for 5a. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
@@ -725,14 +726,19 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    Apple's ITMS-90725 once 19.0.0 is uploaded, and the Console's R8 recommendation once 19.0.0
    is in production.
 
+   **2026-12-17: 5a merged as #197, v19.0.0**, and no ITMS-90725 email followed its upload
+   (the user), so Apple's iOS 27 SDK notice is settled. Still to ask: once 19.0.0 is in
+   production, whether the Console's R8 recommendation has shrunk to resource shrinking
+   alone. The user chose not to wait for that before starting 5b.
+
    | Stage | What | Status |
    | --- | --- | --- |
-   | 5a | **Upgrade Expo**, from 57 to 58, released on its own | in progress on `178-expo-58` |
-   | 5b | **Review performance and animation**: a ranked list of findings, no changes | not started |
+   | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
+   | 5b | **Review performance and animation**: a ranked list of findings, no changes | in progress on `178-perf-review`: judged by the user 2026-12-17, ready to merge |
    | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started |
    | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
    | 5e | **The restyle**: circular bend cells and the brass comb, straight into the app | not started |
-   | 5f | **The review's fixes**, alongside 5d and 5e or after them, as the ranking says | not started |
+   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | not started |
    | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
 
    **Keeping the table:** a stage's status is `not started`, `in progress on 178-<slug>`, then
@@ -814,6 +820,49 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      measuring needs a device, so agree with the user what to measure and how (for example a
      development build with React's profiler) before relying on numbers. The ranked list
      goes in the findings, dated; then update the 5f row with what the user chose to fix.
+
+     ***The review is written, 2026-12-17***: the findings' "The performance and animation
+     review, stage 5b". It lists three faults and a time limit (F1 to F4), thirteen animations to
+     judge (A1 to A13) and eight pieces of needless work (W1 to W8), with a budget for 5d and 5e
+     and an order for 5f. **The user judged them on a phone the same day**: the review's "What the
+     user decided". No development build is needed: render counts taken in Jest serve as the
+     baseline.
+
+     **Widened 2026-12-17, with the user**, who has noticed no jank but wants to improve
+     animations that are ill-conceived, over the top or too subtle; for example, they find the
+     swell on the menu tabs ugly. So 5b reviews taste as well as cost:
+     1. **An inventory of every animation**: what triggers it, what moves, by how much, for
+        how long, with what easing or spring, and on which thread. Judge each against
+        platform norms (press feedback is roughly a 0.95 to 1.05 scale over 100 to 200 ms;
+        transitions roughly 200 to 300 ms) and against each other, flagging the overblown,
+        the too subtle and the inconsistent. About 15 files in `harpguru-core` use
+        Reanimated: start from `grep -rln "withSpring\|withTiming\|Animated\." src`.
+     2. **The user judges each on a phone**: keep, tone down, replace or remove. A session
+        reads the code but can't watch it run, so say what each animation does in plain
+        words the user can check against what they see.
+     3. **Where the user is unsure, mock the variants side by side** on the design canvas in
+        5c, where a web page can play them, so the choice is made by watching.
+
+     The worked example, read 2026-12-17: `use-scale-and-callback-on-tap.ts` drives the menu
+     tabs' swell. `menu-access-open.tsx` passes `inflation = 50` and `menu-access-close.tsx`
+     passes 5. *Corrected in the review:* on screen that is 7 times the tab icon's resting size,
+     since it is drawn inside a shrunken menu, and 5 times the close cross's; and Reanimated 4's
+     default spring doesn't overshoot, as Reanimated 3's did. And the tap goes through React
+     state on the JavaScript thread (`runOnJS(setIsTapped)`) before the spring starts: a
+     re-render and a delay at the moment feedback should be immediate. So it is a taste finding
+     and a performance one.
+
+     **Measuring, agreed 2026-12-17.** Cheapest first: on Android, Developer options →
+     "Profile HWUI rendering" → "On screen as bars" works on any build, test builds
+     included, and shows frames over the 60 fps line. Only if the reading finds a re-render
+     problem worth proving, a development build: the `development` profile is in `eas.json`,
+     but `expo-dev-client` isn't installed, so adding it is a change of its own. The user is
+     happy to run one and has used `expo start --tunnel` before, which reaches Metro in this
+     container from the phone. **Not checked, and the user's worry:** whether React Native
+     DevTools, whose profiler opens in a browser connected through Metro on port 8081, works
+     from a devcontainer. The browser runs on the host, so the port must be forwarded and the
+     DevTools page opened by hand rather than by Metro's `j`, which tries to start a browser
+     inside the container. Check that before asking the user to rely on it.
    - **5c, design before code**, on the design canvas,
      <https://claude.ai/artifact/CnaqHKM1dGhLDvMybpe3Wv>, a private claude.ai artifact read
      and published with the `claude-artifacts` tools (`read_artifact`, `edit_version`,
@@ -824,7 +873,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      doesn't, such as the comb's hole numbers, may be small. The phone's own text size is
      **not** respected in this redesign (the user, 2026-12-08); designing to keep important
      text legible stands in for it for now. **5c ends with the user's sign-off** on the
-     boards.
+     boards. **Also in 5c, from 5b:** play A7, A8 and A10 (the scale flash, the quiz question
+     and the menu lists' movement) beside today's versions, for the user to choose.
    - **5d, the drawer**: its brief is the first bullet of "App menus and readability", below,
      drawn in 5c. The right edge holds seven tabs today; existing users know where things
      are, so the drawer should make the three yellow tabs' contents easy to find again.

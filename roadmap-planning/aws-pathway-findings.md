@@ -196,6 +196,184 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### The performance and animation review, stage 5b, 2026-12-17
+
+A reading of `harpguru-core` at v19.0.0, plus a count of component renders per action taken in
+Jest. **Nothing was changed, and nothing was watched or timed on a phone.** "Seen in the code"
+means exactly that; the user's eye settles the rest. The choices go in "What the user decided",
+below, once made.
+
+**In short:** the animations themselves already run on the UI thread, apart from the zoom
+slider's drag. What can delay them is the React work before they start: every one waits for a
+re-render, and opening a menu first redraws the whole harp face. One small change removes most
+of that. The reading also found three faults, F1 to F3, and a time limit worth lengthening,
+F4; none of those is a matter of taste.
+
+#### Faults
+
+- **F1. The zoom slider no longer snaps.** Let go between two holes and the grey slider stays
+  where the finger left it, though the harp face snaps to a hole; the next drag then starts with
+  a jump. A change of zoom from elsewhere (a new tuning, say) doesn't move it either. Since
+  v15.0.0: `59b1d01a` (August 2024) replaced a value rebuilt on each render, at the snapped
+  position, with `useSharedValue`, which uses its argument only on the first. Fix: set the value
+  when the bounds change, with a short slide into place. Not seen on a phone yet.
+- **F2. A quiz question can change its spelling as it fades.** `notify-of-quiz-question.tsx`
+  picks sharp or flat with `Math.random()` while rendering, and the question re-renders as its
+  fade-out starts. Seen in Jest: a question shown as G♯ became A♭ 1.5 seconds later, for the
+  half-second fade. It happens to about half of the sharp or flat questions. Fix: pick once
+  per question.
+- **F3. The quiz keeps running on a harp face that isn't showing.** Start a quiz, switch to the
+  other harp face, and the first goes on asking and answering: about 1,040 cell renders a
+  minute, until the quiz is turned off. `isScreenFree` looks only at menus, not at which page
+  is displayed. Fix: pause it, and ask a new question on return.
+
+#### Every animation, for the user to judge
+
+Each wants one of: **keep, tone down, replace, remove**. The last column is this review's view.
+
+| | What you see | In the code | View |
+| --- | --- | --- | --- |
+| A1 | **Tap a tab on the right edge:** its icon balloons, then shrinks back | Aims for 7 times its resting size. A quick tap (0.1 s) reaches about 4 times, and takes 0.4 s to settle; a long press gets the full 7 | **Replace**: overblown. Shrink slightly (0.9) on touch, return on release |
+| A2 | **Tap a menu's close cross:** it balloons too | Aims for 5 times; a quick tap reaches about 3 | **Replace**, the same as A1 |
+| A3 | **Open or close a menu:** the panel grows out of its tab to fill the screen, while the other tabs slide off the right edge | 0.3 s, eased both ends | **Keep**, though 5d's drawer may replace it |
+| A4 | **Tap a cell:** it changes colour, drops at once to half size and grows back | 0.5 to 1 in 0.1 s; the drop itself isn't animated | **Tone down**: start from 0.85 to 0.9. Half size is a lot on the app's most repeated action |
+| A5 | **A second after tapping a cell:** every other cell with that note changes colour at once, with no movement | Waits for 1 s without another tap, then snaps | **Too subtle, and late**: shorten the wait once W2 is done, and give the others a brief colour fade |
+| A6 | **The legend down the left:** the colour slides in from the left, and back out | 0.2 s | **Keep**: quick and clear. It shares A5's wait |
+| A7 | **Your notes make up a scale or chord:** the screen flashes pink, the harp face whites out, and the name grows from 1 to 2 times, then on to 3 as it fades | About 1 s in all, over the whole screen, each time the notes match a new scale | **Tone down**: it hides the harp face just after you touched it. A small label that fades in and out at a fixed size |
+| A8 | **A quiz question:** the same flash, held longer | 0.5 s in, held 1 s, 0.5 s out | **Tone down**: keep it large, since it is the question, without the pink or the growing |
+| A9 | **Change harp face (1/2):** face 1 drops off the bottom to show face 2 beneath, and rises back | 0.3 s. Coming back, nothing is visible for about the first 0.07 s, since the page first crosses nine screens' distance out of sight | **Keep, and fix the late start**; or slide both faces, so it reads as moving between two |
+| A10 | **The up and down arrows inside a menu:** one list slides off to the right while the next slides in from the right, crossing it | 0.3 s, with a fade | **Replace**: the arrows point up and down but the lists move sideways. Move them up and down |
+| A11 | **Tap an option in a list:** it dims while touched; the new choice turns large and bold at once | Dims to 20%; no transition | **Keep**: at most a lighter dim |
+| A12 | **The link dialogs:** fade in and out. Their buttons don't react to touch at all | The system's fade; `Pressable` has no pressed style | **Keep the fade; add a pressed state**, matching A1's |
+| A13 | **No animation at all:** degree or pitch, octave groups, a new key or tuning, zoom | Everything snaps | **Leave**, unless one feels abrupt; a short fade at most |
+
+**The pattern across them:** touch feedback comes in four kinds (a balloon, a half-size drop, a
+dim, nothing). One kind everywhere, small and immediate, would do more for the app's feel than
+any single fix. Durations are already close to the norm; it is the distances that are large.
+
+**Not an animation, but the same moment:** a tap held for over half a second is ignored, on
+cells and tabs alike. The icon or cell reacts, then reverts, and nothing happens. Half a second
+is the gesture library's default, read in its Android and iOS source. With many older users, a
+longer limit on `Gesture.Tap()` (`maxDuration`) is worth it. Call it **F4**.
+
+With the phone's "reduce motion" setting on, all of these jump to their end: Reanimated follows
+that setting by default.
+
+#### Work the app needn't do, ranked
+
+| | Finding | Measured | Fix, and its size |
+| --- | --- | --- | --- |
+| W1 | **Opening or closing a menu redraws the harp face before anything moves.** `menuState` lives in `HarpGuruPage`, and its children aren't memoised | 70 of 70 cells, on opening and on closing | `React.memo` on the children that take no props. Tried in Jest on three of them: **70 cells became 0**. Small |
+| W2 | **Every tap redraws every cell, twice.** Each cell reads the whole list of pending taps and the whole list of active degrees | 70 cells when the finger lifts, and 74 a second later, when only 3 had changed | Have each cell select only whether *its own* degree is pending or active. Medium. Needed before A5's wait can shorten |
+| W3 | **Touch feedback starts on the JavaScript thread.** A tap crosses to JavaScript, sets state and re-renders before the scale starts | All tabs, close crosses and cells, by reading | Set the shared value in the gesture's `onBegin`, on the UI thread. Small for tabs, and done with A1; medium for cells, whose colour is React state |
+| W4 | **The hidden quiz**: F3 | about 1,040 cell renders a minute | F3's fix. Small |
+| W5 | **Closed menus redraw their lists** when the notes or the display mode change | 2 lists and 19 options per change of notes; 5 and 76 for degree or pitch | Hold a closed menu's lists still until it opens. Medium; leave it to 5d, which rebuilds the menus |
+| W6 | **The zoom slider's drag runs in JavaScript**, by the old `PanGestureHandler` | by reading | `Gesture.Pan()` on the UI thread, with F1's fix. Medium |
+| W7 | **The derived state is recomputed on every tap**, then again after its own update | 1 run on a tap, 2 on the update; 1 to 3 ms in all, on a desktop | Leave it: small, and the one place every field is derived |
+| W8 | **Each tab computes its slide and scale twice**, in `Menu` and in `MenuAccessOpen`, which uses one value of six | 8 spare animated values per tab | Pass the value down. Small; leave it to 5d |
+
+Counts are for one 10-hole harp face of 70 cells, blank ones included; a second one is always mounted behind it.
+Counting renders says what work is done, not what it costs on a phone.
+
+**Budget for 5d and 5e, proposed:** opening the drawer redraws no cells; a tap redraws only the
+cells whose note changed; touch feedback starts without waiting for a re-render; and no
+animation lasts over 0.3 s, quiz questions aside.
+
+**A phone measurement isn't needed first.** The counts prove the waste and can prove the fixes,
+so the development build, and the unchecked question of React Native DevTools from this container,
+can both wait. Optional, on Android: "Profile HWUI rendering" bars while opening a menu, before
+and after W1.
+
+**Proposed order for 5f**, with the user's choices below: F1, F2, F4, W1, and A1, A2 and A4 with
+W3, as one small release before 5d; then W2 with A5, A9 and A12; A7, A8 and A10 once chosen in
+5c; W5 and W8 inside 5d; W6 whenever the slider is next touched.
+
+#### How the counts were taken
+
+Save this as `packages/harpguru-core/src/render-counts.test.tsx`, run `npx jest
+src/render-counts` there, and delete it, or make it a real test in 5f. It isn't typed, so `yarn
+tsc` would refuse it. Gestures and Reanimated are mocked: it counts renders, and times nothing.
+
+```tsx
+import { act, render } from '@testing-library/react-native'
+import { GestureDetector } from 'react-native-gesture-handler'
+import React from 'react'
+
+const mockCounts = {}
+const mockCounted = (path, name) => {
+  const actual = jest.requireActual(path)
+  const counted = (props) => {
+    mockCounts[name] = (mockCounts[name] ?? 0) + 1
+    return actual[name](props)
+  }
+  return { ...actual, [name]: counted }
+}
+jest.mock('@expo/vector-icons', () => new Proxy({}, { get: (_, key) => key === '__esModule' ? false : () => null }))
+jest.mock('./components/harp-cell', () => mockCounted('./components/harp-cell', 'HarpCell'))
+jest.mock('./components/menu-access-open', () => mockCounted('./components/menu-access-open', 'MenuAccessOpen'))
+// Required, not imported: an import is hoisted above mockCounted
+const { HarpGuru } = require('./components/harp-guru')
+const { HarpCell } = require('./components/harp-cell')
+const { MenuAccessOpen } = require('./components/menu-access-open')
+
+test('renders per action', () => {
+  jest.useFakeTimers()
+  const { UNSAFE_getAllByType: all } = render(<HarpGuru />)
+  const log = []
+  const count = (label, action) => {
+    Object.keys(mockCounts).forEach((name) => delete mockCounts[name])
+    act(action)
+    log.push(`${label}: ${JSON.stringify(mockCounts)}`)
+  }
+  // Page 2 is drawn first, so page 1's seven tabs are 7 to 13, top to bottom
+  const tapTab = (index) => () => all(MenuAccessOpen)[7 + index].props.openCloseMenu()
+  const cell = all(HarpCell).filter((c) => c.findAllByType(GestureDetector).length).pop()
+  const tap = () => cell.findByType(GestureDetector).props.gesture.handlers
+
+  count('open a menu', tapTab(0))
+  count('close it', tapTab(0))
+  count('finger down on a cell', () => tap().onBegin({}))
+  count('finger up', () => tap().onEnd({}, true))
+  count('a second later', () => jest.advanceTimersByTime(1200))
+  count('degree or pitch tab', tapTab(3))
+  jest.useRealTimers()
+  console.log(log.join('\n'))
+})
+```
+
+The other figures came from the same file with more components counted: the quiz's by stepping
+the fake clock through a minute 100 ms at a time, W1's by wrapping `HarpFaces`, `ActivityLegend`
+and `CallbackOnSourceGlobalProps` in `React.memo`. The tap sizes are computed from Reanimated
+4.7.1's default spring.
+
+#### What the user decided
+
+*2026-12-17, after trying them on a phone.*
+
+- **F1, F2 and F4 are confirmed** as described, and **F3** too, though the user isn't sure it is
+  a problem. So F3 isn't fixed for its own sake: W2 should remove most of its cost, so count its
+  renders again after W2, and ask the user then.
+- **F4 was probably deliberate at first**, as a way to cancel a tap; the user isn't sure it
+  helps. Proposed, not yet agreed: lengthen the limit, since sliding the finger off before
+  lifting already cancels a tap (`Gesture.Tap()` fails outside its view, read in the library's
+  source; not tried on a phone), and is how the phones' own buttons cancel.
+- **The views on A1 to A6, A9 and A11 to A13 are accepted.**
+- **A5 must not hurry the quiz**: the user values the wait there as time to find the next note.
+  Read in the code: it needn't. A5's one-second wait (`use-regular-flush-buffered-activity-toggles.ts`)
+  is off during a quiz, which has its own timers in `use-quiz-question-cycle.ts`: 5 seconds for a
+  first answer, and 3 more after each right one. Leave those alone. But outside the quiz the same
+  wait also stops a half-entered scale from being named, so shortening it would set off A7 more
+  often: give the naming its own one-second wait.
+- **A7, A8 and A10 wait for 5c**: the user wants to see each beside today's version before
+  choosing.
+
+### 19.0.0 merged, and no ITMS-90725, 2026-12-17
+
+5a merged as #197 and was tagged v19.0.0. No ITMS-90725 email followed its iOS upload (the
+user), which confirms what the test build's `.ipa` showed: built with Xcode 27.1 and the iOS
+27.1 SDK, so Apple's April 2027 requirement is met. Not yet known: what the Play Console's R8
+recommendation says once 19.0.0 is in production.
+
 ### 18.8.0 in production clears the DEX warning, 2026-12-16
 
 The user, 2026-12-16: 18.8.0 is in production on Android, and the Play Console's red warning
