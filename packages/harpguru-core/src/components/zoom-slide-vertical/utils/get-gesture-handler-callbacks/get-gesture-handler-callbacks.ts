@@ -1,3 +1,4 @@
+import { withTiming } from 'react-native-reanimated'
 import type { SharedValue } from 'react-native-reanimated'
 import type { PanGestureHandlerGestureEvent } from 'react-native-gesture-handler'
 
@@ -5,6 +6,7 @@ import { getWithSnapProps } from '../get-withsnap-props'
 import { getWithGestureOffset } from '../get-withgesture-offset'
 import { getSlideFacts } from '../get-slide-facts'
 import type { ColumnBounds } from '../../../../types'
+import { slideSnapDuration } from '../../../../constants'
 
 type GestureHandlerCallbacks = {
   readonly onGesture: (arg0: PanGestureHandlerGestureEvent) => void
@@ -56,11 +58,17 @@ export const getGestureHandlerCallbacks = (
       slideLength,
       trackLength
     )
-    const { withSnapIndex } = getWithSnapProps(
+    const { withSnapIndex, withSnapOffset } = getWithSnapProps(
       withGestureSlideOffset,
       trackLength,
       maxTrackIndex
     )
+    // Snap the slide to the hole the harp face snaps to. Letting go near
+    // where the drag began leaves the bounds unchanged, so the slide's
+    // own effect wouldn't move it.
+    slideOffsetAnimation.value = withTiming(withSnapOffset, {
+      duration: slideSnapDuration,
+    })
     const endHoleIndex = withSnapIndex + slideIndexSpan
     const nextColumnBounds = [withSnapIndex, endHoleIndex] as readonly [
       number,

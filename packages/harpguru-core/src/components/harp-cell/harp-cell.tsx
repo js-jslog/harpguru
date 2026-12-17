@@ -1,4 +1,4 @@
-import Animated from 'react-native-reanimated'
+import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { GestureDetector } from 'react-native-gesture-handler'
 import React from 'react'
 
@@ -27,10 +27,13 @@ export const HarpCell = ({
   const baseHarpCellStyles = getBaseHarpCellStyles()
   const activeDisplayMode = useHarpGuruStore((state) => state.activeDisplayMode)
   const activeExperienceMode = useHarpGuruStore((state) => state.activeExperienceMode)
-  const [cellState, tapGesture] = useTapRerenderLogic(
+  const [cellState, tapGesture, tapScale] = useTapRerenderLogic(
     thisDegreeId,
     thisIsActive
   )
+  const tapStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: tapScale.value }],
+  }))
   const isInteractive = useHarpGuruStore((state) => state.isCellInteractive)
 
   if (thisDegreeId === undefined || thisPitchId === undefined)
@@ -47,7 +50,7 @@ export const HarpCell = ({
 
   return (
     <GestureDetector gesture={tapGesture.enabled(isInteractive)}>
-      <Animated.View>
+      <Animated.View style={tapStyle}>
         <MemoHarpCellAccessible {...harpCellAccessibleProps} />
       </Animated.View>
     </GestureDetector>

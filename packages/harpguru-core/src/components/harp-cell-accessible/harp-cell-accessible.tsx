@@ -1,4 +1,3 @@
-import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { View, ViewStyle } from 'react-native'
 import React from 'react'
 import type { DegreeIds, PitchIds } from 'harpparts'
@@ -9,7 +8,7 @@ import { CellStates } from '../../types'
 import type { DisplayModes, ExperienceModes } from '../../types'
 
 import { getRenderableToneId } from './utils'
-import { useAccessibleStyles, useTapAnimationValue } from './hooks'
+import { useAccessibleStyles } from './hooks'
 
 type HarpCellAccessibleProps = {
   readonly degreeId: DegreeIds
@@ -34,35 +33,24 @@ export const HarpCellAccessible = (
 
   const isActive =
     cellState === CellStates.On || cellState === CellStates.TappedOn
-  const isTapped =
-    cellState === CellStates.TappedOn || cellState === CellStates.TappedOff
   const renderableToneId = getRenderableToneId(degreeId, pitchId, displayMode)
   const renderableToneTuples = getRenderableToneTuples(renderableToneId)
   const accessibleStyles = useAccessibleStyles(degreeId, isActive)
-  const tapAnimationValue = useTapAnimationValue(isTapped)
-
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: tapAnimationValue.value }],
-    }
-  })
 
   return (
-    <Animated.View style={[animatedStyle]}>
-      <View
-        accessible={true}
-        accessibilityRole="button"
-        style={[baseStyles, accessibleStyles]}
-      >
-        <RenderedTone
-          toneTuples={renderableToneTuples}
-          isActive={isActive}
-          isQuestion={false}
-          splitType={'SLANT'}
-          activeExperienceMode={activeExperienceMode}
-        />
-      </View>
-    </Animated.View>
+    <View
+      accessible={true}
+      accessibilityRole="button"
+      style={[baseStyles, accessibleStyles]}
+    >
+      <RenderedTone
+        toneTuples={renderableToneTuples}
+        isActive={isActive}
+        isQuestion={false}
+        splitType={'SLANT'}
+        activeExperienceMode={activeExperienceMode}
+      />
+    </View>
   )
 }
 

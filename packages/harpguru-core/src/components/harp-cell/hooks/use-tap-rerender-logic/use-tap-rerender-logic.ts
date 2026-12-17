@@ -1,4 +1,11 @@
-import { runOnJS } from 'react-native-reanimated'
+import {
+  Easing,
+  runOnJS,
+  useSharedValue,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated'
+import type { SharedValue } from 'react-native-reanimated'
 import { Gesture } from 'react-native-gesture-handler'
 import type { GestureType } from 'react-native-gesture-handler'
 import React from 'react'
@@ -7,12 +14,16 @@ import { DegreeIds } from 'harpparts'
 import { useAddBufferedActivityToggle } from '../use-add-buffered-activity-toggle'
 import { CellStates } from '../../../../types'
 import { useHarpGuruStore } from '../../../../store'
-import { tapAnimationDuration } from '../../../../constants'
+import {
+  pressedScale,
+  tapAnimationDuration,
+  tapMaxDuration,
+} from '../../../../constants'
 
 export const useTapRerenderLogic = (
   thisDegreeId: DegreeIds | undefined,
   thisIsActive: boolean
-): [CellStates, GestureType] => {
+): [CellStates, GestureType, SharedValue<number>] => {
   const bufferedActivityToggles = useHarpGuruStore((state) => state.bufferedActivityToggles)
   const isGloballyActive = thisIsActive
   const isLocallyActive =
@@ -38,8 +49,20 @@ export const useTapRerenderLogic = (
     addBufferedActivityToggle(thisDegreeId)
   }
 
+  // The cell's drop and regrowth start here, on the UI thread, at the touch.
+  // Its colour still follows cellState, which needs a re-render.
+  const tapScale = useSharedValue(1)
+
   const tapGesture = Gesture.Tap()
+    .maxDuration(tapMaxDuration)
     .onBegin(() => {
+      tapScale.value = withSequence(
+        withTiming(pressedScale, { duration: 0 }),
+        withTiming(1, {
+          duration: tapAnimationDuration,
+          easing: Easing.inOut(Easing.circle),
+        })
+      )
       runOnJS(onStartSetCellStateWrapper)()
     })
     .onEnd(() => {
@@ -65,12 +88,10 @@ export const useTapRerenderLogic = (
     }
   }, [isGloballyActive, setCellState])
 
-  // This sets the cellState to the untapped version after an interval sufficiently
-  // long for the associated animation to have completed.
-  // The reason this is required is because when the user taps the cell again
-  // we still want the animation to convey the recognition of the action, even
-  // if that action will not have a new effect until the harpface has updated
-  // with all of the updated harpstrata activity.
+  // This sets the cellState to the untapped version after an interval as long
+  // as the tap's animation. The animation once depended on it, to replay when
+  // a cell was tapped again before the harpface updated; since it moved to the
+  // UI thread it doesn't, so W2 should look at whether this is still needed.
   React.useEffect(() => {
     if (cellState !== CellStates.TappedOn && cellState !== CellStates.TappedOff)
       return
@@ -84,5 +105,5 @@ export const useTapRerenderLogic = (
     }
   }, [cellState, setCellState])
 
-  return [cellState, tapGesture]
+  return [cellState, tapGesture, tapScale]
 }
