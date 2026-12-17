@@ -72,7 +72,8 @@ it is February 2027, and **18.8.0 in production cleared it, 2026-12-16**. **Foun
 2026-12-08**: its key `c` is reserved, and the rest waits on whether the app may ever send an
 anonymous request; see item 3. **Next is item 5, the redesign, settled 2026-12-08**, starting
 with an Expo upgrade; its table records progress. **5a merged 2026-12-17 as #197, v19.0.0**,
-with no ITMS-90725 email; **5b is next**, on `178-perf-review`. Item 5 and item 3's reservation were
+with no ITMS-90725 email. **5b, the review, merged 2026-12-17 as #198**, and **5f's first small
+release is next**, on `178-first-fixes`, cut as v19.1.0. Item 5 and item 3's reservation were
 written on `178-creator-tag`: **if `master` has no item 5, that branch's PR hasn't merged
 yet**; ask the user to merge it before branching for 5a. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
@@ -731,14 +732,17 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    production, whether the Console's R8 recommendation has shrunk to resource shrinking
    alone. The user chose not to wait for that before starting 5b.
 
+   **2026-12-17, later: 5b merged as #198**, and 19.0.0 is not yet in production (the user, at
+   the start of 5f). The R8 question still waits on its promotion.
+
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
-   | 5b | **Review performance and animation**: a ranked list of findings, no changes | in progress on `178-perf-review`: judged by the user 2026-12-17, ready to merge |
+   | 5b | **Review performance and animation**: a ranked list of findings, no changes | merged as #198 |
    | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started |
    | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
    | 5e | **The restyle**: circular bend cells and the brass comb, straight into the app | not started |
-   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | not started |
+   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | first release in progress on `178-first-fixes`, cut as v19.1.0 |
    | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
 
    **Keeping the table:** a stage's status is `not started`, `in progress on 178-<slug>`, then
@@ -863,6 +867,14 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      from a devcontainer. The browser runs on the host, so the port must be forwarded and the
      DevTools page opened by hand rather than by Metro's `j`, which tries to start a browser
      inside the container. Check that before asking the user to rely on it.
+   - **5f's first small release, begun 2026-12-17 on `178-first-fixes`**: F1, F2, F4, W1, and
+     A1, A2 and A4 with W3, as the review's "What the user decided" lays out, cut as v19.1.0
+     (`harpguru-core` 14.1.0). F4 was agreed the same day: no limit on how long a tap is held.
+     The findings' "5f's first small release" says what changed and what the user checks on a
+     phone. It ships to open testing as usual but, like 5d and 5e, isn't promoted to
+     production until the redesign's look is ready (see "Production is held"). **What's
+     left**: a test build on both platforms, the phone checks, then the user merges. The rest
+     of 5f follows the review's order: W2 with A5, A9 and A12 next, each its own PR.
    - **5c, design before code**, on the design canvas,
      <https://claude.ai/artifact/CnaqHKM1dGhLDvMybpe3Wv>, a private claude.ai artifact read
      and published with the `claude-artifacts` tools (`read_artifact`, `edit_version`,
