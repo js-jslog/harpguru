@@ -203,7 +203,9 @@ cut as v19.1.0 with `harpguru-core` at 14.1.0. It does what the review's "What t
 lays out: F1, F2, F4, W1, and A1, A2 and A4 with W3.
 
 **Passed on both phones, 2026-12-18**: the user's test build of the branch, on an Android phone
-and an iPhone, through every check in the list at the end of this section.
+and an iPhone, through every check in the list at the end of this section. Merged the same
+day as #199 and tagged v19.1.0; Release, Beta App Review and the widget's deploy all succeeded
+for the merge commit `54288e05`.
 
 - **F4 agreed, 2026-12-17, by the user: no limit.** Every `Gesture.Tap()` now sets
   `maxDuration` to an hour (`tapMaxDuration`), in practice none; Android reads the setting as a
