@@ -200,7 +200,10 @@ new workspace needs both, or it will be linted inconsistently.
 
 Stage 5f's first release, on `178-first-fixes` from `master` at `1ce58e32` (#198, the review),
 cut as v19.1.0 with `harpguru-core` at 14.1.0. It does what the review's "What the user decided"
-lays out: F1, F2, F4, W1, and A1, A2 and A4 with W3. Nothing here has been seen on a phone yet.
+lays out: F1, F2, F4, W1, and A1, A2 and A4 with W3.
+
+**Passed on both phones, 2026-12-18**: the user's test build of the branch, on an Android phone
+and an iPhone, through every check in the list at the end of this section.
 
 - **F4 agreed, 2026-12-17, by the user: no limit.** Every `Gesture.Tap()` now sets
   `maxDuration` to an hour (`tapMaxDuration`), in practice none; Android reads the setting as a

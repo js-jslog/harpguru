@@ -742,7 +742,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started |
    | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
    | 5e | **The restyle**: circular bend cells and the brass comb, straight into the app | not started |
-   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | first release in progress on `178-first-fixes`, cut as v19.1.0 |
+   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | first release (5f.1) on `178-first-fixes`, cut as v19.1.0: test build passed, ready to merge |
    | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
 
    **Keeping the table:** a stage's status is `not started`, `in progress on 178-<slug>`, then
@@ -750,6 +750,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    stage updates its row on that stage's branch; the merge itself is recorded on the next
    branch, as "Record … merge" commits have been (for example `f09fdea5`). Anything a stage
    learns goes in the findings, dated, newest first.
+
+   **PR titles start `Redesign <stage>:`**, so the series groups together when scanned (the
+   user, 2026-12-18): for example `Redesign 5c: …`, `Redesign 5d: …`. Stage 5f comes in
+   several releases, numbered in order: `Redesign 5f.1: …`, `Redesign 5f.2: …`. A release
+   ends the title with its version, as `(v19.1.0)`.
 
    **Who does what, throughout:** a session here edits, tests, commits and pushes. The user
    opens and merges PRs, dispatches test builds (Actions → "Test build"), uses builds on an
@@ -872,9 +877,10 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      (`harpguru-core` 14.1.0). F4 was agreed the same day: no limit on how long a tap is held.
      The findings' "5f's first small release" says what changed and what the user checks on a
      phone. It ships to open testing as usual but, like 5d and 5e, isn't promoted to
-     production until the redesign's look is ready (see "Production is held"). **What's
-     left**: a test build on both platforms, the phone checks, then the user merges. The rest
-     of 5f follows the review's order: W2 with A5, A9 and A12 next, each its own PR.
+     production until the redesign's look is ready (see "Production is held"). *Its test
+     build passed every check on both phones, 2026-12-18; what's left is the user's merge.*
+     The rest of 5f follows the review's order: W2 with A5, A9 and A12 is the next PR, on its
+     own branch, rather than added to this one, so that a tested release merges as tested.
    - **5c, design before code**, on the design canvas,
      <https://claude.ai/artifact/CnaqHKM1dGhLDvMybpe3Wv>, a private claude.ai artifact read
      and published with the `claude-artifacts` tools (`read_artifact`, `edit_version`,
