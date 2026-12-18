@@ -4,10 +4,7 @@ import { act, render } from '@testing-library/react-native'
 import { MenuAccessOpen } from '../menu-access-open'
 import { HarpGuru } from '../harp-guru'
 
-// Counts the renders of every harp cell, and finds the menu tabs, in the whole
-// app. A render the page needn't make is the stage 5b review's W1: opening or
-// closing a menu once redrew all 70 cells of the harp face before the menu
-// began to move.
+// Counts the renders of every harp cell in the whole app.
 const mockCellRenders = { count: 0 }
 jest.mock('@expo/vector-icons', () => ({
   AntDesign: () => null,

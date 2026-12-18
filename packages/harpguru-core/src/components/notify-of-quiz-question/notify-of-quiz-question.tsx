@@ -29,8 +29,8 @@ export const NotifyOfQuizQuestion = ({
   const [quizQuestion, shouldDisplay] = useQuizQuestionCycle(isScreenFree)
   const activeExperienceMode = useHarpGuruStore((state) => state.activeExperienceMode)
 
-  // Sharp or flat is picked once per question. Picked on every render, a
-  // question could change its spelling as its fade-out began.
+  // Sharp or flat is picked at random, so once per question: the question
+  // re-renders as it fades out, and must keep its spelling.
   const displayedToneTuples = React.useMemo(
     () => selectToneVersionForDisplay(getRenderableToneTuples(quizQuestion)),
     [quizQuestion]

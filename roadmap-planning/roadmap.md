@@ -51,6 +51,13 @@ history, and still hold:
   findings' "Repo conventions" says why. A PR that only changes docs needs none.
 - **Commit messages** state what changed as a plain sentence, with no type prefix, and a
   body saying why; the git log shows the style.
+- **Code comments say only what the code can't**: a reason, a constraint or a decision
+  that reading the code wouldn't reveal. Not what the code does, and not its history (what it
+  used to do, or what was fixed), which the git log and the findings hold. A comment may point
+  at the planning docs while the work it belongs to is under way, such as a roadmap item or a
+  review's finding (`W2`), but the PR that finishes that work clears every such pointer: a
+  decision that still matters is stated in the comment itself, and anything still to do
+  moves into the planning docs. Settled with the user, 2026-12-18.
 
 External resources:
 
@@ -933,6 +940,10 @@ Smaller things to keep in view:
   judgement on 2026-12-10.
 - Deferred until something needs them: the app's own paste or scan accepting `/s/web`, and
   more than two harp faces.
+- Comments that point at the planning docs, found 2026-12-18 (see the working rule on
+  comments): `.github/workflows/deploy-widget.yml`'s header points at the Phase B handover
+  and a findings section, though Phase B is done, so it should be cleared; `setup-url.ts`'s
+  reserved key `c` points at item 3, which is parked, so it stays until item 3 is settled.
 
 ### R8 and Play's DEX optimisation warning · small · this repo
 

@@ -4,10 +4,9 @@ export const tapAnimationDuration = 100
 // shrinks to this while touched, and a cell drops to it and grows back.
 export const pressedScale = 0.9
 
-// How long a tap may be held and still count. The gesture library's default
-// is half a second, which ignored slow taps; sliding the finger off still
-// cancels one, as it does a phone's own buttons. An hour is, in practice, no
-// limit, and stays within the 32-bit integer Android reads it as.
+// How long a tap may be held and still count: in practice, no limit, so slow
+// taps count. Sliding the finger off cancels one instead, as on a phone's own
+// buttons. An hour, as Android reads it as a 32-bit integer of milliseconds.
 export const tapMaxDuration = 60 * 60 * 1000
 
 // How long the zoom slider takes to slide into place at a hole.

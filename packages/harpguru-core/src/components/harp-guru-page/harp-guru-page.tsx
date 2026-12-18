@@ -23,9 +23,8 @@ import { MenuStates, MenuStashPosition, PageNumber } from '../../types'
 import { useMenus } from './hooks'
 
 // The menus' state lives in this page, so opening or closing one re-renders
-// it. These children take no props and read what they need from the store, so
-// memoised they skip that render: without it, every cell of the harp face was
-// redrawn before a menu began to move.
+// it. These children take no props and read the store themselves, so they are
+// memoised to skip that render, which would redraw the whole harp face.
 const MemoActivityLegend = React.memo(ActivityLegend)
 const MemoHarpFaces = React.memo(HarpFaces)
 const MemoZoomSlideVertical = React.memo(ZoomSlideVertical)

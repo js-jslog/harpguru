@@ -49,8 +49,8 @@ export const useTapRerenderLogic = (
     addBufferedActivityToggle(thisDegreeId)
   }
 
-  // The cell's drop and regrowth start here, on the UI thread, at the touch.
-  // Its colour still follows cellState, which needs a re-render.
+  // Set in the gesture's callbacks, which run on the UI thread, so the drop
+  // starts at the touch. The colour follows cellState, so waits for a render.
   const tapScale = useSharedValue(1)
 
   const tapGesture = Gesture.Tap()
@@ -88,10 +88,7 @@ export const useTapRerenderLogic = (
     }
   }, [isGloballyActive, setCellState])
 
-  // This sets the cellState to the untapped version after an interval as long
-  // as the tap's animation. The animation once depended on it, to replay when
-  // a cell was tapped again before the harpface updated; since it moved to the
-  // UI thread it doesn't, so W2 should look at whether this is still needed.
+  // Returns cellState to its untapped version once the tap's animation is over.
   React.useEffect(() => {
     if (cellState !== CellStates.TappedOn && cellState !== CellStates.TappedOff)
       return
