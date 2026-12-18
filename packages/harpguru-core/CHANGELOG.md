@@ -13,7 +13,28 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 - Fixed: for any bug fixes.
 - Security: to invite users to upgrade in case of vulnerabilities.
 
-## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.0.0...master) - yyyy-mm-dd
+## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.1.0...master) - yyyy-mm-dd
+
+## [v14.1.0](https://github.com/js-jslog/harpguru/releases/tag/v19.1.0) - 2026-12-17
+
+### Changed
+
+- MINOR: touch feedback is one small shrink everywhere. A menu tab or a menu's
+  close cross shrinks to 0.9 of its size while touched, where it ballooned to
+  several times it; a harp cell drops to 0.9 and grows back, where it dropped to
+  half. All three start on the UI thread at the touch, without waiting for a
+  re-render
+- MINOR: a tap counts however long it is held, where one held over half a
+  second was ignored. Sliding the finger off still cancels it
+- MINOR: opening or closing a menu no longer redraws the harp face, the legend
+  or the zoom slider first
+
+### Fixed
+
+- MINOR: the zoom slider snaps to the hole the harp face snaps to when let go,
+  and moves when the zoom is changed elsewhere, such as by a new tuning. Neither
+  had happened since v11.0.0
+- MINOR: a quiz question keeps its spelling, sharp or flat, while it fades out
 
 ## [v14.0.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0) - 2026-12-09
 
@@ -405,7 +426,8 @@ AT THIS POINT THE TAGS ARE NOW MADE IN THE `harpguru` PROJECT AND MAY NO LONGER 
 
 ## Github release list
 
-- [unreleased](https://github.com/js-jslog/harpguru/compare/v19.0.0...HEAD)
+- [unreleased](https://github.com/js-jslog/harpguru/compare/v19.1.0...HEAD)
+- [v14.1.0](https://github.com/js-jslog/harpguru/releases/tag/v19.1.0)
 - [v14.0.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0)
 - [v13.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0)
 - [v13.2.0](https://github.com/js-jslog/harpguru/releases/tag/v18.5.0)

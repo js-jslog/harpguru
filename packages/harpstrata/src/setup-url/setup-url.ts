@@ -34,9 +34,9 @@ import type { HarpStrataProps } from '../types'
 // Reserved, and read by nothing here:
 //
 //   c  creator tag, for counting a partner's links in the request logs. Its
-//      value rules and how it gets onto links are undecided (the roadmap's
-//      "After Phase B", item 3). Until they are, nothing writes it, and a page
-//      correcting its address drops it, so a tag is never passed on.
+//      value rules and how it gets onto links are undecided. Until they are,
+//      nothing writes it, and a page correcting its address drops it, so a tag
+//      is never passed on.
 
 export const siteOrigin = 'https://harpguru.com'
 

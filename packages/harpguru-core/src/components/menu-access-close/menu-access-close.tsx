@@ -13,11 +13,8 @@ export const MenuAccessClose = ({
 }: Pick<MenuProps, 'openCloseMenu'>): React.ReactElement => {
   const staticSizes = useHarpGuruStore((state) => state.staticSizes)
 
-  const inflation = 5
-  const [tapAnimationValue, tapGesture] = useScaleAndCallbackOnTap(
-    openCloseMenu,
-    inflation
-  )
+  const [tapAnimationValue, tapGesture] =
+    useScaleAndCallbackOnTap(openCloseMenu)
   const animatedStyle = useAnimatedStyle(() => {
     return { transform: [{ scale: tapAnimationValue.value }] }
   })

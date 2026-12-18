@@ -32,15 +32,16 @@ export const MenuAccessOpen = ({
     },
   })
 
-  const inflation = 50
-  const [tapAnimationValue, tapGesture] = useScaleAndCallbackOnTap(
-    openCloseMenu,
-    inflation
-  )
+  const [tapAnimationValue, tapGesture] =
+    useScaleAndCallbackOnTap(openCloseMenu)
 
+  // The label's resting size is 1 plus its counter scale; the tap shrinks
+  // that whole size, so the feedback looks the same whichever the menu state.
   const animatedStyle = useAnimatedStyle(() => {
-    const totalScaleValue = tapAnimationValue.value + labelCounterScale.value
-    return { transform: [{ scale: totalScaleValue }] }
+    const restingScaleValue = 1 + labelCounterScale.value
+    return {
+      transform: [{ scale: restingScaleValue * tapAnimationValue.value }],
+    }
   })
 
   return (

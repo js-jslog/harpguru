@@ -1,5 +1,17 @@
 export const tapAnimationDuration = 100
 
+// Touch feedback, the same small shrink everywhere: a tab or a close cross
+// shrinks to this while touched, and a cell drops to it and grows back.
+export const pressedScale = 0.9
+
+// How long a tap may be held and still count: in practice, no limit, so slow
+// taps count. Sliding the finger off cancels one instead, as on a phone's own
+// buttons. An hour, as Android reads it as a 32-bit integer of milliseconds.
+export const tapMaxDuration = 60 * 60 * 1000
+
+// How long the zoom slider takes to slide into place at a hole.
+export const slideSnapDuration = 150
+
 export const overlayOpacity = 0.85
 
 export const menuStashedScale = 0.14 // 0.5 would have both tabs fill exactly half the screen height

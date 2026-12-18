@@ -196,6 +196,50 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### 5f's first small release, 2026-12-17
+
+Stage 5f's first release, on `178-first-fixes` from `master` at `1ce58e32` (#198, the review),
+cut as v19.1.0 with `harpguru-core` at 14.1.0. It does what the review's "What the user decided"
+lays out: F1, F2, F4, W1, and A1, A2 and A4 with W3.
+
+**Passed on both phones, 2026-12-18**: the user's test build of the branch, on an Android phone
+and an iPhone, through every check in the list at the end of this section.
+
+- **F4 agreed, 2026-12-17, by the user: no limit.** Every `Gesture.Tap()` now sets
+  `maxDuration` to an hour (`tapMaxDuration`), in practice none; Android reads the setting as a
+  32-bit integer, which an hour fits. Sliding the finger off still cancels: a tap gesture sets
+  `shouldCancelWhenOutside(true)` (gesture handler 3.3.0's `tapGesture.ts`), and its distance
+  limits are off by default.
+- **A1 and A2, with W3.** `useScaleAndCallbackOnTap` no longer takes an inflation, or goes
+  through React state: the tab or cross shrinks to 0.9 (`pressedScale`) over 0.1 s in the
+  gesture's `onBegin`, on the UI thread, and returns in `onFinalize`. The menu tab's scale was
+  its tap value *plus* its counter scale, so a shrink had to become a product: resting size
+  `1 + labelCounterScale`, times the tap value, which is the same size at rest.
+- **A4, with W3.** A cell's scale is a shared value in `useTapRerenderLogic`, set in `onBegin`:
+  straight to 0.9, then back to 1 over 0.1 s with the old easing. It is applied in `HarpCell`'s
+  own `Animated.View`; `HarpCellAccessible` lost its, and `useTapAnimationValue` is deleted.
+  The colour still waits for a re-render, as the review expected. The 0.1 s timer that returns a
+  cell from tapped to untapped stays, though the animation no longer needs it: W2 looks at it.
+  The 323 cells in five snapshot files changed only by that wrapper, checked with `git diff -w`.
+- **W1.** `HarpGuruPage` memoises its five children that take no props: the legend, the harp
+  faces, the zoom slider, the toggle flusher and `CallbackOnSourceGlobalProps`. The review's
+  count, re-run: opening a menu redraws 0 cells, and closing it 0, against 70 each.
+  `harp-guru-page.test.tsx` now holds that as a test, and was
+  seen to fail, with 70, against the old page.
+- **F1.** The slider's offset is set with a 0.15 s `withTiming` (`slideSnapDuration`) when a drag
+  ends, to the snapped hole, and in an effect whenever its bounds change, which covers a zoom
+  changed from elsewhere. The drag itself is untouched, and still runs in JavaScript (W6).
+- **F2.** The question's spelling is picked in a `useMemo` on the question, so once per question.
+  A question repeated straight after itself keeps its spelling.
+
+**What the user checks on a phone**, with a test build of both platforms (`docs/release-pipeline.md`,
+"Running a test build"): the tabs and close crosses shrink a little while touched and open their
+menu on release; a cell drops a little and grows back, and changes colour as before; a tap held
+for several seconds still counts, and one slid off the cell or tab before lifting doesn't; menus
+open as before; the zoom slider snaps to a hole when let go, and moves when a tuning with more
+or fewer holes is chosen; a sharp or flat quiz question keeps its spelling as it fades. The
+widget's `/s/` pages get the new cell feedback with the deploy that follows the merge.
+
 ### The performance and animation review, stage 5b, 2026-12-17
 
 A reading of `harpguru-core` at v19.0.0, plus a count of component renders per action taken in
@@ -354,7 +398,7 @@ and `CallbackOnSourceGlobalProps` in `React.memo`. The tap sizes are computed fr
   a problem. So F3 isn't fixed for its own sake: W2 should remove most of its cost, so count its
   renders again after W2, and ask the user then.
 - **F4 was probably deliberate at first**, as a way to cancel a tap; the user isn't sure it
-  helps. Proposed, not yet agreed: lengthen the limit, since sliding the finger off before
+  helps. *Agreed later the same day, at the start of 5f: no limit at all.* Proposed then: lengthen the limit, since sliding the finger off before
   lifting already cancels a tap (`Gesture.Tap()` fails outside its view, read in the library's
   source; not tried on a phone), and is how the phones' own buttons cancel.
 - **The views on A1 to A6, A9 and A11 to A13 are accepted.**
@@ -366,6 +410,7 @@ and `CallbackOnSourceGlobalProps` in `React.memo`. The tap sizes are computed fr
   often: give the naming its own one-second wait.
 - **A7, A8 and A10 wait for 5c**: the user wants to see each beside today's version before
   choosing.
+- **A9: fix the late start only**, not slide both faces (the user, 2026-12-18).
 
 ### 19.0.0 merged, and no ITMS-90725, 2026-12-17
 

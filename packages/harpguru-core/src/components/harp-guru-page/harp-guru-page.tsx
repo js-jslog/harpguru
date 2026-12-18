@@ -22,6 +22,15 @@ import { MenuStates, MenuStashPosition, PageNumber } from '../../types'
 
 import { useMenus } from './hooks'
 
+// The menus' state lives in this page, so opening or closing one re-renders
+// it. These children take no props and read the store themselves, so they are
+// memoised to skip that render, which would redraw the whole harp face.
+const MemoActivityLegend = React.memo(ActivityLegend)
+const MemoHarpFaces = React.memo(HarpFaces)
+const MemoZoomSlideVertical = React.memo(ZoomSlideVertical)
+const MemoToggleBufferFlusher = React.memo(ToggleBufferFlusher)
+const MemoCallbackOnSourceGlobalProps = React.memo(CallbackOnSourceGlobalProps)
+
 type HarpGuruPageProps = {
   readonly pageOnDisplay: SharedValue<PageNumber>
   readonly thisPage: PageNumber
@@ -49,9 +58,9 @@ export const HarpGuruPage = ({
 
   return (
     <View style={styles.fillScreen}>
-      <ActivityLegend />
-      <HarpFaces />
-      <ZoomSlideVertical />
+      <MemoActivityLegend />
+      <MemoHarpFaces />
+      <MemoZoomSlideVertical />
       <MenuOfCovariants
         isMenuStashed={menuState !== MenuStates.CovariantMenu}
         isLabelHidden={
@@ -96,8 +105,8 @@ export const HarpGuruPage = ({
         /* eslint-disable prefer-destructuring */
         getNextPage={() => (pageOnDisplay.value = nextPageNumberMap[thisPage])}
       />
-      <ToggleBufferFlusher />
-      <CallbackOnSourceGlobalProps />
+      <MemoToggleBufferFlusher />
+      <MemoCallbackOnSourceGlobalProps />
       <NotifyOfQuizQuestion isScreenFree={menuState === MenuStates.NoMenu} />
       <NotifyOfScale isScalesMenu={menuState === MenuStates.ScalesMenu} />
     </View>

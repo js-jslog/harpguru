@@ -2,9 +2,7 @@ name: Deploy widget
 
 # Builds the widget and uploads it to harpguru.com's pages bucket: /s/, /e/,
 # /t/<tuning> and the bundle under /w/. The bucket, the distribution and the
-# role this assumes are harpguru-cloud's; see "The deploy workflow" in
-# roadmap-planning/phase-b-handover.md and "Phase B step 2 deployed" in
-# roadmap-planning/aws-pathway-findings.md.
+# role this assumes are harpguru-cloud's.
 #
 # A deploy follows any change on master that can change a page. The release
 # workflow reacts to expo.version and drives the stores; the pages have no
