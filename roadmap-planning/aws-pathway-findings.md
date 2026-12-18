@@ -411,6 +411,9 @@ and `CallbackOnSourceGlobalProps` in `React.memo`. The tap sizes are computed fr
 - **A7, A8 and A10 wait for 5c**: the user wants to see each beside today's version before
   choosing.
 - **A9: fix the late start only**, not slide both faces (the user, 2026-12-18).
+- **W2 is parked, with A5 and F3's recount, 2026-12-18**: after 5f.1 the app responds well on
+  both phones, and W2 is the riskiest change left. The roadmap's 5f.2 bullet says what unparks
+  it.
 
 ### 19.0.0 merged, and no ITMS-90725, 2026-12-17
 
