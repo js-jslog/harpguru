@@ -83,12 +83,9 @@ it is February 2027, and **18.8.0 in production cleared it, 2026-12-16**. **Foun
 anonymous request; see item 3. **Next is item 5, the redesign, settled 2026-12-08**, starting
 with an Expo upgrade; its table records progress. **5a merged 2026-12-17 as #197, v19.0.0**,
 with no ITMS-90725 email. **5b, the review, merged 2026-12-17 as #198**. **5f's first small
-release, 5f.1**, is on `178-first-fixes`, cut as v19.1.0, tested on both phones and ready to
-merge. **Next is 5c, then 5d and 5e, the full redesign** (the user, 2026-12-18),
+release, 5f.1, merged 2026-12-18 as #199, v19.1.0**. **Next is 5c, then 5d and 5e, the full redesign** (the user, 2026-12-18),
 aiming for just after Christmas 2026; **5f.2 is parked**. Item 5's "5c, how to begin" says how
-to start. Item 5 and item 3's reservation were
-written on `178-creator-tag`: **if `master` has no item 5, that branch's PR hasn't merged
-yet**; ask the user to merge it before branching for 5a. The status tables in
+to start. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -706,7 +703,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 
    **Production is held for the redesign's look**: the releases that change how the app looks
    or is laid out (5d, 5e and 5f) aren't promoted until all of them are ready (promotion is
-   the user's step), so Ronnie meets one coherent app. 5a, the Expo upgrade, changes nothing
+   the user's step), so Ronnie meets one coherent app. The exception is 5f.1, which the user may promote
+   on its own (2026-12-18). 5a, the Expo upgrade, changes nothing
    to see, so it isn't held: it merges and may be promoted on its own.
 
    **Watch for 18.8.0's promotion, and the deadlines behind it.** The user wants 18.8.0 in
@@ -755,7 +753,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started; next |
    | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
    | 5e | **The restyle**: circular bend cells and the brass comb, straight into the app | not started |
-   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | 5f.1 on `178-first-fixes`, cut as v19.1.0: test build passed, ready to merge. 5f.2 (W2, A5, A9, A12) parked 2026-12-18 |
+   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | 5f.1 merged as #199, v19.1.0. 5f.2 (W2, A5, A9, A12) parked 2026-12-18 |
    | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
 
    **Keeping the table:** a stage's status is `not started`, `in progress on 178-<slug>`, then
@@ -889,9 +887,10 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      A1, A2 and A4 with W3, as the review's "What the user decided" lays out, cut as v19.1.0
      (`harpguru-core` 14.1.0). F4 was agreed the same day: no limit on how long a tap is held.
      The findings' "5f's first small release" says what changed and what the user checks on a
-     phone. It ships to open testing as usual but, like 5d and 5e, isn't promoted to
-     production until the redesign's look is ready (see "Production is held"). *Its test
-     build passed every check on both phones, 2026-12-18; what's left is the user's merge.*
+     phone. Its test build passed every check on both phones, 2026-12-18, and it **merged
+     2026-12-18 as #199, tagged v19.1.0**, reaching open testing on both platforms. Unlike the
+     rest of the redesign, it may be promoted to production on its own, the user's choice (see
+     "5c, how to begin").
      The rest of 5f follows the review's order, each release on its own branch, so that a
      tested release merges as tested.
    - **5f.2 is parked, 2026-12-18, by the user's choice.** It was W2 with A5, A9 and A12. After
@@ -937,12 +936,13 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 
    - **5c, how to begin. Next, settled 2026-12-18 with the user**, then 5d and 5e, aiming for
      just after Christmas: the full redesign, not a narrowed piece of it.
-     1. **On a branch off `master` such as `178-redesign-boards`, record 5f.1's merge first**:
-        its PR number and tag (GitHub's API, `api.github.com/repos/js-jslog/harpguru/pulls?state=closed`),
-        in the stage table, the 5f.1 bullet above and the status paragraph at the top, as
-        "Keeping the table" says. **Ask the user** whether 19.0.0 or a later release is in
-        production, and if so what the Play Console's R8 recommendation names now, and whether
-        5f.1 was promoted on its own (below); record the answers.
+     1. **On a branch off `master` such as `178-redesign-boards`**, first check that `master`
+        records every merged PR (GitHub's API, `api.github.com/repos/js-jslog/harpguru/pulls?state=closed`):
+        5f.1's merge, #199, is recorded; any later one is recorded here, as "Keeping the
+        table" says. **Ask the user** whether 19.0.0 or a later release is in production, and
+        if so what the Play Console's R8 recommendation names now, and whether 5f.1 was
+        promoted on its own (below); record the answers in this item's dated notes above the
+        stage table, and anything learned in the findings.
      2. Then 5c as its bullet below says. The boards live on the canvas, not in this repo, so
         the branch carries only records: what the boards settle goes in the findings, dated,
         and the PR, titled `Redesign 5c: …`, merges at the user's sign-off.
@@ -964,7 +964,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      and the menu lists' movement) beside today's versions, for the user to choose.
    - **5d, the drawer**: its brief is the first bullet of "App menus and readability", below,
      drawn in 5c. The right edge holds seven tabs today; existing users know where things
-     are, so the drawer should make the three yellow tabs' contents easy to find again.
+     are, so the drawer should make the three yellow tabs' contents easy to find again. Also
+     from the review: W5 and W8 belong here, and A9 and A12 may, as the parked 5f.2 bullet
+     proposes; ask the user.
    - **5e goes straight into the app**, not the widget first (the user, 2026-12-08); its brief
      is "Restyle", below, as drawn in 5c. The harp face is `harpguru-core`'s, so the widget
      gets the new look too, with the widget deploy that follows the merge; check its pages at
