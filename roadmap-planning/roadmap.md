@@ -746,11 +746,17 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    **2026-12-17, later: 5b merged as #198**, and 19.0.0 is not yet in production (the user, at
    the start of 5f). The R8 question still waits on its promotion.
 
+   **2026-12-18, at the start of 5c** (the user): 18.8.0 is still the latest in production.
+   19.0.0 won't be promoted; 19.1.0 (5f.1) may be soon, on its own. So the R8 recommendation
+   is still the 2026-12-16 reading (optimisation, resource shrinking, Android Gradle plug-in 9),
+   and the question moves to 19.1.0: once it is in production, ask whether resource shrinking
+   alone remains. No deadlined warning is open.
+
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
    | 5b | **Review performance and animation**: a ranked list of findings, no changes | merged as #198 |
-   | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started; next |
+   | 5c | **Design** the drawer and the restyle on the design canvas, before any code | in progress on 178-redesign-boards |
    | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
    | 5e | **The restyle**: circular bend cells and the brass comb, straight into the app | not started |
    | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | 5f.1 merged as #199, v19.1.0. 5f.2 (W2, A5, A9, A12) parked 2026-12-18 |
