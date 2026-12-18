@@ -82,8 +82,10 @@ it is February 2027, and **18.8.0 in production cleared it, 2026-12-16**. **Foun
 2026-12-08**: its key `c` is reserved, and the rest waits on whether the app may ever send an
 anonymous request; see item 3. **Next is item 5, the redesign, settled 2026-12-08**, starting
 with an Expo upgrade; its table records progress. **5a merged 2026-12-17 as #197, v19.0.0**,
-with no ITMS-90725 email. **5b, the review, merged 2026-12-17 as #198**, and **5f's first small
-release is next**, on `178-first-fixes`, cut as v19.1.0. Item 5 and item 3's reservation were
+with no ITMS-90725 email. **5b, the review, merged 2026-12-17 as #198**. **5f's first small
+release, 5f.1**, is on `178-first-fixes`, cut as v19.1.0, tested on both phones and ready to
+merge. **After it comes 5f.2, then 5c** (the user, 2026-12-18): item 5's "5f.2, how to begin"
+says how to start. Item 5 and item 3's reservation were
 written on `178-creator-tag`: **if `master` has no item 5, that branch's PR hasn't merged
 yet**; ask the user to merge it before branching for 5a. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
@@ -752,7 +754,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    | 5c | **Design** the drawer and the restyle on the design canvas, before any code | not started |
    | 5d | **The drawer**: the three yellow tabs become one, and share moves into it | not started |
    | 5e | **The restyle**: circular bend cells and the brass comb, straight into the app | not started |
-   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | first release (5f.1) on `178-first-fixes`, cut as v19.1.0: test build passed, ready to merge |
+   | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | 5f.1 on `178-first-fixes`, cut as v19.1.0: test build passed, ready to merge. 5f.2 (W2, A5, A9, A12) next, then 5c |
    | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
 
    **Keeping the table:** a stage's status is `not started`, `in progress on 178-<slug>`, then
@@ -889,8 +891,47 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      phone. It ships to open testing as usual but, like 5d and 5e, isn't promoted to
      production until the redesign's look is ready (see "Production is held"). *Its test
      build passed every check on both phones, 2026-12-18; what's left is the user's merge.*
-     The rest of 5f follows the review's order: W2 with A5, A9 and A12 is the next PR, on its
-     own branch, rather than added to this one, so that a tested release merges as tested.
+     The rest of 5f follows the review's order, each release on its own branch, so that a
+     tested release merges as tested.
+   - **5f.2, how to begin. Next once 5f.1 has merged, and before 5c** (the user, 2026-12-18).
+     W2 with A5, A9 and A12, one PR, on a branch off `master` such as `178-cell-renders`. Read
+     the findings' "The performance and animation review, stage 5b" (W2, A5, A9, A12, F3 and
+     "What the user decided") and "5f's first small release" first.
+     1. **Record 5f.1's merge** on the new branch, before anything else: its PR number and
+        tag (GitHub's API, `api.github.com/repos/js-jslog/harpguru/pulls?state=closed`), in the
+        stage table, the 5f.1 bullet above and the status paragraph at the top, as
+        "Keeping the table" says. **Ask the user** whether 19.0.0 or a later release is in
+        production, and if so what the Play Console's R8 recommendation names now; record the
+        answer (see "Watch for 18.8.0's promotion").
+     2. **W2**: each cell selects only whether *its own* degree is pending or active, so a tap
+        redraws only the cells whose note changed, the budget the review sets. The cell's
+        logic is `harp-cell/hooks/use-tap-rerender-logic`: look again at the timer that
+        returns a tapped cell to untapped, which the animation no longer needs. Prove it with
+        render counts, extending `harp-guru-page.test.tsx` (it already counts cell renders)
+        and the review's "How the counts were taken".
+     3. **A5**, after W2: outside the quiz, shorten the one-second wait before the other cells
+        change (`use-regular-flush-buffered-activity-toggles.ts`), and give them a brief colour
+        fade. Propose the new wait to the user; nothing is agreed. **Leave the quiz's own
+        timers alone** (`use-quiz-question-cycle.ts`): the user values that pause. The same
+        wait also stops a half-entered scale being named (A7, `notify-of-scale.tsx`), so give
+        the naming its own one-second wait.
+     4. **A9: fix the late start only**, chosen 2026-12-18. Coming back to harp face 1 shows
+        nothing for about the first 0.07 s; the page animation is in `harp-guru.tsx`. Don't
+        slide both faces.
+     5. **A12**: the link dialogs' buttons (`link-dialog.tsx`, React Native's `Pressable`) get a
+        pressed state matching A1, a shrink to `pressedScale`.
+     6. **F3**: count the hidden quiz's renders again after W2, as the review measured them
+        (about 1,040 cell renders a minute before), and ask the user whether it still needs a
+        fix.
+     7. CHANGELOG entries in `harpguru-core`, `MINOR:`; cut early with `/cut-release` (v19.2.0
+        expected). Record what was found in the findings, dated, and bump the learning
+        companion's cache stamp. Then the user's test build on both phones, with a check list
+        written in the findings as 5f.1's was, then the merge. PR title
+        `Redesign 5f.2: …`. Comments follow the working rule: no pointers to W2 or A5 survive
+        the PR.
+
+     **After 5f.2, 5c**: its bullet below. The rest of 5f (A7, A8 and A10 once chosen in 5c; W5
+     and W8 inside 5d; W6 whenever the slider is next touched) follows the review's order.
    - **5c, design before code**, on the design canvas,
      <https://claude.ai/artifact/CnaqHKM1dGhLDvMybpe3Wv>, a private claude.ai artifact read
      and published with the `claude-artifacts` tools (`read_artifact`, `edit_version`,

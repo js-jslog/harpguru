@@ -410,6 +410,7 @@ and `CallbackOnSourceGlobalProps` in `React.memo`. The tap sizes are computed fr
   often: give the naming its own one-second wait.
 - **A7, A8 and A10 wait for 5c**: the user wants to see each beside today's version before
   choosing.
+- **A9: fix the late start only**, not slide both faces (the user, 2026-12-18).
 
 ### 19.0.0 merged, and no ITMS-90725, 2026-12-17
 
