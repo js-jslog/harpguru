@@ -973,6 +973,13 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      made and recorded in the findings' "The redesign's boards, stage 5c". The canvas page
      "Redesign: to build (5d, 5e)" holds only what is to be built. **Still to do:** the user reviews
      that page; then the PR, `Redesign 5c: the drawer, the menus and the restyle, designed`, merges.
+   - **5d and 5e are built together, in one unsupervised session** (the user, 2026-12-18): one
+     branch off `master`, `178-redesign-build`, one release (v19.2.0 expected), one PR titled
+     `Redesign 5d and 5e: the drawer, the menus and the harp face`. 5d's steps first, then 5e's.
+     Where the briefs below say to ask the user, the session doesn't wait: it records "not asked,
+     the session ran unsupervised" in the dated notes and goes on. Anything it can't settle from
+     the findings it decides the least surprising way and lists, for the user, in the findings and
+     the PR description. The user's test build on both phones, and the merge, follow as usual.
    - **5d, how to begin: the drawer and the menus.** The drawer is the first bullet of "App menus and
      readability", below, and the menus' restyle came out of drawing it. On a branch off `master`
      such as `178-drawer`:
@@ -986,9 +993,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
         `claude-artifacts` tools: `list_files` on the canvas, then `read_file` for
         `project/BuildMenu*.dc.html` and `project/canvas.json`, whose notes on that page sum the
         decisions up. The slug is `5f71d84a-b05e-4077-aae8-6e6d6b55c707`; `read_artifact` doesn't
-        serve it. Where the findings and a board differ, the findings win. Settle the findings'
-        two *proposed, not discussed* points (the drawer staying open; pressing) with the user too. Confirm the drawer's tab icon with the
-        user: the boards' three gold dots were never discussed.
+        serve it. Where the findings and a board differ, the findings win. Nothing in the design
+        is left open: the user agreed the last points on 2026-12-18.
      3. **The tabs.** Five, not seven. `MenuTabDisplayMode`, `MenuTabFragmentation` and
         `MenuTabExperienceMode` go; one new menu, the drawer, takes the fourth place and its own
         `MenuStates` value. `MenuStashPosition` and the stash map in `use-menu-animation-values`
@@ -1030,8 +1036,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      straight into the app, not the widget first (the user, 2026-12-08); its brief is "Restyle",
      below, as the findings' "The redesign's boards, stage 5c" settles it. Begin as 5d does
      (record the last merge, ask about production, read the findings and the `BuildFace` boards).
-     **Ask the user about the four things the boards show but nobody discussed** (listed in the
-     findings), and about valved bends, before building them. The work is in `harpguru-core`:
+     The four details the boards show and valved bends were agreed on 2026-12-18 (the findings
+     say how). The work is in `harpguru-core`:
      the cell's shape follows its interaction (bends round, overblows and overdraws squashed),
      with the touch area a full cell. Today's home-row container gets lighter, and the hole numbers
      quieter. Sizes are fractions of the cell, which is `dynamicSizes['8'] + dynamicSizes['5']`.

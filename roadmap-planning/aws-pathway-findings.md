@@ -228,7 +228,7 @@ drawn large and bold over a pink bar (`OptionValue`). The seven tabs are the thr
   explore or quiz. The three menus keep their tabs.
 - **5d, the tabs:** five tabs, each 0.18 of the screen height instead of 0.14 (`menuStashedScale`):
   key and pozition, tuning, scales, the gold drawer, and the page number. The drawer's tab has a gold
-  icon where the gold toggles were; the boards use three gold dots.
+  icon where the gold toggles were: three gold dots, as on the boards (agreed 2026-12-18).
 - **5d, the drawer is a full-screen menu like the others**, grown from its tab as today, titled
   "Display", with no arrows (one page). Its rows are centred top to bottom. Each row has an icon tile
   (the old tab's gold icon on dark grey, following the state as the tab's did), a label, and a pair
@@ -237,7 +237,7 @@ drawn large and bold over a pink bar (`OptionValue`). The seven tabs are the thr
   sheet. **Share leaves the scales menu**, whose third list goes. An unchosen choice is white
   with a 1 px `#aaa` border and regular weight; the chosen one is the pink chip. Choosing
   leaves the drawer open, so the face can be seen changing behind it; Share opens its sheet
-  over it, as from the scales menu today. *Proposed, not discussed*: confirm both with the user.
+  over it, as from the scales menu today. Both agreed by the user, 2026-12-18.
   Rejected: a panel of its own (Drawer A's first form, unlike the other menus); a fan of the old
   buttons (Drawer B); every menu as a side panel; the drawer in today's menu style (it showed how
   constraining that style is, hence the restyle below).
@@ -288,7 +288,7 @@ drawn large and bold over a pink bar (`OptionValue`). The seven tabs are the thr
   pixels) and border widths may stay fixed.
 - **5d, pressing:** chips, the drawer's choices, Share and the round buttons shrink when pressed, as
   every button has since 5f.1 (`useScaleAndCallbackOnTap`, A1), in place of today's dimming of
-  option items. *Proposed, not discussed*: confirm with the user.
+  option items. Agreed by the user, 2026-12-18.
 - **5e, the harp face** (in `harpguru-core`, so the widget gets it with its next deploy). Sizes are
   fractions of a note cell, `s`:
   - **Bends: circles**, 0.84 `s` across, centred where a full cell would be. The touch area stays a
@@ -297,17 +297,17 @@ drawn large and bold over a pink bar (`OptionValue`). The seven tabs are the thr
     note cell's corners), with the same full-cell touch area. The model already tells them apart:
     harpparts' `InteractionIds` has `OverBlow1`, `OverBlow2`, `OverDraw1` and `OverDraw2` apart from
     the bends, and `harpguru-core` derives a full interaction matrix for each harp face
-    (`reduce-harpstrata-to-fullinteractionmatrix`). Not decided: valved bends (`ValvedBlow1`,
-    `ValvedDraw1`); draw them as bends unless the user says otherwise.
+    (`reduce-harpstrata-to-fullinteractionmatrix`). Valved bends (`ValvedBlow1`,
+    `ValvedDraw1`) look exactly like bends (the user, 2026-12-18).
   - **Hole numbers: "home rows, lighter".** Today's grey container around the blow row, the numbers
     and the draw row stays, lighter (`#f1f1f1` on the boards, against today's `#ddd`), with padding
     0.1 `s` and corners 0.3 `s`. Numbers 0.27 `s` but never under 10 px, regular weight, `#666`. Gaps still split the
     octave groups.
   - Rejected: the brass comb (off the app's palette, and it draws the eye to the numbers, which
     should be quiet); a soft band; numbers alone.
-  - **On the boards but never discussed:** note cells' corners at 0.26 `s`; their text semi-bold;
-    a softer border on chosen cells (black at 55%); the legend's degrees drawn as pills. Ask the user
-    before building these, or build today's.
+  - **Also on the boards, agreed 2026-12-18 by the user ("I like them all"):** note cells' corners
+    at 0.26 `s`; their text semi-bold; a softer border on chosen cells (black at 55%); the legend's
+    degrees drawn as pills. Build them.
 - **5b's animations:** A7 (the scale flash) and A8 (the quiz question) keep today's flash: it works
   and has character. A10 (moving between lists) keeps today's slide from the right: it keeps apart
   lists that each scroll up and down. A9 and A12 stay parked with 5f.2.
