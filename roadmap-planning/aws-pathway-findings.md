@@ -196,6 +196,125 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### The redesign's boards, stage 5c, 2026-12-18
+
+Stage 5c drew the drawer (5d), the menus and the restyle (5e) on the design canvas,
+<https://claude.ai/artifact/CnaqHKM1dGhLDvMybpe3Wv> (slug `5f71d84a-b05e-4077-aae8-6e6d6b55c707`),
+a private claude.ai artifact made from the Design type. Read it with the `claude-artifacts` tools'
+`list_files` and `read_file`, giving the slug; `read_artifact` doesn't serve this kind of artifact.
+Its files are under `project/`, and `project/canvas.json` says which board is on which page. **The page "Redesign: to build (5d, 5e)" holds only what is to be built**:
+the app at rest (`BuildFace640`, `BuildFace844`) and the four menus at both sizes
+(`BuildMenuKey`, `BuildMenuTunings`, `BuildMenuScales`, `BuildMenuDrawer`, each `640` and `844`).
+The page "App redesign (5c)" is the working record: every option drawn and why each was taken or
+dropped. Where this section and a board disagree, this section is the decision and the board is
+wrong. The boards are interactive mock-ups in HTML: they show sizes, colours and layout, not code
+to copy.
+
+Read for the boards, 2026-12-18: the menus are `menu`, `menu-face`, `menu-access-open`,
+`menu-access-close`, the `option-*` components and the three `menu-of-*` components in
+`harpguru-core`: `menu-of-covariants` is the key and pozition menu (`MenuStates.CovariantMenu`),
+`menu-of-tunings` the tunings menu (`MenuStates.LayoutMenu`), `menu-of-scales` the scales menu. Each menu is an option stack: a title on the left (`OptionLabel`), a list on the
+right (`OptionList`, a `FlatList`), an up arrow at top left (the next list) and a down arrow at
+bottom left (the previous one), hidden at the ends, and a close cross at top right. A chosen item is
+drawn large and bold over a pink bar (`OptionValue`). The seven tabs are the three menus (grey icons:
+`sliders`, `cog`, `linear-scale`), three toggles with gold icons (`MenuTabDisplayMode`,
+`MenuTabFragmentation`, `MenuTabExperienceMode`) and the page number. Sizes come from
+`reduce-to-staticsizes.ts`: the long edge over 750, times golden-ratio steps (step 5 is 6.854, 6 is
+11.09, 7 is 17.944, 8 is 29.034, 9 is 46.979, 10 is 76.013, 11 is 122.989).
+
+**Decided with the user, 2026-12-18:**
+
+- **"The three yellow tabs" are the three gold toggles**: degrees or pitches, octave groups, and
+  explore or quiz. The three menus keep their tabs.
+- **5d, the tabs:** five tabs, each 0.18 of the screen height instead of 0.14 (`menuStashedScale`):
+  key and pozition, tuning, scales, the gold drawer, and the page number. The drawer's tab has a gold
+  icon where the gold toggles were; the boards use three gold dots.
+- **5d, the drawer is a full-screen menu like the others**, grown from its tab as today, titled
+  "Display", with no arrows (one page). Its rows are centred top to bottom. Each row has an icon tile
+  (the old tab's gold icon on dark grey, following the state as the tab's did), a label, and a pair
+  of choices: **Notes as** Degrees or Pitches, **Octaves** Split or Joined, **Mode** Explore or Quiz.
+  Then a thin rule and a full-width **Share this setup** button, which opens the existing share
+  sheet. **Share leaves the scales menu**, whose third list goes. An unchosen choice is white
+  with a 1 px `#aaa` border and regular weight; the chosen one is the pink chip. Choosing
+  leaves the drawer open, so the face can be seen changing behind it; Share opens its sheet
+  over it, as from the scales menu today. *Proposed, not discussed*: confirm both with the user.
+  Rejected: a panel of its own (Drawer A's first form, unlike the other menus); a fan of the old
+  buttons (Drawer B); every menu as a side panel; the drawer in today's menu style (it showed how
+  constraining that style is, hence the restyle below).
+- **5d, every menu is restyled, with the same layout and still full screen.** The ground stays see-through
+  (`pageColor` at 85%), but the menu's own parts are fully opaque. Today the whole menu, text
+  included, is drawn at `overlayOpacity`, so that becomes the ground's alone.
+  - **Left column:** the title in bold `inertOutline` grey, its current value under it on today's
+    half-height pink highlight, at items' size (below), regular weight, `#444`. In the key and pozition menu the value is larger and semi-bold, and
+    centred under the title. Title and value share one wrapper as wide as the title, centred inside
+    it, as `OptionLabel`'s `alignItems: 'center'` does today. The left column is 0.38 of the
+    menu's width, 0.30 in the drawer.
+  - **Right column:** a chosen item is a solid pink chip (`harpguruPink`) with a 2 px dark border
+    (`#222`), bold dark text, the style chosen for the link dialogs' buttons on 2026-11-17. Other
+    items are plain text in `#444`, regular weight. No jump in size. A chip means "this can be pressed"; the
+    left column never uses one.
+  - **The key and pozition menu:** a row is one choice, so **one chip spans both columns**. The
+    columns are wider, and headings sit above them, pinned when the list scrolls. They replace
+    the two labels either side of the columns and say what those said, per list
+    (`useLeftColumnLabel`, `useRightColumnLabel`): Position and Song key in the harp key list,
+    Song key and Harp key in the position list, Harp key and Position in the song key list.
+  - **Headings** (the `OptionBreak` titles, the column headings): uppercase text, letter-spaced (0.06 em),
+    bold, `#555`, and a 1 px `#ddd` rule after it, in place of the italic word and dark bar.
+  - **Arrows and the close cross:** dark grey (`#555`) round buttons with a soft shadow and thick
+    gold (`harpguruGold`) glyphs, the tabs' pairing. Same places as today.
+  - **Movement unchanged:** menus grow from their tab; lists slide in from the right (A10, below).
+- **5d, sizes come from the app's scale** (the user, 2026-12-18), with in-between sizes made by adding
+  two steps, as a harp cell is `dynamicSizes['8'] + dynamicSizes['5']`. The two must not be
+  neighbours: neighbouring steps sum to the next step exactly. At 640 and 844 wide:
+
+  | Part | Steps | 640 | 844 |
+  | --- | --- | --- | --- |
+  | Headings | 7 | 15.3 px | 20.2 px |
+  | Items, chips, drawer labels and choices | 7 + 4 | 18.9 px | 25.0 px |
+  | Superscripts in items | 6 + 4 | 13.1 px | 17.2 px |
+  | Menu titles | 8 | 24.8 px | 32.7 px |
+  | The key menu's value | 8 + 5 | 30.6 px | 40.4 px |
+  | The key menu's column width | 11 + 5 | 110.8 px | 146.1 px |
+  | Drawer icon tiles; glyphs in buttons | 9; 8 | 40.1; 24.8 px | 52.9; 32.7 px |
+  | Drawer choice buttons, least width | 10 + 8 | 89.6 px | 118.2 px |
+  | Corner radius of chips and buttons | 6 | 9.5 px | 12.5 px |
+  | **Everything tappable, least size** | **9 + 5** | **45.9 px** | **60.6 px** |
+
+  The last row is the touch floor: the smallest size that is 44 px or more on a 640-wide screen,
+  the smallest assumed (a 360 × 640 Android phone; the iPhone SE is 667). It applies to the chips,
+  the key menu's rows, the drawer's choices, the Share button, the arrows and the cross. Not checked:
+  the app's minimum iOS and Android versions, and so whether a narrower screen is supported. Sizes
+  grow with the screen on large phones, as today (the user, 2026-12-18). Small spacing (gaps of a few
+  pixels) and border widths may stay fixed.
+- **5d, pressing:** chips, the drawer's choices, Share and the round buttons shrink when pressed, as
+  every button has since 5f.1 (`useScaleAndCallbackOnTap`, A1), in place of today's dimming of
+  option items. *Proposed, not discussed*: confirm with the user.
+- **5e, the harp face** (in `harpguru-core`, so the widget gets it with its next deploy). Sizes are
+  fractions of a note cell, `s`:
+  - **Bends: circles**, 0.84 `s` across, centred where a full cell would be. The touch area stays a
+    full cell.
+  - **Overblows and overdraws: a note cell squashed to half its height** (`s` wide, 0.5 `s` high, the
+    note cell's corners), with the same full-cell touch area. The model already tells them apart:
+    harpparts' `InteractionIds` has `OverBlow1`, `OverBlow2`, `OverDraw1` and `OverDraw2` apart from
+    the bends, and `harpguru-core` derives a full interaction matrix for each harp face
+    (`reduce-harpstrata-to-fullinteractionmatrix`). Not decided: valved bends (`ValvedBlow1`,
+    `ValvedDraw1`); draw them as bends unless the user says otherwise.
+  - **Hole numbers: "home rows, lighter".** Today's grey container around the blow row, the numbers
+    and the draw row stays, lighter (`#f1f1f1` on the boards, against today's `#ddd`), with padding
+    0.1 `s` and corners 0.3 `s`. Numbers 0.27 `s` but never under 10 px, regular weight, `#666`. Gaps still split the
+    octave groups.
+  - Rejected: the brass comb (off the app's palette, and it draws the eye to the numbers, which
+    should be quiet); a soft band; numbers alone.
+  - **On the boards but never discussed:** note cells' corners at 0.26 `s`; their text semi-bold;
+    a softer border on chosen cells (black at 55%); the legend's degrees drawn as pills. Ask the user
+    before building these, or build today's.
+- **5b's animations:** A7 (the scale flash) and A8 (the quiz question) keep today's flash: it works
+  and has character. A10 (moving between lists) keeps today's slide from the right: it keeps apart
+  lists that each scroll up and down. A9 and A12 stay parked with 5f.2.
+
+**Not drawn:** the menus at the iPhone's smaller landscape sizes, and every menu's first frame as it
+grows from its tab (the boards approximate the growth with a scale from the tab's centre).
+
 ### 5f's first small release, 2026-12-17
 
 Stage 5f's first release, on `178-first-fixes` from `master` at `1ce58e32` (#198, the review),
