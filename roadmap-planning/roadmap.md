@@ -754,13 +754,17 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    and the question moves to 19.1.0: once it is in production, ask whether resource shrinking
    alone remains. No deadlined warning is open.
 
+   **2026-12-19, 5c merged as #201**, at the start of 5d and 5e. Production was not asked: the
+   session ran unsupervised (the user's choice, below). The last answer stands: 18.8.0, with
+   19.1.0 perhaps promoted on its own.
+
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
    | 5b | **Review performance and animation**: a ranked list of findings, no changes | merged as #198 |
-   | 5c | **Design** the drawer and the restyle on the design canvas, before any code | in progress on 178-redesign-boards |
-   | 5d | **The drawer and the menus**: the three gold toggles become one drawer, share moves into it, and every menu is restyled | not started |
-   | 5e | **The restyle**: circular bends, thin overblows and lighter home rows, straight into the app | not started |
+   | 5c | **Design** the drawer and the restyle on the design canvas, before any code | merged as #201 |
+   | 5d | **The drawer and the menus**: the three gold toggles become one drawer, share moves into it, and every menu is restyled | in progress on 178-redesign-build |
+   | 5e | **The restyle**: circular bends, thin overblows and lighter home rows, straight into the app | in progress on 178-redesign-build |
    | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | 5f.1 merged as #199, v19.1.0. 5f.2 (W2, A5, A9, A12) parked 2026-12-18 |
    | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
 
