@@ -11,7 +11,6 @@ describe('OptionStack params equality check in dev mode', () => {
     const optionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const stackProps = {
       optionPropsz: [optionProps],
@@ -24,7 +23,6 @@ describe('OptionStack params equality check in dev mode', () => {
     const optionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const stackProps1 = {
       optionPropsz: [optionProps],
@@ -40,7 +38,6 @@ describe('OptionStack params equality check in dev mode', () => {
     const optionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const stackProps1 = {
       optionPropsz: [optionProps],
@@ -56,7 +53,6 @@ describe('OptionStack params equality check in dev mode', () => {
     const baseOptionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const optionProps1 = baseOptionProps
     const optionProps2 = { ...baseOptionProps, useTitle: jest.fn() }
@@ -78,7 +74,6 @@ describe('OptionStack params equality check in dev mode', () => {
     const baseOptionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const optionProps1 = baseOptionProps
     const optionProps2 = { ...baseOptionProps, useItems: jest.fn() }
@@ -96,35 +91,7 @@ describe('OptionStack params equality check in dev mode', () => {
     expect(areOptionStacksEqual(stackProps1, stackPropsControl)).toBeTruthy()
   })
 
-  test('that option props differing or equaling on the twoColumn property are correctly classified', () => {
-    const baseOptionProps = {
-      useTitle: jest.fn(),
-      useItems: jest.fn(),
-    }
-    const optionProps1 = baseOptionProps
-    const optionProps2 = { ...baseOptionProps, twoColumns: true }
-    const optionProps3 = { ...baseOptionProps, twoColumns: false }
-    const stackProps1 = {
-      optionPropsz: [optionProps1, optionProps1],
-    }
-    const stackProps2 = {
-      optionPropsz: [optionProps1, optionProps2],
-    }
-    const stackProps3 = {
-      optionPropsz: [optionProps1, optionProps3],
-    }
-
-    expect(areOptionStacksEqual(stackProps1, stackProps2)).toBeFalsy()
-    expect(areOptionStacksEqual(stackProps1, stackProps3)).toBeFalsy()
-    expect(areOptionStacksEqual(stackProps2, stackProps3)).toBeFalsy()
-    expect(areOptionStacksEqual(stackProps1, stackProps1)).toBeTruthy()
-    expect(areOptionStacksEqual(stackProps2, stackProps2)).toBeTruthy()
-    expect(areOptionStacksEqual(stackProps3, stackProps3)).toBeTruthy()
-  })
-
-  test('that option props differing or equaling on the label hooks properties are correctly classified', () => {
-    const useColumnLabel1 = jest.fn()
-    const useColumnLabel2 = jest.fn()
+  test('that option props differing or equaling on their column headings are correctly classified', () => {
     const baseOptionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
@@ -132,11 +99,15 @@ describe('OptionStack params equality check in dev mode', () => {
     const optionProps1 = baseOptionProps
     const optionProps2 = {
       ...baseOptionProps,
-      useLeftColumnLabel: useColumnLabel1,
+      columnHeadings: ['Position', 'Song key'] as const,
+    }
+    const optionProps2Again = {
+      ...baseOptionProps,
+      columnHeadings: ['Position', 'Song key'] as const,
     }
     const optionProps3 = {
       ...baseOptionProps,
-      useRightColumnLabel: useColumnLabel2,
+      columnHeadings: ['Song key', 'Harp key'] as const,
     }
     const stackProps1 = {
       optionPropsz: [optionProps1, optionProps1],
@@ -144,13 +115,16 @@ describe('OptionStack params equality check in dev mode', () => {
     const stackProps2 = {
       optionPropsz: [optionProps1, optionProps2],
     }
+    const stackProps2Again = {
+      optionPropsz: [optionProps1, optionProps2Again],
+    }
     const stackProps3 = {
       optionPropsz: [optionProps1, optionProps3],
     }
 
     expect(areOptionStacksEqual(stackProps1, stackProps1)).toBeTruthy()
+    expect(areOptionStacksEqual(stackProps2, stackProps2Again)).toBeTruthy()
     expect(areOptionStacksEqual(stackProps1, stackProps2)).toBeFalsy()
-    expect(areOptionStacksEqual(stackProps1, stackProps3)).toBeFalsy()
     expect(areOptionStacksEqual(stackProps2, stackProps3)).toBeFalsy()
   })
 })
@@ -169,7 +143,6 @@ describe('OptionStack params equality check in production mode', () => {
     const optionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const stackProps = {
       optionPropsz: [optionProps],
@@ -182,7 +155,6 @@ describe('OptionStack params equality check in production mode', () => {
     const optionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const stackProps1 = {
       optionPropsz: [optionProps],
@@ -198,7 +170,6 @@ describe('OptionStack params equality check in production mode', () => {
     const optionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const stackProps1 = {
       optionPropsz: [optionProps],
@@ -214,7 +185,6 @@ describe('OptionStack params equality check in production mode', () => {
     const baseOptionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const optionProps1 = baseOptionProps
     const optionProps2 = { ...baseOptionProps, useTitle: jest.fn() }
@@ -236,7 +206,6 @@ describe('OptionStack params equality check in production mode', () => {
     const baseOptionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
-      twoColumns: false,
     }
     const optionProps1 = baseOptionProps
     const optionProps2 = { ...baseOptionProps, useItems: jest.fn() }
@@ -254,35 +223,7 @@ describe('OptionStack params equality check in production mode', () => {
     expect(areOptionStacksEqual(stackProps1, stackPropsControl)).toBeTruthy()
   })
 
-  test('that option props differing or equaling on the twoColumn property are correctly classified', () => {
-    const baseOptionProps = {
-      useTitle: jest.fn(),
-      useItems: jest.fn(),
-    }
-    const optionProps1 = baseOptionProps
-    const optionProps2 = { ...baseOptionProps, twoColumns: true }
-    const optionProps3 = { ...baseOptionProps, twoColumns: false }
-    const stackProps1 = {
-      optionPropsz: [optionProps1, optionProps1],
-    }
-    const stackProps2 = {
-      optionPropsz: [optionProps1, optionProps2],
-    }
-    const stackProps3 = {
-      optionPropsz: [optionProps1, optionProps3],
-    }
-
-    expect(() => areOptionStacksEqual(stackProps1, stackProps2)).toThrow()
-    expect(() => areOptionStacksEqual(stackProps1, stackProps3)).toThrow()
-    expect(() => areOptionStacksEqual(stackProps2, stackProps3)).toThrow()
-    expect(areOptionStacksEqual(stackProps1, stackProps1)).toBeTruthy()
-    expect(areOptionStacksEqual(stackProps2, stackProps2)).toBeTruthy()
-    expect(areOptionStacksEqual(stackProps3, stackProps3)).toBeTruthy()
-  })
-
-  test('that option props differing or equaling on the label hooks properties are correctly classified', () => {
-    const useColumnLabel1 = jest.fn()
-    const useColumnLabel2 = jest.fn()
+  test('that option props differing on their column headings throw', () => {
     const baseOptionProps = {
       useTitle: jest.fn(),
       useItems: jest.fn(),
@@ -290,11 +231,11 @@ describe('OptionStack params equality check in production mode', () => {
     const optionProps1 = baseOptionProps
     const optionProps2 = {
       ...baseOptionProps,
-      useLeftColumnLabel: useColumnLabel1,
+      columnHeadings: ['Position', 'Song key'] as const,
     }
-    const optionProps3 = {
+    const optionProps2Again = {
       ...baseOptionProps,
-      useRightColumnLabel: useColumnLabel2,
+      columnHeadings: ['Position', 'Song key'] as const,
     }
     const stackProps1 = {
       optionPropsz: [optionProps1, optionProps1],
@@ -302,13 +243,11 @@ describe('OptionStack params equality check in production mode', () => {
     const stackProps2 = {
       optionPropsz: [optionProps1, optionProps2],
     }
-    const stackProps3 = {
-      optionPropsz: [optionProps1, optionProps3],
+    const stackProps2Again = {
+      optionPropsz: [optionProps1, optionProps2Again],
     }
 
-    expect(areOptionStacksEqual(stackProps1, stackProps1)).toBeTruthy()
     expect(() => areOptionStacksEqual(stackProps1, stackProps2)).toThrow()
-    expect(() => areOptionStacksEqual(stackProps1, stackProps3)).toThrow()
-    expect(() => areOptionStacksEqual(stackProps2, stackProps3)).toThrow()
+    expect(areOptionStacksEqual(stackProps2, stackProps2Again)).toBeTruthy()
   })
 })

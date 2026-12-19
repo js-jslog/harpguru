@@ -40,24 +40,17 @@ from ${prevPropsz.length} to ${nextPropsz.length}
   const areItemsEqual = prevPropsz.every(
     (prevProps, index) => prevProps.useItems === nextPropsz[index].useItems
   )
-  const areTwoColumnsEqual = prevPropsz.every(
-    (prevProps, index) => prevProps.twoColumns === nextPropsz[index].twoColumns
-  )
-  const areLeftColumnLabelsEqual = prevPropsz.every(
+  // Headings are plain text, so equal headings are the same headings
+  const areColumnHeadingsEqual = prevPropsz.every(
     (prevProps, index) =>
-      prevProps.useLeftColumnLabel === nextPropsz[index].useLeftColumnLabel
-  )
-  const areRightColumnLabelsEqual = prevPropsz.every(
-    (prevProps, index) =>
-      prevProps.useRightColumnLabel === nextPropsz[index].useRightColumnLabel
+      String(prevProps.columnHeadings) ===
+      String(nextPropsz[index].columnHeadings)
   )
 
   if (
     (areTitlesEqual &&
       areItemsEqual &&
-      areTwoColumnsEqual &&
-      areLeftColumnLabelsEqual &&
-      areRightColumnLabelsEqual) === true
+      areColumnHeadingsEqual) === true
   )
     return true
 
@@ -70,8 +63,6 @@ to this OptionStack.
 
 areTitlesEqual: ${areTitlesEqual}
 areItemsEqual: ${areItemsEqual}
-areTwoColumnsEqual: ${areTwoColumnsEqual}
-areLeftColumnLabelsEqual: ${areLeftColumnLabelsEqual}
-areRightColumnLabelsEqual: ${areRightColumnLabelsEqual}
+areColumnHeadingsEqual: ${areColumnHeadingsEqual}
   `)
 }

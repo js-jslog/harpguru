@@ -1,6 +1,7 @@
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
+import type { SharedValue } from 'react-native-reanimated'
 import { StyleSheet } from 'react-native'
-import React from 'react'
+import React, { createContext, useContext } from 'react'
 
 import type { MenuProps, ChildrenProps } from '../../types'
 import { useHarpGuruStore } from '../../store'
@@ -9,13 +10,27 @@ import {
   useScaledMenuLabelProtrusion,
 } from '../../hooks'
 
+// The tab inside a menu counter-scales by the menu's own scale, so it shares
+// the menu's animated values rather than deriving a second set.
+const LabelCounterScaleContext = createContext<SharedValue<number> | null>(
+  null
+)
+
+export const useLabelCounterScale = (): SharedValue<number> => {
+  const labelCounterScale = useContext(LabelCounterScaleContext)
+  if (labelCounterScale === null) {
+    throw new Error('useLabelCounterScale must be used within a Menu')
+  }
+  return labelCounterScale
+}
+
 export const Menu = ({
   isMenuStashed,
   isLabelHidden,
   stashPosition,
   children,
-}: MenuProps & ChildrenProps): React.ReactElement => {
-  const { slideX, slideY, scale, backgroundColor, opacity } =
+}: Omit<MenuProps, 'openCloseMenu'> & ChildrenProps): React.ReactElement => {
+  const { slideX, slideY, scale, backgroundColor, labelCounterScale } =
     useMenuAnimationValues(isMenuStashed, isLabelHidden, stashPosition)
   const scaledLabelProtrusion = useScaledMenuLabelProtrusion()
 
@@ -53,15 +68,16 @@ export const Menu = ({
   const animatedStyle2 = useAnimatedStyle(() => {
     return {
       backgroundColor: backgroundColor.value,
-      opacity: opacity.value,
     }
   })
 
   return (
-    <Animated.View style={[styles.animated, animatedStyle1]}>
-      <Animated.View style={[styles.overlay, animatedStyle2]}>
-        {children}
+    <LabelCounterScaleContext.Provider value={labelCounterScale}>
+      <Animated.View style={[styles.animated, animatedStyle1]}>
+        <Animated.View style={[styles.overlay, animatedStyle2]}>
+          {children}
+        </Animated.View>
       </Animated.View>
-    </Animated.View>
+    </LabelCounterScaleContext.Provider>
   )
 }

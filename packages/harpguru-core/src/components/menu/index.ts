@@ -1,1 +1,1 @@
-export { Menu } from './menu'
+export { Menu, useLabelCounterScale } from './menu'

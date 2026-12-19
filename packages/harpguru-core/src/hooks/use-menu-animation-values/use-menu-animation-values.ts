@@ -8,10 +8,11 @@ import {
 import type { SharedValue } from 'react-native-reanimated'
 
 import { useScaledMenuLabelProtrusion } from '../use-scaled-menu-label-protrusion'
-import { getColors } from '../../utils'
+import { getColors, toTranslucentColor } from '../../utils'
 import { MenuStashPosition } from '../../types'
 import { getWindowDimensions } from '../../packages/get-window-dimensions'
 import {
+  menuAnimationDuration,
   menuStashedScale,
   menuScaleTranslationFactor,
   menuStashedYOffsetFactor,
@@ -22,9 +23,21 @@ type MenuAnimationValues = {
   readonly slideX: SharedValue<number>
   readonly slideY: SharedValue<number>
   readonly scale: SharedValue<number>
-  readonly opacity: SharedValue<number>
   readonly backgroundColor: SharedValue<string>
   readonly labelCounterScale: SharedValue<number>
+}
+
+const UP2 = -2
+const UP1 = -1
+const MIDDLE = 0
+const DOWN1 = 1
+const DOWN2 = 2
+const stashMap: Record<MenuStashPosition, number> = {
+  [MenuStashPosition.First]: UP2,
+  [MenuStashPosition.Second]: UP1,
+  [MenuStashPosition.Third]: MIDDLE,
+  [MenuStashPosition.Fourth]: DOWN1,
+  [MenuStashPosition.Fifth]: DOWN2,
 }
 
 export const useMenuAnimationValues = (
@@ -33,47 +46,21 @@ export const useMenuAnimationValues = (
   stashPosition: MenuStashPosition
 ): MenuAnimationValues => {
   const colors = getColors()
-  const RIGHT = 1
-  const UP1 = -3
-  const UP2 = -2
-  const UP3 = -1
-  const MIDDLE = 0
-  const DOWN1 = 1
-  const DOWN2 = 2
-  const DOWN3 = 3
-  const stashXDirection = RIGHT
-  const stashMap: Record<
-    MenuStashPosition,
-    | typeof UP1
-    | typeof UP2
-    | typeof UP3
-    | typeof MIDDLE
-    | typeof DOWN1
-    | typeof DOWN2
-    | typeof DOWN3
-  > = {
-    [MenuStashPosition.First]: UP1,
-    [MenuStashPosition.Second]: UP2,
-    [MenuStashPosition.Third]: UP3,
-    [MenuStashPosition.Fourth]: MIDDLE,
-    [MenuStashPosition.Fifth]: DOWN1,
-    [MenuStashPosition.Sixth]: DOWN2,
-    [MenuStashPosition.Seventh]: DOWN3,
-  }
+  const openColor = toTranslucentColor(colors.pageColor, overlayOpacity)
+  const stashXDirection = 1
   const { [stashPosition]: stashYDirection } = stashMap
 
   const { shortEdge, longEdge } = getWindowDimensions()
-  const animationDuration = 300
   const stashMenuTiming = useDerivedValue(() => {
     return withTiming(isMenuStashed ? 1 : 0, {
-      duration: animationDuration,
+      duration: menuAnimationDuration,
       easing: Easing.inOut(Easing.ease),
     })
   })
 
   const hideLabelTiming = useDerivedValue(() => {
     return withTiming(isLabelHidden ? 1 : 0, {
-      duration: animationDuration,
+      duration: menuAnimationDuration,
       easing: Easing.inOut(Easing.ease),
     })
   })
@@ -107,15 +94,13 @@ export const useMenuAnimationValues = (
     )
     return stashYValue
   })
+  // Only the ground is see-through: the menu's text and buttons stay solid.
   const backgroundColor = useDerivedValue(() =>
     interpolateColor(
       stashMenuTiming.value,
       [0, 1],
-      [colors.pageColor, colors.inertOutline]
+      [openColor, colors.inertOutline]
     )
-  )
-  const opacity = useDerivedValue(() =>
-    interpolate(stashMenuTiming.value, [0, 1], [overlayOpacity, 1])
   )
 
   const scale = useDerivedValue(() =>
@@ -130,7 +115,6 @@ export const useMenuAnimationValues = (
     slideY,
     scale,
     backgroundColor,
-    opacity,
     labelCounterScale,
   }
 }

@@ -14,7 +14,6 @@ import { reduceCovariantsToHarpStrata } from './utils'
 import {
   useCovariantTitles,
   useCovariantItems,
-  useCovariantLabels,
 } from './hooks'
 
 export const MenuOfCovariants = (menuProps: MenuProps): React.ReactElement => {
@@ -35,8 +34,6 @@ export const MenuOfCovariants = (menuProps: MenuProps): React.ReactElement => {
     useCovariantTitles()
   const { useHarpKeyItems, usePozitionItems, useRootPitchItems } =
     useCovariantItems()
-  const { useHarpKeyLabel, usePozitionLabel, useRootPitchLabel } =
-    useCovariantLabels()
 
   const useHarpKeyTitleMemo = useCallback(() => useHarpKeyTitle(), [])
 
@@ -59,35 +56,23 @@ export const MenuOfCovariants = (menuProps: MenuProps): React.ReactElement => {
     [itemTapHandler]
   )
 
-  const useHarpKeyLabelMemo = useCallback(() => useHarpKeyLabel(), [])
-
-  const usePozitionLabelMemo = useCallback(() => usePozitionLabel(), [])
-
-  const useRootPitchLabelMemo = useCallback(() => useRootPitchLabel(), [])
-
   const dynamicSizes = useHarpGuruStore((state) => state.dynamicSizes)
 
   const optionPropsz = [
     {
       useTitle: useHarpKeyTitleMemo,
       useItems: useHarpKeyItemsMemo,
-      twoColumns: true,
-      useLeftColumnLabel: usePozitionLabelMemo,
-      useRightColumnLabel: useRootPitchLabelMemo,
+      columnHeadings: ['Position', 'Song key'] as const,
     },
     {
       useTitle: usePozitionTitleMemo,
       useItems: usePozitionItemsMemo,
-      twoColumns: true,
-      useLeftColumnLabel: useRootPitchLabelMemo,
-      useRightColumnLabel: useHarpKeyLabelMemo,
+      columnHeadings: ['Song key', 'Harp key'] as const,
     },
     {
       useTitle: useRootPitchTitleMemo,
       useItems: useRootPitchItemsMemo,
-      twoColumns: true,
-      useLeftColumnLabel: useHarpKeyLabelMemo,
-      useRightColumnLabel: usePozitionLabelMemo,
+      columnHeadings: ['Harp key', 'Position'] as const,
     },
   ]
   return (
@@ -99,7 +84,7 @@ export const MenuOfCovariants = (menuProps: MenuProps): React.ReactElement => {
         <Feather
           name="sliders"
           size={dynamicSizes.labelIconSize}
-          color={getColors().homeRowsColor}
+          color={getColors().tabIcon}
         />
       </MenuAccessOpen>
     </Menu>

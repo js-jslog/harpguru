@@ -21,9 +21,7 @@ export const OptionListStack = ({
     return (
       <OptionList
         useItems={optionProps.useItems}
-        twoColumns={optionProps.twoColumns}
-        useLeftColumnLabel={optionProps.useLeftColumnLabel}
-        useRightColumnLabel={optionProps.useRightColumnLabel}
+        columnHeadings={optionProps.columnHeadings}
         transitionValue={derivedTransitionValue}
         key={index}
       />

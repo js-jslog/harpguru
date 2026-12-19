@@ -2,11 +2,9 @@ import Animated, {
   useAnimatedStyle,
   useAnimatedProps,
 } from 'react-native-reanimated'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import React from 'react'
-import { AntDesign } from '@expo/vector-icons'
 
-import { getColors } from '../../utils'
+import { MenuRoundButton } from '../menu-round-button'
 import type { WithStateValue, WithTransition } from '../../types'
 import { useOptionSizes } from '../../hooks'
 
@@ -29,9 +27,7 @@ export const OptionStackPointer = (
     prevPointerEvents,
     prevPointerOpacity,
   } = useOptionStackPointerProperties(props)
-  const { smallGutter, largeFont } = useOptionSizes()
-
-  const colors = getColors()
+  const { smallGutter } = useOptionSizes()
 
   const { direction } = props
   const opacity = direction === 'NEXT' ? nextPointerOpacity : prevPointerOpacity
@@ -57,9 +53,11 @@ export const OptionStackPointer = (
 
   return (
     <Animated.View animatedProps={animatedProps} style={[animatedStyle]}>
-      <TouchableOpacity onPress={onPress}>
-        <AntDesign name={icon} size={largeFont} color={colors.inertOutline} />
-      </TouchableOpacity>
+      <MenuRoundButton
+        glyph={icon}
+        accessibilityLabel={direction === 'NEXT' ? 'Next list' : 'Previous list'}
+        onTap={onPress}
+      />
     </Animated.View>
   )
 }

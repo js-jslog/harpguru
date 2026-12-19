@@ -8,9 +8,7 @@ export const useQuizQuestionTitle =
     return (
       <OptionLabel
         title={'Quiz questions'}
-        isLargeTitle={true}
         value={'Select to include in quiz mode'}
-        alignItems={'flex-start'}
       />
     )
   }

@@ -7,43 +7,39 @@ import type { OptionValueProps } from '../option-value'
 import { getColors } from '../../utils'
 import { useOptionSizes } from '../../hooks'
 
-export type OptionLabelProps = Pick<
-  OptionValueProps,
-  'value' | 'alignItems'
-> & {
+export type OptionLabelProps = {
   readonly title: string
-  readonly isLargeTitle: boolean
+  readonly value?: OptionValueProps['value']
+  // The key and pozition menu's value is a single note or number, so it is
+  // drawn larger, and centred under its title
+  readonly isValueProminent?: boolean
 }
 
 export const OptionLabel = ({
   title,
-  isLargeTitle,
   value,
-  alignItems,
+  isValueProminent = false,
 }: OptionLabelProps): React.ReactElement => {
-  const { smallFont, largeFont } = useOptionSizes()
+  const { titleFont, itemGap } = useOptionSizes()
   const colors = getColors()
-  const { base, large } = StyleSheet.create({
-    base: {
-      fontSize: smallFont,
+  const { wrapper, titleStyle } = StyleSheet.create({
+    wrapper: {
+      alignSelf: 'flex-start',
+      alignItems: isValueProminent ? 'center' : 'flex-start',
+      gap: itemGap * 2,
+    },
+    titleStyle: {
+      fontSize: titleFont,
       fontWeight: 'bold',
       color: colors.inertOutline,
     },
-    large: {
-      fontSize: largeFont,
-    },
   })
-  const titleStyles = isLargeTitle === true ? [base, large] : [base]
   return (
-    <View style={{ width: '100%' }}>
-      <TextWithoutOSScale style={titleStyles}>{title}</TextWithoutOSScale>
-      <OptionValue
-        value={value}
-        alignItems={alignItems}
-        isHighlighted={true}
-        isLarge={false}
-        twoColumns={false}
-      />
+    <View style={wrapper}>
+      <TextWithoutOSScale style={titleStyle}>{title}</TextWithoutOSScale>
+      {value !== undefined && value !== '' && (
+        <OptionValue value={value} isProminent={isValueProminent} />
+      )}
     </View>
   )
 }

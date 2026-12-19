@@ -24,4 +24,10 @@ export type ColorSheme = {
   readonly harpguruPink: string
   readonly harpguruGold: string
   readonly harpguruDarkGold: string
+  readonly menuText: string
+  readonly menuStrongText: string
+  readonly menuRule: string
+  readonly menuChoice: string
+  readonly menuChoiceOutline: string
+  readonly tabIcon: string
 }

@@ -87,17 +87,14 @@ export const MenuOfTunings = (menuProps: MenuProps): React.ReactElement => {
     {
       useTitle: useTuningTitleMemo,
       useItems: useTuningItemsMemo,
-      twoColumns: false,
     },
     {
       useTitle: useValvingTitleMemo,
       useItems: useValvingItemsMemo,
-      twoColumns: false,
     },
     {
       useTitle: useZoomTitleMemo,
       useItems: useZoomItemsMemo,
-      twoColumns: false,
     },
   ]
 
@@ -111,7 +108,7 @@ export const MenuOfTunings = (menuProps: MenuProps): React.ReactElement => {
         <Entypo
           name="cog"
           size={dynamicSizes.labelIconSize}
-          color={getColors().homeRowsColor}
+          color={getColors().tabIcon}
         />
       </MenuAccessOpen>
     </Menu>

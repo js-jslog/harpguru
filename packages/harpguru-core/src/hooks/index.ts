@@ -6,3 +6,4 @@ export { useInterpolateOptionStackTransitionValue } from './use-interpolate-opti
 export { useOptionSizes } from './use-option-sizes'
 export { useIncomingSetupLink, readIncomingSetupLink } from './use-incoming-setup-link'
 export type { IncomingSetupLink } from './use-incoming-setup-link'
+export { useMenuStore, MenuHoldContext } from './use-menu-store'

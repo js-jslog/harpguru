@@ -4,7 +4,7 @@ import { getValvingIds, ValvingIds } from 'harpparts'
 import { OptionItemWithDisplayMode } from '../../../option-item-with-display-mode'
 import type { OptionItemWithDisplayModeProps } from '../../../option-item-with-display-mode'
 import type { DisplayModes } from '../../../../types'
-import { useHarpGuruStore } from '../../../../store'
+import { useMenuStore } from '../../../../hooks'
 
 type ItemCallback = ValvingIds
 type ItemTapHandler = (arg0: DisplayModes, arg1: ValvingIds) => void
@@ -16,8 +16,8 @@ type ValvingItems = ReadonlyArray<
 export const useValvingItems = (
   itemTapHandler: ItemTapHandler
 ): ValvingItems => {
-  const valvingId = useHarpGuruStore((state) => state.valvingId)
-  const activeDisplayMode = useHarpGuruStore(
+  const valvingId = useMenuStore((state) => state.valvingId)
+  const activeDisplayMode = useMenuStore(
     (state) => state.activeDisplayMode
   )
   const items = getValvingIds().map((id, index) => (
@@ -28,7 +28,6 @@ export const useValvingItems = (
       itemTapHandler={itemTapHandler}
       displayMode={activeDisplayMode}
       callbackParam={id}
-      twoColumns={false}
     />
   ))
   return items

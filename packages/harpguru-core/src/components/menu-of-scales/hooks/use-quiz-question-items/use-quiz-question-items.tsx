@@ -5,7 +5,7 @@ import type { DegreeIds } from 'harpparts'
 import { OptionItem } from '../../../option-item'
 import type { OptionItemProps } from '../../../option-item'
 import { OptionBreak } from '../../../option-break'
-import { useHarpGuruStore } from '../../../../store'
+import { useMenuStore } from '../../../../hooks'
 
 type ItemCallback = DegreeIds
 type ItemTapHandler = (arg0: DegreeIds) => void
@@ -17,7 +17,7 @@ type ReturnType = ReadonlyArray<
 export const useQuizQuestionItems = (
   itemTapHandler: ItemTapHandler
 ): ReturnType => {
-  const activeQuizDegrees = useHarpGuruStore(
+  const activeQuizDegrees = useMenuStore(
     (state) => state.activeQuizDegrees
   )
   const items = getDegreeIds().map((id, index) => (
@@ -28,14 +28,13 @@ export const useQuizQuestionItems = (
       isMultiSelect={true}
       itemTapHandler={itemTapHandler}
       callbackParam={id}
-      twoColumns={false}
     />
   ))
 
-  const setActiveQuizDegrees = useHarpGuruStore(
+  const setActiveQuizDegrees = useMenuStore(
     (state) => state.setActiveQuizDegrees
   )
-  const activeDegreeIds = useHarpGuruStore((state) => state.activeDegreeIds)
+  const activeDegreeIds = useMenuStore((state) => state.activeDegreeIds)
   const syncWithHarpTapHandler = () => setActiveQuizDegrees(activeDegreeIds)
   const syncItem = (
     <OptionItem
@@ -43,7 +42,6 @@ export const useQuizQuestionItems = (
       isSelected={false}
       itemTapHandler={syncWithHarpTapHandler}
       callbackParam={undefined}
-      twoColumns={false}
     />
   )
   const clearItem = (
@@ -52,7 +50,6 @@ export const useQuizQuestionItems = (
       isSelected={false}
       itemTapHandler={() => setActiveQuizDegrees([])}
       callbackParam={undefined}
-      twoColumns={false}
     />
   )
   const breakItem = <OptionBreak />

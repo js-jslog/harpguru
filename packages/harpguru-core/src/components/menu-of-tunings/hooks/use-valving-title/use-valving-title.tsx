@@ -2,16 +2,14 @@ import React from 'react'
 
 import { OptionLabel } from '../../../option-label'
 import type { OptionLabelProps } from '../../../option-label'
-import { useHarpGuruStore } from '../../../../store'
+import { useMenuStore } from '../../../../hooks'
 
 export const useValvingTitle = (): React.ReactElement<OptionLabelProps> => {
-  const valvingId = useHarpGuruStore((state) => state.valvingId)
+  const valvingId = useMenuStore((state) => state.valvingId)
   return (
     <OptionLabel
       title={'Valving'}
-      isLargeTitle={true}
       value={valvingId}
-      alignItems={'flex-start'}
     />
   )
 }
