@@ -13,6 +13,7 @@ type RenderedToneProps = {
   readonly splitType: 'FLAT' | 'SLANT'
   readonly activeExperienceMode: ExperienceModes
   readonly overrideSizes?: [7, 5, 6] | [10, 8, 9]
+  readonly fontWeight?: 'normal' | '600'
 }
 
 export const RenderedTone = ({
@@ -27,6 +28,7 @@ export const RenderedTone = ({
   // static (I think). Anyway, this is somewhere I should spend some
   // attention.
   overrideSizes = [7, 5, 6],
+  fontWeight = 'normal',
 }: RenderedToneProps): React.ReactElement => {
   const isQuizMode = activeExperienceMode === ExperienceModes.Quiz
 
@@ -63,6 +65,7 @@ export const RenderedTone = ({
       display: isQuizMode && !isQuestion && !isActive ? 'none' : 'flex',
       color: isActive ? pageColor : borderColor,
       fontSize: noteFontSize,
+      fontWeight,
     },
     // Turned back against the harp face's quarter turn, so it reads upright
     upright: {
@@ -75,6 +78,7 @@ export const RenderedTone = ({
       display: isQuizMode && !isQuestion && !isActive ? 'none' : 'flex',
       color: isActive ? pageColor : borderColor,
       fontSize: modifierFontSize,
+      fontWeight,
     },
   })
 

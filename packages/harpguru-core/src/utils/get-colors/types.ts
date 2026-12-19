@@ -18,6 +18,7 @@ export type ColorSheme = {
   readonly degreeColors: DegreeColors
   readonly pageColor: string
   readonly homeRowsColor: string
+  readonly zoomSlideColor: string
   readonly inertOutline: string
   readonly activeOutline: string
   readonly holeNumbersColor: string

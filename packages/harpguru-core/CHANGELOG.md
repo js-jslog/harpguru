@@ -25,6 +25,12 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Changed
 
+- MINOR: the harp face is restyled. Bends, valved or not, are circles 0.84
+  of a cell across; overblows and overdraws are cells at half height. Both
+  keep a full cell's touch area. Note cells have rounder corners and
+  semi-bold notes, and a chosen cell's outline is softer. The blow and draw
+  rows' container is lighter, with rounder corners, and the hole numbers on
+  it smaller and greyer. The legend's degrees are pills
 - MINOR: five tabs, each 0.18 of the screen's height, where there were seven
   at 0.14: the three gold toggles are now the drawer's choices
 - MINOR: every menu is restyled, with the same layout. Its ground stays
@@ -47,7 +53,6 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   questions. Share is in the drawer
 - MINOR: the labels either side of the key and pozition menu's columns, which
   the column headings replace
-
 
 ## [v14.1.0](https://github.com/js-jslog/harpguru/releases/tag/v19.1.0) - 2026-12-17
 

@@ -15,6 +15,12 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.0.0...HEAD) - yyyy-mm-dd
 
+### Changed
+
+- MINOR: harpguru-core's restyled harp face, on every page: bends are circles,
+  overblows and overdraws thin cells, the home rows lighter, the hole numbers
+  quieter, and the legend's degrees pills
+
 ## [v2.0.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0) - 2026-12-09
 
 ### Changed

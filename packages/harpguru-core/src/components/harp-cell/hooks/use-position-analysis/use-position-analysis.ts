@@ -1,4 +1,10 @@
-import type { PitchIds, Pitch, Degree, DegreeIds } from 'harpparts'
+import type {
+  PitchIds,
+  Pitch,
+  Degree,
+  DegreeIds,
+  InteractionIds,
+} from 'harpparts'
 
 import type { YXCoord } from '../../../harp-cell'
 import { extractHarpFaceFacts } from '../../../../utils'
@@ -9,6 +15,7 @@ export type PositionFacts = {
   readonly thisPitch: Pitch | undefined
   readonly thisDegreeId: DegreeIds | undefined
   readonly thisPitchId: PitchIds | undefined
+  readonly thisInteractionId: InteractionIds | undefined
   readonly thisIsActive: boolean
 }
 
@@ -18,10 +25,17 @@ export const usePositionAnalysis = (
 ): PositionFacts => {
   const degreeMatrices = useHarpGuruStore((state) => state.activeDegreeMatrix)
   const pitchMatrices = useHarpGuruStore((state) => state.activePitchMatrix)
+  const interactionMatrices = useHarpGuruStore(
+    (state) => state.activeInteractionMatrix
+  )
   const activeDegreeIds = useHarpGuruStore((state) => state.activeDegreeIds)
   const [yCoord, xCoord] = yxCoord
   const degreeMatrix = extractHarpFaceFacts(degreeMatrices, harpfaceIndex)
   const pitchMatrix = extractHarpFaceFacts(pitchMatrices, harpfaceIndex)
+  const interactionMatrix = extractHarpFaceFacts(
+    interactionMatrices,
+    harpfaceIndex
+  )
 
   const {
     [yCoord]: { [xCoord]: thisDegree },
@@ -31,6 +45,10 @@ export const usePositionAnalysis = (
   } = pitchMatrix
   const { id: thisDegreeId } = thisDegree || { id: undefined }
   const { id: thisPitchId } = thisPitch || { id: undefined }
+  const {
+    [yCoord]: { [xCoord]: thisInteraction },
+  } = interactionMatrix
+  const { id: thisInteractionId } = thisInteraction || { id: undefined }
   const thisIsActive = (() => {
     if (thisDegreeId === undefined) return false
     if (activeDegreeIds.includes(thisDegreeId)) return true
@@ -41,6 +59,7 @@ export const usePositionAnalysis = (
     thisPitch,
     thisDegreeId,
     thisPitchId,
+    thisInteractionId,
     thisIsActive,
   }
 }

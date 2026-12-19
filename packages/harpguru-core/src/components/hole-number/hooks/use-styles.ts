@@ -14,7 +14,10 @@ const { holeNumbersColor } = getColors()
 export const useStyles = (): HoleNumberStyles => {
   const dynamicSizes = useHarpGuruStore((state) => state.dynamicSizes)
   const isUpright = useHarpGuruStore((state) => state.isUpright)
-  const { 6: fontSize, 8: width } = dynamicSizes
+  const { 8: width } = dynamicSizes
+  const cellSize = dynamicSizes['8'] + dynamicSizes['5']
+  // Small, as the numbers should be quiet, but never too small to read
+  const fontSize = Math.max(10, cellSize * 0.27)
 
   const styles = StyleSheet.create<HoleNumberStyles>({
     cell: {
