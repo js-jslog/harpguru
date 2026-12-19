@@ -1,8 +1,9 @@
-import { StyleSheet, View } from 'react-native'
+import { View } from 'react-native'
 import React from 'react'
 import type { Pozition, Pitch } from 'harpparts'
 
 import { TextWithoutOSScale } from '../text-without-os-scale'
+import { OptionHighlight } from '../option-highlight'
 import { getColors } from '../../utils'
 import { useOptionSizes } from '../../hooks'
 
@@ -46,35 +47,21 @@ export type OptionValueProps = {
   readonly isProminent: boolean
 }
 
-// A menu's current value, under its title, on a half-height pink highlight
+// A menu's current value, under its title, on the half-height highlight
 export const OptionValue = ({
   value,
   isProminent,
 }: OptionValueProps): React.ReactElement => {
   const colors = getColors()
-  const { itemFont, keyValueFont, itemGap } = useOptionSizes()
-  const { highlight, wrapper } = StyleSheet.create({
-    wrapper: {
-      paddingHorizontal: itemGap,
-    },
-    highlight: {
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      bottom: 1,
-      height: '45%',
-      backgroundColor: colors.harpguruPink,
-    },
-  })
+  const { itemFont, keyValueFont } = useOptionSizes()
   return (
-    <View style={wrapper}>
-      <View style={highlight} />
+    <OptionHighlight>
       <OptionValueText
         value={value}
         fontSize={isProminent ? keyValueFont : itemFont}
         fontWeight={isProminent ? '600' : 'normal'}
         color={colors.menuText}
       />
-    </View>
+    </OptionHighlight>
   )
 }

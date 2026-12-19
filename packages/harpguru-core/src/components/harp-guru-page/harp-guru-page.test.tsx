@@ -9,7 +9,7 @@ import { menuAnimationDuration } from '../../constants'
 // Counts the renders of every harp cell, and every menu list's item, in the
 // whole app.
 const mockCellRenders = { count: 0 }
-const mockChipRenders = { count: 0 }
+const mockRowRenders = { count: 0 }
 jest.mock('@expo/vector-icons', () => ({
   AntDesign: () => null,
   Entypo: () => null,
@@ -26,14 +26,14 @@ jest.mock('../harp-cell', () => {
   }
   return { ...actual, HarpCell }
 })
-jest.mock('../option-chip', () => {
+jest.mock('../option-row', () => {
   const actual =
-    jest.requireActual<typeof import('../option-chip')>('../option-chip')
-  const OptionChip = (props: Parameters<typeof actual.OptionChip>[0]) => {
-    mockChipRenders.count += 1
-    return actual.OptionChip(props)
+    jest.requireActual<typeof import('../option-row')>('../option-row')
+  const OptionRow = (props: Parameters<typeof actual.OptionRow>[0]) => {
+    mockRowRenders.count += 1
+    return actual.OptionRow(props)
   }
-  return { ...actual, OptionChip }
+  return { ...actual, OptionRow }
 })
 
 const TABS_PER_PAGE = 5
@@ -94,11 +94,11 @@ test('Closed menus hold their lists still, and catch up when opened', async () =
   const [showPitchesOnPage1] = UNSAFE_getAllByType(DrawerChoice)
     .filter((choice) => choice.props.text === 'Pitches')
     .reverse()
-  mockChipRenders.count = 0
+  mockRowRenders.count = 0
   act(() => showPitchesOnPage1.props.onTap())
-  expect(mockChipRenders.count).toBe(0)
+  expect(mockRowRenders.count).toBe(0)
 
   act(() => drawerTab.props.openCloseMenu())
   act(() => keyMenuTab.props.openCloseMenu())
-  expect(mockChipRenders.count).toBeGreaterThan(0)
+  expect(mockRowRenders.count).toBeGreaterThan(0)
 })

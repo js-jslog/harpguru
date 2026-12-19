@@ -218,8 +218,10 @@ is recorded as not asked in the roadmap.
   choice sets the store directly (`activeDisplayMode`, `setFragmentHarpFaceByOctaves`,
   `activeExperienceMode`), and the toggles' own `utils` and `hooks` went with them. The scales
   menu lost `use-share-title`, `use-share-items` and its sheet.
-- **The restyle.** `OptionChip` is every list item: a pink chip with a 2 px `#222` outline when
-  chosen, plain `#444` text otherwise; the three `OptionItem*` components wrap it. A key-menu row
+- **The restyle.** `OptionRow` is every list item: bold `#222` text on the half-height pink
+  highlight when chosen, plain `#444` text otherwise; the three `OptionItem*` components wrap it.
+  `OptionHighlight` draws the highlight, for chosen items and for `OptionValue`, the value under
+  a menu's title. A two-column row's highlight runs unbroken across both columns. A key-menu row
   is one `OptionItemWithDisplayMode` with a `secondValue`, chosen by the member that varies down
   the list. `OptionList` lost its side labels (`use-covariant-labels` is deleted) for
   `columnHeadings`, a sticky `ListHeaderComponent`, and starts 0.38 of the width in
@@ -278,6 +280,27 @@ pills. 18 snapshots in seven files changed, checked by their values before updat
 11. **Colour scheme 2, which isn't used, keeps its face colours**, and gets the same menu
     colours as scheme 1.
 
+**No chips: chosen things go back to the half-height highlight** (the user, 2026-12-19, after a
+first look at the build, decided on boards drawn the same day on the canvas's "Redesign: to build
+(5d, 5e)" page). The chips lost some of the old menus' character, so:
+- A chosen item in a list is bold `#222` text on the half-height pink highlight, opaque, with no
+  jump in size. The band is as wide as the words, plus a little at each end, as the value under a
+  menu's title has always been.
+- A key-menu row is one choice, so its band runs unbroken from the first column's value to the
+  second's, leaving out a fifth of each column at the ends (`columnWidth × 0.2`, as drawn).
+- The drawer's choices stay white outlined buttons, so they still read as buttons. The chosen
+  one has a 2 px `#222` outline and its word in bold on the same band, in place of a pink fill.
+- **Rejected:** the band across the chip's full width, the whole touch area (an alternative row on
+  the same page). The user preferred the band sized by the word.
+- **Kept:** everything else in the restyle: solid text on the see-through ground, the column
+  headings, the spaced-capital headings, the round buttons, the sizes and touch floor. **Share
+  this setup** keeps its pink fill with a dark outline: it is an action, not a choice, and wasn't
+  part of the decision.
+
+In code, `OptionChip` became `OptionRow`, and `OptionHighlight` draws the band for `OptionRow`,
+`OptionValue` and `DrawerChoice`. This replaces the 5c decisions below that a chosen item, and a
+chosen drawer choice, is a chip.
+
 **What the user checks on a phone**, with a test build of both platforms (`docs/release-pipeline.md`,
 "Running a test build"), Android and iPhone:
 
@@ -287,7 +310,10 @@ pills. 18 snapshots in seven files changed, checked by their values before updat
   it while its text and buttons are solid; the round arrows move between its lists, which slide
   in from the right, and hide at the ends; the round cross closes it. Everything shrinks a
   little while pressed.
-- The key menu: one chip per row across both columns, the headings staying put as it scrolls,
+- A chosen item in every list is bold on the half-height pink highlight, as the value under
+  each menu's title is, and the list doesn't shift when the choice changes. In the drawer, the
+  chosen choice is a white button with a dark outline and its word on the same band.
+- The key menu: one highlight per row across both columns, the headings staying put as it scrolls,
   and the larger value centred under the title, in each of its three lists. Choosing a row
   changes the face.
 - Tunings, valving and zoom; scales, chords and Clear all; quiz questions, several at once,
@@ -340,7 +366,9 @@ drawn large and bold over a pink bar (`OptionValue`). The seven tabs are the thr
   of choices: **Notes as** Degrees or Pitches, **Octaves** Split or Joined, **Mode** Explore or Quiz.
   Then a thin rule and a full-width **Share this setup** button, which opens the existing share
   sheet. **Share leaves the scales menu**, whose third list goes. An unchosen choice is white
-  with a 1 px `#aaa` border and regular weight; the chosen one is the pink chip. Choosing
+  with a 1 px `#aaa` border and regular weight; the chosen one is the pink chip (since 2026-12-19,
+  white with a dark outline and its word on the half-height highlight: see "The redesign built"
+  above). Choosing
   leaves the drawer open, so the face can be seen changing behind it; Share opens its sheet
   over it, as from the scales menu today. Both agreed by the user, 2026-12-18.
   Rejected: a panel of its own (Drawer A's first form, unlike the other menus); a fan of the old
@@ -354,7 +382,8 @@ drawn large and bold over a pink bar (`OptionValue`). The seven tabs are the thr
     centred under the title. Title and value share one wrapper as wide as the title, centred inside
     it, as `OptionLabel`'s `alignItems: 'center'` does today. The left column is 0.38 of the
     menu's width, 0.30 in the drawer.
-  - **Right column:** a chosen item is a solid pink chip (`harpguruPink`) with a 2 px dark border
+  - **Right column** (its chips replaced by the half-height highlight, 2026-12-19: see "The redesign
+    built" above): a chosen item is a solid pink chip (`harpguruPink`) with a 2 px dark border
     (`#222`), bold dark text, the style chosen for the link dialogs' buttons on 2026-11-17. Other
     items are plain text in `#444`, regular weight. No jump in size. A chip means "this can be pressed"; the
     left column never uses one.
@@ -375,23 +404,23 @@ drawn large and bold over a pink bar (`OptionValue`). The seven tabs are the thr
   | Part | Steps | 640 | 844 |
   | --- | --- | --- | --- |
   | Headings | 7 | 15.3 px | 20.2 px |
-  | Items, chips, drawer labels and choices | 7 + 4 | 18.9 px | 25.0 px |
+  | Items, drawer labels and choices | 7 + 4 | 18.9 px | 25.0 px |
   | Superscripts in items | 6 + 4 | 13.1 px | 17.2 px |
   | Menu titles | 8 | 24.8 px | 32.7 px |
   | The key menu's value | 8 + 5 | 30.6 px | 40.4 px |
   | The key menu's column width | 11 + 5 | 110.8 px | 146.1 px |
   | Drawer icon tiles; glyphs in buttons | 9; 8 | 40.1; 24.8 px | 52.9; 32.7 px |
   | Drawer choice buttons, least width | 10 + 8 | 89.6 px | 118.2 px |
-  | Corner radius of chips and buttons | 6 | 9.5 px | 12.5 px |
+  | Corner radius of buttons | 6 | 9.5 px | 12.5 px |
   | **Everything tappable, least size** | **9 + 5** | **45.9 px** | **60.6 px** |
 
   The last row is the touch floor: the smallest size that is 44 px or more on a 640-wide screen,
-  the smallest assumed (a 360 × 640 Android phone; the iPhone SE is 667). It applies to the chips,
+  the smallest assumed (a 360 × 640 Android phone; the iPhone SE is 667). It applies to the list items,
   the key menu's rows, the drawer's choices, the Share button, the arrows and the cross. Not checked:
   the app's minimum iOS and Android versions, and so whether a narrower screen is supported. Sizes
   grow with the screen on large phones, as today (the user, 2026-12-18). Small spacing (gaps of a few
   pixels) and border widths may stay fixed.
-- **5d, pressing:** chips, the drawer's choices, Share and the round buttons shrink when pressed, as
+- **5d, pressing:** list items, the drawer's choices, Share and the round buttons shrink when pressed, as
   every button has since 5f.1 (`useScaleAndCallbackOnTap`, A1), in place of today's dimming of
   option items. Agreed by the user, 2026-12-18.
 - **5e, the harp face** (in `harpguru-core`, so the widget gets it with its next deploy). Sizes are

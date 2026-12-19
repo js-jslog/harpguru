@@ -1,7 +1,7 @@
 import React from 'react'
 
 import type { OptionValueProps } from '../option-value'
-import { OptionChip } from '../option-chip'
+import { OptionRow } from '../option-row'
 import type { DisplayModes } from '../../types'
 
 export type OptionItemWithDisplayModeProps<T> = {
@@ -25,7 +25,7 @@ export const OptionItemWithDisplayMode = <T extends unknown>({
   displayMode,
   callbackParam,
 }: OptionItemWithDisplayModeProps<T>): React.ReactElement => (
-    <OptionChip
+    <OptionRow
       values={secondValue === undefined ? [value] : [value, secondValue]}
       isSelected={isSelected}
       isMultiSelect={isMultiSelect}

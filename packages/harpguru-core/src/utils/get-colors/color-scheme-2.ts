@@ -44,8 +44,9 @@ const zoomSlideColor = homeRowsColor
 const inertOutline = '#ddd' as const
 const activeOutline = '#ddd' as const
 const holeNumbersColor = '#495057' as const
-// The menus' text and lines: plain text, then text on a chip and the chip's
-// outline, the rules under headings, and an unchosen choice and its outline
+// The menus' text and lines: plain text, then chosen text and a chosen
+// choice's outline, the rules under headings, and an unchosen choice and its
+// outline
 const menuText = '#444' as const
 const menuStrongText = '#222' as const
 const menuRule = '#ddd' as const

@@ -33,8 +33,9 @@ const inertOutline = '#555' as const
 // A chosen cell's outline is softened, so its colour carries it
 const activeOutline = 'rgba(0, 0, 0, 0.55)' as const
 const holeNumbersColor = '#666' as const
-// The menus' text and lines: plain text, then text on a chip and the chip's
-// outline, the rules under headings, and an unchosen choice and its outline
+// The menus' text and lines: plain text, then chosen text and a chosen
+// choice's outline, the rules under headings, and an unchosen choice and its
+// outline
 const menuText = '#444' as const
 const menuStrongText = '#222' as const
 const menuRule = '#ddd' as const

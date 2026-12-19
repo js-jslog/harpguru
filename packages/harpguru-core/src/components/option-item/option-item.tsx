@@ -1,7 +1,7 @@
 import React from 'react'
 
 import type { OptionValueProps } from '../option-value'
-import { OptionChip } from '../option-chip'
+import { OptionRow } from '../option-row'
 
 export type OptionItemProps<T> = {
   readonly value: OptionValueProps['value']
@@ -19,7 +19,7 @@ export const OptionItem = <T extends unknown>({
   itemTapHandler,
   callbackParam,
 }: OptionItemProps<T>): React.ReactElement => (
-    <OptionChip
+    <OptionRow
       values={[value]}
       isSelected={isSelected}
       isMultiSelect={isMultiSelect}

@@ -85,7 +85,8 @@ with an Expo upgrade; its table records progress. **5a merged 2026-12-17 as #197
 with no ITMS-90725 email. **5b, the review, merged 2026-12-17 as #198**. **5f's first small
 release, 5f.1, merged 2026-12-18 as #199, v19.1.0**. **5c, the design, was decided 2026-12-18**
 and merged 2026-12-19 as #201. **5d and 5e were built together, 2026-12-19**, on
-`178-redesign-build`, cut as v19.2.0: the findings' "The redesign built, stages 5d and 5e". They
+`178-redesign-build`, cut as v19.2.0: the findings' "The redesign built, stages 5d and 5e";
+chosen items went back to the half-height highlight after the user's first look. They
 merge after the user's test build on both phones; then 5g. **5f.2 is parked**. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
@@ -978,8 +979,10 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      that page; then the PR, `Redesign 5c: the drawer, the menus and the restyle, designed`, merges.
    - ***Done 2026-12-19:*** *5d and 5e built and cut as v19.2.0; what was built, the decisions
      made alone and the check list for the test build are in the findings' "The redesign built,
-     stages 5d and 5e". Still to do: the user's test build on both phones, the merge, then the
-     widget's pages after its deploy. The next branch records the merge and sets both rows.*
+     stages 5d and 5e". After a first look, the user decided on no chips: chosen items and the
+     drawer's chosen choices go back to the half-height highlight (2026-12-19, decided on the
+     canvas; same branch and version; reviewed against the boards and committed). Still to do: the
+     user's test build on both phones, the merge, then the widget's pages after its deploy. The next branch records the merge and sets both rows.*
      **5d and 5e are built together, in one unsupervised session** (the user, 2026-12-18): one
      branch off `master`, `178-redesign-build`, one release (v19.2.0 expected), one PR titled
      `Redesign 5d and 5e: the drawer, the menus and the harp face`. 5d's steps first, then 5e's.

@@ -23,6 +23,8 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   opens as a full-screen menu like the others, titled Display, with three pairs
   of choices (Notes as: Degrees or Pitches; Octaves: Split or Joined; Mode:
   Explore or Quiz) and a Share this setup button that opens the share sheet.
+  Each choice is a white button; the chosen one has a dark outline and its
+  word in bold on the half-height pink highlight.
   Choosing leaves the drawer open, so the face can be seen changing behind it
 
 ### Changed
@@ -37,11 +39,11 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   at 0.14: the three gold toggles are now the drawer's choices
 - MINOR: every menu is restyled, with the same layout. Its ground stays
   see-through, but its text and buttons are drawn solid. A chosen item in a
-  list is a pink chip with a dark outline, and the key and pozition menu's
-  rows are one chip across both columns, under column headings that stay in
-  view as the list scrolls. Headings are small, spaced capitals with a thin
-  rule. The arrows and the close cross are dark round buttons with gold
-  glyphs. Everything that can be pressed is at least 46 points on a phone 640
+  list is bold on the half-height pink highlight, at the same size as the
+  others, and a key and pozition menu row's highlight runs from under its
+  first value to under its second, beneath column headings that stay in view
+  as the list scrolls. Headings are small, spaced capitals with a thin rule.
+  The arrows and the close cross are dark round buttons with gold glyphs. Everything that can be pressed is at least 46 points on a phone 640
   points long, and shrinks while pressed
 - MINOR: every size in the menus is a step of the static size scale, or two
   steps added

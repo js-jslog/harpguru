@@ -2,7 +2,7 @@ import React from 'react'
 import type { HarpFaceMatrix, Degree } from 'harpparts'
 
 import type { OptionValueProps } from '../option-value'
-import { OptionChip } from '../option-chip'
+import { OptionRow } from '../option-row'
 
 export type OptionItemWithDegreeMatrixProps<T> = {
   readonly value: OptionValueProps['value']
@@ -22,7 +22,7 @@ export const OptionItemWithDegreeMatrix = <T extends unknown>({
   degreeMatrix,
   callbackParam,
 }: OptionItemWithDegreeMatrixProps<T>): React.ReactElement => (
-    <OptionChip
+    <OptionRow
       values={[value]}
       isSelected={isSelected}
       isMultiSelect={isMultiSelect}
