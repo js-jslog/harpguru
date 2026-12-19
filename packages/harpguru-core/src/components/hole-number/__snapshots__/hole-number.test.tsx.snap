@@ -18,6 +18,8 @@ exports[`A snapshot of HoleNumber 1`] = `
       {
         "color": "#666",
         "fontSize": 19.252172794051937,
+        "includeFontPadding": false,
+        "textAlignVertical": "center",
       }
     }
   >

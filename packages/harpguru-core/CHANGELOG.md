@@ -58,6 +58,11 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 - MINOR: the labels either side of the key and pozition menu's columns, which
   the column headings replace
 
+### Fixed
+
+- MINOR: the hole numbers sit midway between the blow and draw cells on
+  Android, where the font's padding had dropped them onto the draw cells
+
 ## [v14.1.0](https://github.com/js-jslog/harpguru/releases/tag/v19.1.0) - 2026-12-17
 
 ### Changed

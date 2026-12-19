@@ -30,6 +30,11 @@ export const useStyles = (): HoleNumberStyles => {
     text: {
       fontSize,
       color: holeNumbersColor,
+      // The numbers fill the gap between the blow and draw cells, so they must
+      // be centred on their digits. Android's font padding is deeper above the
+      // text than below it, and would drop them onto the draw cell.
+      includeFontPadding: false,
+      textAlignVertical: 'center',
       // Turned back against the harp face's quarter turn
       ...(isUpright ? { transform: [{ rotate: '-90deg' }] } : {}),
     },

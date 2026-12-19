@@ -301,6 +301,29 @@ In code, `OptionChip` became `OptionRow`, and `OptionHighlight` draws the band f
 `OptionValue` and `DrawerChoice`. This replaces the 5c decisions below that a chosen item, and a
 chosen drawer choice, is a chip.
 
+**The band sat over the whole text in the lists, not its lower half** (the user's test build,
+2026-12-19). React Native runs Yoga with all its errata on (`YogaLayoutableShadowNode.cpp`,
+`YGErrataAll`). Under `AbsolutePercentAgainstInnerSize`, the band's `height: '45%'` was sized
+against the space offered to `OptionHighlight`. In `OptionRow`, a row of fixed `tapSize` height,
+that is the row's height, so the band grew to 45% of 46 px, the whole line. In the drawer and the
+left column the highlight sits in a column, so the text sets its height and the band was right.
+This was reproduced with `yoga-layout` 3: band top 0 and height 21 with the errata on, top 11 and
+height 10 with them off. A plain column `View` around the highlight fixes every use, with the
+errata on or off. Jest runs no layout, so no test can catch this.
+
+**The hole numbers sat low, touching the draw cells** (the user, 2026-12-19; true since before
+the redesign). The face's geometry is symmetric: each number's box is centred on the line
+between the blow and draw rows, and Yoga centres the overflowing text in it. But the numbers
+fill the gap. With rows `columnWidth` high and cells `dynamicSizes['8'] + ['5']`, the gap between
+a blow cell and its draw cell is about 0.19 of a cell. The digits, 0.71 em high at 0.27 of a cell,
+take about the same. So any offset in the font's line box shows as touching one cell. Android's
+default font padding is deeper above the text than below it (Roboto: 0.13 em against 0.03 em),
+which puts the digits about 0.04 em below centre, about a pixel. The fix: `includeFontPadding:
+false` and `textAlignVertical: 'center'` on the numbers. iOS has no such padding; by SF's metrics
+its digits were already centred. **Not checked on a phone.** Even centred, the numbers almost
+touch both cells. Clear space either side would take smaller numbers or padded home rows (decided
+alone, item 2). Both are the user's choice.
+
 **What the user checks on a phone**, with a test build of both platforms (`docs/release-pipeline.md`,
 "Running a test build"), Android and iPhone:
 
@@ -324,6 +347,9 @@ chosen drawer choice, is a chip.
 - The face: round bends, thin overblows and overdraws (the default major diatonic shows both), and
   every one still plays its note when tapped across the whole cell; lighter home rows, quieter
   hole numbers, pill-shaped degrees in the legend. Text is legible on the smaller phone.
+- In every list, the chosen item's band covers only the lower half of its text, as in the drawer
+  and under each menu's title.
+- The hole numbers sit midway between the blow and draw cells, on both phones, upright too.
 - After the merge, the widget's `/t/`, `/s/` and `/e/` pages at phone and sidebar sizes, with
   the new face.
 

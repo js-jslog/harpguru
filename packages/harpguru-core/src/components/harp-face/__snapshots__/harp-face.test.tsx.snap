@@ -677,6 +677,8 @@ exports[`A component is rendered with fragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -700,6 +702,8 @@ exports[`A component is rendered with fragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -723,6 +727,8 @@ exports[`A component is rendered with fragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -2339,6 +2345,8 @@ exports[`A component is rendered with fragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -2362,6 +2370,8 @@ exports[`A component is rendered with fragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -2385,6 +2395,8 @@ exports[`A component is rendered with fragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -3500,6 +3512,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -4703,6 +4717,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -4726,6 +4742,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -4749,6 +4767,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -4772,6 +4792,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -6802,6 +6824,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -6825,6 +6849,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -6848,6 +6874,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -8279,6 +8307,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -8302,6 +8332,8 @@ exports[`A component is rendered with fragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -10167,6 +10199,8 @@ exports[`A component is rendered with unfragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -10190,6 +10224,8 @@ exports[`A component is rendered with unfragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -10213,6 +10249,8 @@ exports[`A component is rendered with unfragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -10236,6 +10274,8 @@ exports[`A component is rendered with unfragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -10259,6 +10299,8 @@ exports[`A component is rendered with unfragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -10282,6 +10324,8 @@ exports[`A component is rendered with unfragmented and bounded face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 25.782157985482872,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14220,6 +14264,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14243,6 +14289,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14266,6 +14314,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14289,6 +14339,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14312,6 +14364,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14335,6 +14389,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14358,6 +14414,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14381,6 +14439,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14404,6 +14464,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >
@@ -14427,6 +14489,8 @@ exports[`A component is rendered with unfragmented face 1`] = `
               {
                 "color": "#666",
                 "fontSize": 19.252172794051937,
+                "includeFontPadding": false,
+                "textAlignVertical": "center",
               }
             }
           >

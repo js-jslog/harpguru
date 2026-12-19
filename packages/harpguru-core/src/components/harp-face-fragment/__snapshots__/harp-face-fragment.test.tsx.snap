@@ -1828,6 +1828,8 @@ exports[`A snapshot of a bounded HarpFaceFragment - we should expect fewer rows 
             {
               "color": "#666",
               "fontSize": 19.780830645111923,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -1851,6 +1853,8 @@ exports[`A snapshot of a bounded HarpFaceFragment - we should expect fewer rows 
             {
               "color": "#666",
               "fontSize": 19.780830645111923,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -1874,6 +1878,8 @@ exports[`A snapshot of a bounded HarpFaceFragment - we should expect fewer rows 
             {
               "color": "#666",
               "fontSize": 19.780830645111923,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -1897,6 +1903,8 @@ exports[`A snapshot of a bounded HarpFaceFragment - we should expect fewer rows 
             {
               "color": "#666",
               "fontSize": 19.780830645111923,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -1920,6 +1928,8 @@ exports[`A snapshot of a bounded HarpFaceFragment - we should expect fewer rows 
             {
               "color": "#666",
               "fontSize": 19.780830645111923,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -1943,6 +1953,8 @@ exports[`A snapshot of a bounded HarpFaceFragment - we should expect fewer rows 
             {
               "color": "#666",
               "fontSize": 19.780830645111923,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -1966,6 +1978,8 @@ exports[`A snapshot of a bounded HarpFaceFragment - we should expect fewer rows 
             {
               "color": "#666",
               "fontSize": 19.780830645111923,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -1989,6 +2003,8 @@ exports[`A snapshot of a bounded HarpFaceFragment - we should expect fewer rows 
             {
               "color": "#666",
               "fontSize": 19.780830645111923,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -2012,6 +2028,8 @@ exports[`A snapshot of a bounded HarpFaceFragment - we should expect fewer rows 
             {
               "color": "#666",
               "fontSize": 19.780830645111923,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -6802,6 +6820,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -6825,6 +6845,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -6848,6 +6870,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -6871,6 +6895,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -6894,6 +6920,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -6917,6 +6945,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -6940,6 +6970,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -6963,6 +6995,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -6986,6 +7020,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
@@ -7009,6 +7045,8 @@ exports[`A snapshot of an unbounded HarpFaceFragment 1`] = `
             {
               "color": "#666",
               "fontSize": 19.252172794051937,
+              "includeFontPadding": false,
+              "textAlignVertical": "center",
             }
           }
         >
