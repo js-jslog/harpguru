@@ -34,10 +34,15 @@ export const OptionHighlight = ({
       backgroundColor: colors.harpguruPink,
     },
   })
+  // The outer column takes its height from the text, whatever the parent. In a
+  // row of fixed height, React Native's Yoga sizes the band's percentage
+  // against the row instead.
   return (
-    <View style={wrapper}>
-      <View style={band} />
-      {children}
+    <View>
+      <View style={wrapper}>
+        <View style={band} />
+        {children}
+      </View>
     </View>
   )
 }
