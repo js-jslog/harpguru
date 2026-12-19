@@ -196,6 +196,111 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### The redesign built, stages 5d and 5e, 2026-12-19
+
+Stages 5d (the drawer and the menus) and 5e (the harp face) built together, unsupervised (the
+user's choice, 2026-12-18), on `178-redesign-build` from `master` at `ff862f8b` (#201, 5c), to
+the design in "The redesign's boards, stage 5c" below. Cut as v19.2.0, with `harpguru-core` at
+14.2.0, the app at 12.1.0 and the widget at 2.1.0. **Not yet seen on a phone**: no emulator or
+device here, so the work is checked by `yarn lint`, `yarn tsc`, `yarn test` and the snapshots'
+values, and the user's test build is the first look. Nothing was asked: production at the start
+is recorded as not asked in the roadmap.
+
+**5d, the drawer and the menus**, all in `harpguru-core`:
+
+- **Five tabs.** `MenuTabDisplayMode`, `MenuTabFragmentation` and `MenuTabExperienceMode` are
+  deleted; `MenuOfDisplay`, the drawer, is fourth, as `MenuStates.DisplayMenu`.
+  `MenuStashPosition` has five places, stashed two up to two down. `menuStashedScale` is 0.18 and
+  `menuStashedYOffsetFactor` 0.45, so tabs stand 0.1845 of the height apart, each 0.18 tall.
+- **The drawer** (`menu-of-display`): `DisplayDrawer` lays out the title "Display" in the left
+  0.30 and three rows in the rest, centred top to bottom, then a rule and **Share this setup**,
+  which opens `ShareSheet`, now owned by the drawer. Each pair of choices is a `DrawerChoice`; a
+  choice sets the store directly (`activeDisplayMode`, `setFragmentHarpFaceByOctaves`,
+  `activeExperienceMode`), and the toggles' own `utils` and `hooks` went with them. The scales
+  menu lost `use-share-title`, `use-share-items` and its sheet.
+- **The restyle.** `OptionChip` is every list item: a pink chip with a 2 px `#222` outline when
+  chosen, plain `#444` text otherwise; the three `OptionItem*` components wrap it. A key-menu row
+  is one `OptionItemWithDisplayMode` with a `secondValue`, chosen by the member that varies down
+  the list. `OptionList` lost its side labels (`use-covariant-labels` is deleted) for
+  `columnHeadings`, a sticky `ListHeaderComponent`, and starts 0.38 of the width in
+  (`leftColumnShare`). `OptionLabel` takes `isValueProminent` for the key menu's value;
+  `OptionBreak` is the uppercase heading and rule; `MenuRoundButton` is the arrows and cross.
+  The menus' colours are new keys in both colour schemes (`menuText`, `menuStrongText`,
+  `menuRule`, `menuChoice`, `menuChoiceOutline`, `tabIcon`). `useOptionSizes` now gives every
+  size as the findings' table does, with `tapSize` the touch floor.
+- **The ground only is see-through.** `useMenuAnimationValues` no longer returns an opacity; the
+  open menu's background is `pageColor` at `overlayOpacity` (`toTranslucentColor`).
+- **W8.** `Menu` passes its `labelCounterScale` down in a context; `MenuAccessOpen` reads it
+  (`useLabelCounterScale`) instead of deriving its own six values.
+- **W5.** A closed menu's lists read the store through `useMenuStore`, which keeps the value it
+  last read while the menu is held: from 0.3 s after it closes until it opens, when a counter in
+  context makes them re-read. `harp-guru-page.test.tsx` proves it: changing the notes with the
+  menus closed renders 0 list items, where it rendered 40 before; opening the key menu renders
+  them. **Tried first and dropped: `react-freeze`.** A frozen menu whose parent re-rendered
+  with a store change pending looped until the test ran out of memory; it would have spun on a
+  phone too.
+- **Tests.** The page test finds five tabs a page, and opening and closing the drawer redraws no
+  cells. `are-option-stacks-equal` compares headings by their text, so a new array of the same
+  headings is no change.
+
+**5e, the harp face:** `getCellShape` reads each cell's interaction from
+`activeInteractionMatrix` (added to `usePositionAnalysis`). `HarpCellAccessible` draws a shape
+inside a full cell's touch area: a note cell with corners at 0.26 `s`, a bend as a circle 0.84
+`s` across, an overblow or overdraw `s` wide and 0.5 `s` high with the note cell's corners (capped
+at half its height). The note is laid out for a full cell and scaled to fit: 0.84 in a bend,
+0.7 in an overblow, 0.5 there for a note with an accidental, which is drawn on a slant. Notes in
+cells are semi-bold (`RenderedTone`'s new `fontWeight`). In colour scheme 1, the one in use:
+`activeOutline` is black at 55%, which the legend shares; `homeRowsColor` is `#f1f1f1`, with
+corners 0.3 `s`; hole numbers are `#666` at 0.27 `s`, never under 10. The legend's degrees are
+pills. 18 snapshots in seven files changed, checked by their values before updating: 0.84 and
+0.5 shapes, the new radii, colours and sizes.
+
+**Decided alone, for the user to review** (the findings didn't settle these):
+
+1. **The zoom slider keeps `#ddd`**, as a new `zoomSlideColor`: it shared `homeRowsColor`, and
+   at `#f1f1f1` it would nearly vanish against the page. The tabs' grey icons kept `#ddd` too
+   (`tabIcon`).
+2. **The home rows aren't padded by 0.1 `s`.** Their widths come from the cell count, so
+   padding would squeeze the cells; only the colour and corners changed.
+3. **Overblows' notes are 0.7 of a full cell's**, or 0.5 with an accidental: the boards showed
+   0.74 of the shape's height, but a slanted sharp and flat needs the smaller scale to fit.
+4. **Notes in cells keep today's size** (the boards drew them at 0.44 `s`, against 0.46 `s`):
+   the findings didn't list it.
+5. **The drawer's row labels are `#222`** (`menuStrongText`); the board used `#333`.
+6. **A list's right padding is the touch floor plus step 6**, as on the boards, in place of
+   step 11, so the lists clear the close button.
+7. **The close cross sits step 6 from the top and right edge.** The arrows stay where they
+   were.
+8. **The drawer's tab icon is Entypo's `dots-three-vertical`**, in gold; Share's is Feather's
+   `share-2`.
+9. **A chosen item in a single-choice list can't be pressed**, as today, so it doesn't shrink.
+10. **The softer chosen outline also reaches the legend**, which uses the same colour.
+11. **Colour scheme 2, which isn't used, keeps its face colours**, and gets the same menu
+    colours as scheme 1.
+
+**What the user checks on a phone**, with a test build of both platforms (`docs/release-pipeline.md`,
+"Running a test build"), Android and iPhone:
+
+- Five tabs on the right, evenly spaced and centred: key and pozition, tuning, scales, the gold
+  dots, the page number. Each still opens, and the page number still turns the page.
+- Each of the four menus grows from its tab and shrinks back; its ground shows the face through
+  it while its text and buttons are solid; the round arrows move between its lists, which slide
+  in from the right, and hide at the ends; the round cross closes it. Everything shrinks a
+  little while pressed.
+- The key menu: one chip per row across both columns, the headings staying put as it scrolls,
+  and the larger value centred under the title, in each of its three lists. Choosing a row
+  changes the face.
+- Tunings, valving and zoom; scales, chords and Clear all; quiz questions, several at once,
+  Sync and Clear all: each takes effect as before. The scales menu has no Share.
+- The drawer: each pair changes the face behind it while the drawer stays open, and its icon
+  follows; Share opens the sheet, and its link and QR code work as before. Choosing Quiz and
+  closing the drawer starts a quiz.
+- The face: round bends, thin overblows and overdraws (the default major diatonic shows both), and
+  every one still plays its note when tapped across the whole cell; lighter home rows, quieter
+  hole numbers, pill-shaped degrees in the legend. Text is legible on the smaller phone.
+- After the merge, the widget's `/t/`, `/s/` and `/e/` pages at phone and sidebar sizes, with
+  the new face.
+
 ### The redesign's boards, stage 5c, 2026-12-18
 
 Stage 5c drew the drawer (5d), the menus and the restyle (5e) on the design canvas,

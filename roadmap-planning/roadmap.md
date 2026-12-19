@@ -84,10 +84,9 @@ anonymous request; see item 3. **Next is item 5, the redesign, settled 2026-12-0
 with an Expo upgrade; its table records progress. **5a merged 2026-12-17 as #197, v19.0.0**,
 with no ITMS-90725 email. **5b, the review, merged 2026-12-17 as #198**. **5f's first small
 release, 5f.1, merged 2026-12-18 as #199, v19.1.0**. **5c, the design, was decided 2026-12-18**
-on `178-redesign-boards`: the findings' "The redesign's boards, stage 5c" and the canvas page
-"Redesign: to build (5d, 5e)". It merges once the user has reviewed that page. **Next is 5d,
-then 5e** (the user, 2026-12-18), aiming for just after Christmas 2026; **5f.2 is parked**. Item 5's
-"5d, how to begin" says how to start. The status tables in
+and merged 2026-12-19 as #201. **5d and 5e were built together, 2026-12-19**, on
+`178-redesign-build`, cut as v19.2.0: the findings' "The redesign built, stages 5d and 5e". They
+merge after the user's test build on both phones; then 5g. **5f.2 is parked**. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -977,7 +976,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      made and recorded in the findings' "The redesign's boards, stage 5c". The canvas page
      "Redesign: to build (5d, 5e)" holds only what is to be built. **Still to do:** the user reviews
      that page; then the PR, `Redesign 5c: the drawer, the menus and the restyle, designed`, merges.
-   - **5d and 5e are built together, in one unsupervised session** (the user, 2026-12-18): one
+   - ***Done 2026-12-19:*** *5d and 5e built and cut as v19.2.0; what was built, the decisions
+     made alone and the check list for the test build are in the findings' "The redesign built,
+     stages 5d and 5e". Still to do: the user's test build on both phones, the merge, then the
+     widget's pages after its deploy. The next branch records the merge and sets both rows.*
+     **5d and 5e are built together, in one unsupervised session** (the user, 2026-12-18): one
      branch off `master`, `178-redesign-build`, one release (v19.2.0 expected), one PR titled
      `Redesign 5d and 5e: the drawer, the menus and the harp face`. 5d's steps first, then 5e's.
      Where the briefs below say to ask the user, the session doesn't wait: it records "not asked,
