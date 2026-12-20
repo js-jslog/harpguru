@@ -1074,7 +1074,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    Phase D (below), do its log-counting half before Phase C, so the monthly report exists
    when the numbers do, and the app telemetry later. Decide it with whether the app may ever
    send an anonymous request, which unparks item 3. Until the owner decides, ask which comes
-   next rather than assuming either.
+   next rather than assuming either. Item 7 comes before both (the user, 2026-12-20).
 
 7. **The in-app review prompt. Next, settled 2026-12-20 with the user, as a high priority.**
    Ships: an occasional, unobtrusive request for a store review, from the stores' own prompt.
@@ -1157,9 +1157,14 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       **Seeing it on a phone:** at 1 in 50, and within the stores' limits, a test build will
       almost never show it. iOS test builds go to TestFlight, which never shows it; Android's
       go to Play's internal track (`test-build.yml`, `--auto-submit-with-profile internal`),
-      which can. Ask the user whether to add a switch that asks every time, set only in test
-      builds and never in production's, or to accept that the prompt is first seen in
-      production. The first is the default to propose.
+      which can. Ask the user whether to add a switch that asks every time in test builds
+      only, or to accept that the prompt is first seen in production. Say what the switch
+      costs before they choose: test builds use the release's own build profile
+      (`test-build.yml` runs `--profile production`; only the submit profile differs), so
+      nothing tells a test build apart today. The switch needs a build-time variable that
+      `test-build.yml` sets and `release.yml` doesn't, or a new EAS build profile; both
+      workflows are learning-companion sources, and `docs/release-pipeline.md` would record
+      it. The switch is the default to propose.
    5. **Privacy.** Nothing the app's code sends changes, since the prompt is the store's. Check
       that the app's privacy policy, Play's data safety form and Apple's privacy labels need
       nothing; record the answer.
