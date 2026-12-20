@@ -28,9 +28,8 @@ now in 3rd position. Whether the marked notes keep their pitches or their degree
 which one the face is showing (see Display, below). There is a video on this menu at
 https://youtu.be/uRWvHPh0NZw.
 
-**2. Tuning.** Most people won't need this. Choose an alternate **Tuning**, such as country
-tuning, set **Valving** if your harmonica is half-valved, and use **Zoom** to show fewer holes
-on a small screen.
+**2. Tuning.** Choose an alternate **Tuning**, such as country tuning, set **Valving** if your
+harmonica is half-valved, and use **Zoom** to show fewer holes on a small screen.
 
 **3. Scales.** Pick a scale or chord to mark it on the face. If you mark one yourself by tapping
 notes, it is marked here too. **Clear all** clears the face. **Quiz questions** chooses which
