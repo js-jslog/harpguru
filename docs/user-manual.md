@@ -1,27 +1,64 @@
 # User manual
 
-## Check the YouTube channel
+## Start with the videos
 
-The primary source of information is the [Harp Guru YouTube channel](https://www.youtube.com/channel/UC_uFG-i4MZeFE3JYoFv0R0A).
+The best way to learn Harp Guru is the
+[Harp Guru YouTube channel](https://www.youtube.com/channel/UC_uFG-i4MZeFE3JYoFv0R0A), where
+everything is shown in use. This page covers only the basics, to get you started. Some videos show
+an older layout of the buttons, but what they teach still applies.
 
-You may benefit from reading this document first, as a very basic introduction to the functionality of the menu interface on the right hand side of the app.
+## The screen
 
-However, all detailed usage is best described through demonstration, which is why the videos have been provided on [the YouTube channel](https://www.youtube.com/channel/UC_uFG-i4MZeFE3JYoFv0R0A).
+The middle of the screen is the **harp face**: the holes of your harmonica, with the blow notes
+above the hole numbers and the draw notes below. Bends and overblows sit above and below them.
+**Tap a note** to mark it, and tap it again to clear it. The **legend** on the left shows the
+same notes another way: if the face shows degrees, the legend shows pitches, and the other way
+round.
 
-## Overview of the menus
+Down the right-hand side are **five tabs**. Each of the first four opens a menu over the face. In
+a menu, the round arrows on the left move between its lists, and the round cross at the top right
+closes it. Your current choices are marked in pink.
 
-From the list of menus on the right hand side, and writing from top to bottom:
+## The five tabs
 
-1. The covariance menu - that's a complicated sounding name but don't worry. This menu allows you to select harmonica key, position and song key. As you might already know, if you change one of these then one other will change and one will stay the same. For example, if we have a C harmonica, we can be playing in first position for songs in C. If we change position to second position, we'll now be playing songs in G. Similarly, if we now change to an F harmonica but we want to still be playing a song in G, we need to change position to 3rd. The video demonstrating how this works is at https://youtu.be/uRWvHPh0NZw
+**1. Key and position.** Three lists: **Harp key**, **Position** and **Song key**. Change one and
+one of the others changes to match. For example, a C harmonica in 1st position plays songs in C.
+Change to 2nd position and it plays songs in G. Change to an F harmonica, still in G, and you are
+now in 3rd position. Whether the marked notes keep their pitches or their degrees depends on
+which one the face is showing (see Display, below). There is a video on this menu at
+https://youtu.be/uRWvHPh0NZw.
 
-2. The tuning menu - most people won't need to touch this, but if you have an alternate tuned harmonica, like country tuning, then this is where you can select that tuning. It will modify the layout you'll see in the harp visualisation in the centre of the screen (called the harp face). You can also set up whether you're harp is half-valved or not. And there is also a zoom option here which will be useful if you are looking at a long harp on a small screen.
+**2. Tuning.** Most people won't need this. Choose an alternate **Tuning**, such as country
+tuning, set **Valving** if your harmonica is half-valved, and use **Zoom** to show fewer holes
+on a small screen.
 
-3. The scales and chords menu - here you will find a list of popular scales and chords. Selecting them here will highlight that scale on the harpface, and if you manually select a scale on the harpface you will see it highlighted in this menu. There is also a menu here for selecting which of the notes to include in the quiz mode (see below).
+**3. Scales.** Pick a scale or chord to mark it on the face. If you mark one yourself by tapping
+notes, it is marked here too. **Clear all** clears the face. **Quiz questions** chooses which
+notes the quiz asks about (see Quiz mode, below).
 
-4. Pitches / degrees - you'll notice that Harp Guru gives you two perspectives on things. One in the harp face, and another in a legend up the left hand side. One of those will present pitches and the other will present degrees. The orientation you choose here can also be important when you are modifying settings in the "covariance menu" described above. When you change harp key, position or song key, either the pitches or the scale degrees highlighted have to change. The app will choose which of these to maintain based on which one is currently represented on the harp face. This will be much easier to demonstrate in a video but have a play and see if you can make sense of it.
+**4. Display** (the three gold dots). This one stays open while you choose, so you can see the
+face change behind it.
 
-5. Fragmentation - by default the harp face is fragmented at the octave points. This can make it easier to comprehend what you're looking at. Notice that as you change position the location of the fragmentation changes, because your root note location moves around the harp face. This view can hold you back from full mastery of the layout though, because it's giving you a clue about the harmonica which doesn't actually exist. So if you press this button the fragmentation will disappear and you will be challenged a bit more. This is most relevant in quiz mode (described next). There is a video on fragmentation at https://youtu.be/J6vIIqCZqfo.
+- **Notes as:** show the face in **Degrees** or **Pitches**. The legend shows the other.
+- **Octaves:** **Split** breaks the face into octaves, which makes it easier to read. **Joined**
+  takes that clue away, for more of a challenge. There is a video on this at
+  https://youtu.be/J6vIIqCZqfo.
+- **Mode:** **Explore** lets you use the face freely. **Quiz** starts the quiz.
+- **Share this setup:** see Sharing a setup, below.
 
-6. Mode selection - by default you are in "explore" mode which just means you can interact with the harp face however you want. When you press this button you will toggle in to "quiz" mode where the app will present you a scale degree (or pitch depending on which of the modes in point 3 above you have selected) and challenge you to point it out on the harp face. It's a simple but effective way of challenging your memory of the harmonica layout.
+**5. Page.** Harp Guru has two pages, each with its own setup, for example a song played in two
+positions. Tap this tab to switch between them.
 
-7. Page selection - Harp Guru gives you 3 pages of harp faces to interact with. This is useful if you are playing a song in 3 different positions for example and don't want a quick way to switch between harp face setups. I'm often only using the first page, but when I need the other 2 it's really useful.
+## Quiz mode
+
+Choose **Quiz** in the Display menu and close it. A degree or a pitch appears over the face. Tap
+every place it is on the harp, and the answer is then shown before the next question. Choose the
+notes to be asked about in the Scales menu's **Quiz questions**. **Sync with active harp** asks
+about the notes marked on the face now.
+
+## Sharing a setup
+
+**Share this setup**, in the Display menu, gives a link and a QR code for the current page's
+setup. Send the link, or let someone scan the code. When you open a link someone has sent you,
+Harp Guru asks which harp face to put the setup on. Anyone without the app can open the link in
+a browser.
