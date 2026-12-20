@@ -86,7 +86,7 @@ transpiled by the consumer's babel, with no build step.
 | `harpparts`      | Foundational concepts: pitches, degrees, pozitions, scales, tunings, valvings, apparatus | many; see its README                                         |
 | `harpstrata`     | Composes a viewable harp; since 2026-11-09 also the setup URL format and unbent degrees  | `getHarpStrata`, `getPropsForHarpStrata`, `getUnbentDegreeIds`, the `setup-url` readers and writers |
 | `harpcovariance` | The key / pozition / song-key relationship                                               | `getCovariantSet`, `getCovarianceSeries`, `CovariantMembers` |
-| `harpguru-core`  | The React Native UI                                                                      | `HarpGuru`; `harpguru-core/standalone`: `StandaloneHarpFace`, `getColors` |
+| `harpguru-core`  | The React Native UI                                                                      | `HarpGuru`; `harpguru-core/standalone`: `StandaloneHarpFace`, `getColors`, `privacyNoticeUrl` |
 
 `apps/harpguru-expo-boilerplate` is a thin Expo shell: `registerRootComponent(App)` where
 `App` renders `<HarpGuru />`. Note the existing doc explaining why `react-native-reanimated`

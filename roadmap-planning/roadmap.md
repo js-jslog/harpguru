@@ -1079,7 +1079,11 @@ only in one session's memory. Each item is its own PR in this repo unless it say
 7. **The in-app review prompt. Next, settled 2026-12-20 with the user, as a high priority.**
    Ships: an occasional, unobtrusive request for a store review, from the stores' own prompt.
    Branch `178-review-prompt`, which holds this plan; a new session builds it there. PR title
-   `Review prompt: …`, release v19.3.0 expected.
+   `Review prompt: …`, release v19.3.0 expected (the tag and `app.json`'s version; each
+   package keeps its own number, which `/cut-release` works out). Record progress, decisions
+   and merges in dated notes under this item, and facts in the findings. This session builds
+   item 7 only: 5g's Ronnie message and item 6's decision are not its work unless the user
+   asks.
 
    **When it merges.** Build it now, while v19.2.0 goes through Play's testing and review and
    Apple's; **merge only once v19.2.0 is in production** in both stores (ask the user before
@@ -1092,9 +1096,22 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    - **The stores' own prompt only**, never a panel of the app's: `requestReview` and nothing
      before it. No "Enjoying Harp Guru?" question first, and no "Rate us" button.
    - **By chance, at a good moment, not at launch**: a 1 in 50 chance each time someone has
-     just got something out of the app. Candidate moments: closing a menu after changing
-     something; answering quiz questions; opening a setup link someone sent. The session
-     proposes which, with the least surprising as its default, and the user chooses.
+     just got something out of the app. Candidate moments, and where they live in
+     `packages/harpguru-core/src/components`:
+     - closing a menu after changing something: `harp-guru-page/hooks/use-menus/use-menus.ts`
+       toggles `MenuStates` and tracks no changes, so "changed something" means comparing the
+       page's store at opening and closing. Which state counts, and whether the drawer counts
+       as a menu, are to settle. Each page has its own store; either page's menus count.
+     - answering quiz questions: `notify-of-quiz-question/hooks/use-quiz-question-cycle/`.
+       A question moves to its answer on a timeout too, or straight after a wrong cell, so
+       decide what counts (a question answered correctly, not one timed out, is the natural
+       reading). A store sheet doesn't pause the quiz, so ask only between questions, or
+       not in a quiz at all.
+     - opening a setup link someone sent: `open-incoming-setup-link/open-incoming-setup-link.tsx`,
+       after `onChoose`. That file is a learning-companion source.
+
+     The session proposes which moments and what counts at each, with the least surprising as
+     its default, and asks the user before building.
    - **Nothing stored.** The chance is a random number at the moment; no count, no flag. The
      one cost: a first-time user can be asked in their first minutes. If the user minds, a
      first-launch date kept on the phone only would fix it; it isn't against any locked
@@ -1127,12 +1144,22 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       widget imports only from `harpguru-core/standalone` (`packages/harpguru-core/standalone.ts`:
       the harp face, colours and the
       privacy link), never `HarpGuru` or its menus. Two ways: the app passes the request in,
-      as a new optional prop on `HarpGuru` (an added export, so still `MINOR:`); or
+      as a new optional prop on `HarpGuru` (added, nothing broken, so still `MINOR:`), with
+      the dependency in the app and none in `harpguru-core`; or
       `harpguru-core` takes the dependency, kept out of everything `standalone` exports, and
       checks `isAvailableAsync`. Either way the widget's build and tests must still pass
-      unchanged. Record the choice in the findings.
+      unchanged. Record the choice in the findings. Note that the root `yarn test` runs
+      nothing in `apps/harpguru-expo-boilerplate` (the app's own `test` is
+      `jest --watchAll`), so keep the logic, the chance and the moments, in `harpguru-core`,
+      where it is tested, and the app's part to the one call.
    4. **Build it**, with the chance behind a function a test can control, and tests that it
       asks about 1 time in 50 at each chosen moment, never elsewhere, and never in the widget.
+      **Seeing it on a phone:** at 1 in 50, and within the stores' limits, a test build will
+      almost never show it. iOS test builds go to TestFlight, which never shows it; Android's
+      go to Play's internal track (`test-build.yml`, `--auto-submit-with-profile internal`),
+      which can. Ask the user whether to add a switch that asks every time, set only in test
+      builds and never in production's, or to accept that the prompt is first seen in
+      production. The first is the default to propose.
    5. **Privacy.** Nothing the app's code sends changes, since the prompt is the store's. Check
       that the app's privacy policy, Play's data safety form and Apple's privacy labels need
       nothing; record the answer.
@@ -1140,6 +1167,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
       `harpguru-core`'s and the app's Unreleased headings, `MINOR:`; `/cut-release`; findings,
       dated; the learning companion's cache stamp; the user's test build on both phones
       (`docs/release-pipeline.md`, "Running a test build"; expect no prompt in TestFlight);
+      the widget's pages shouldn't change, so its CHANGELOG follows whatever `/cut-release`
+      says for a new `harpguru-core` version;
       then, once v19.2.0 is in production, the merge. Comments follow the working rule: no
       pointer to item 7 survives the PR.
 
