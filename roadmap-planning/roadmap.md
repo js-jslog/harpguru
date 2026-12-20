@@ -1113,17 +1113,24 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    never in TestFlight; Play: only in a build installed from Play, such as the internal test
    track or internal app sharing). If any is wrong, bring it to the user before building on it.
 
-   **How to begin**, on `178-review-prompt` after rebasing it on `master`:
+   **How to begin**, on `178-review-prompt`. If `master` has moved, merge it in rather than
+   rebasing, since the branch is already pushed:
    1. **Record and ask**, as item 5's stages do: record any merge since #202, and ask whether
       v19.2.0 is in production yet.
-   2. **The module.** Most likely Expo's `expo-store-review`. Check its support for Expo 58
-      (`npx expo install` picks the matching version), and that it needs no config plugin or
-      native setup beyond the dependency. A new native module means the next test build is
-      its first real check.
-   3. **Where it lives.** The moments are in `harpguru-core`, which the widget also uses, and
-      the widget must never ask. Decide between the app passing the request in and
-      `harpguru-core` taking the dependency and checking `isAvailableAsync` (false on the
-      web); prefer whichever keeps the widget's bundle free of it. Record the choice.
+   2. **The module.** Most likely Expo's `expo-store-review`. Check its support for Expo 58:
+      `npx expo install expo-store-review`, run in `apps/harpguru-expo-boilerplate` (or in
+      `packages/harpguru-core`, if step 3 puts it there), picks the matching version. Check
+      that it needs no config plugin or native setup beyond the dependency. A new native
+      module means the next test build is its first real check.
+   3. **Where it lives.** The moments are in `harpguru-core`; the widget must never ask, nor
+      carry the module. Today the app's `App.tsx` mounts `<HarpGuru />` with no props, and the
+      widget imports only from `harpguru-core/standalone` (`packages/harpguru-core/standalone.ts`:
+      the harp face, colours and the
+      privacy link), never `HarpGuru` or its menus. Two ways: the app passes the request in,
+      as a new optional prop on `HarpGuru` (an added export, so still `MINOR:`); or
+      `harpguru-core` takes the dependency, kept out of everything `standalone` exports, and
+      checks `isAvailableAsync`. Either way the widget's build and tests must still pass
+      unchanged. Record the choice in the findings.
    4. **Build it**, with the chance behind a function a test can control, and tests that it
       asks about 1 time in 50 at each chosen moment, never elsewhere, and never in the widget.
    5. **Privacy.** Nothing the app's code sends changes, since the prompt is the store's. Check
@@ -1132,7 +1139,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    6. **Check and release.** `yarn lint`, `yarn tsc`, `yarn test`; CHANGELOG entries under
       `harpguru-core`'s and the app's Unreleased headings, `MINOR:`; `/cut-release`; findings,
       dated; the learning companion's cache stamp; the user's test build on both phones
-      (expect no prompt in TestFlight); then, once v19.2.0 is in production, the merge.
+      (`docs/release-pipeline.md`, "Running a test build"; expect no prompt in TestFlight);
+      then, once v19.2.0 is in production, the merge. Comments follow the working rule: no
+      pointer to item 7 survives the PR.
 
 Smaller things to keep in view:
 
