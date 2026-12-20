@@ -13,7 +13,56 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 - Fixed: for any bug fixes.
 - Security: to invite users to upgrade in case of vulnerabilities.
 
-## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.1.0...master) - yyyy-mm-dd
+## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.2.0...master) - yyyy-mm-dd
+
+## [v14.2.0](https://github.com/js-jslog/harpguru/releases/tag/v19.2.0) - 2026-12-19
+
+### Added
+
+- MINOR: a drawer, the fourth of five tabs, with a gold icon of three dots. It
+  opens as a full-screen menu like the others, titled Display, with three pairs
+  of choices (Notes as: Degrees or Pitches; Octaves: Split or Joined; Mode:
+  Explore or Quiz) and a Share this setup button that opens the share sheet.
+  Each choice is a white button; the chosen one has a dark outline and its
+  word in bold on the half-height pink highlight. Choosing leaves the drawer
+  open, so the face can be seen changing behind it
+
+### Changed
+
+- MINOR: the harp face is restyled. Bends, valved or not, are circles 0.84
+  of a cell across; overblows and overdraws are cells at half height. Both
+  keep a full cell's touch area. Note cells have rounder corners and
+  semi-bold notes, and a chosen cell's outline is softer. The blow and draw
+  rows' container is lighter, with rounder corners, and the hole numbers on
+  it smaller and greyer. The legend's degrees are pills
+- MINOR: five tabs, each 0.18 of the screen's height, where there were seven
+  at 0.14: the three gold toggles are now the drawer's choices
+- MINOR: every menu is restyled, with the same layout. Its ground stays
+  see-through, but its text and buttons are drawn solid. A chosen item in a
+  list is bold on the half-height pink highlight, at the same size as the
+  others, and a key and pozition menu row's highlight runs from under its
+  first value to under its second, beneath column headings that stay in view
+  as the list scrolls. Headings are small, spaced capitals with a thin rule.
+  The arrows and the close cross are dark round buttons with gold glyphs.
+  Everything that can be pressed is at least 44 points on a phone 640 points
+  long, and shrinks while pressed
+- MINOR: every size in the menus is a step of the static size scale, or two
+  steps added
+- MINOR: a closed menu no longer redraws its lists when the harp face changes;
+  they catch up as it opens. A menu's tab shares the menu's animated values
+  rather than deriving its own
+
+### Removed
+
+- MINOR: Share from the scales menu, which now has two lists: scales and quiz
+  questions. Share is in the drawer
+- MINOR: the labels either side of the key and pozition menu's columns, which
+  the column headings replace
+
+### Fixed
+
+- MINOR: the hole numbers sit midway between the blow and draw cells on
+  Android, where the font's padding had dropped them onto the draw cells
 
 ## [v14.1.0](https://github.com/js-jslog/harpguru/releases/tag/v19.1.0) - 2026-12-17
 
@@ -426,7 +475,8 @@ AT THIS POINT THE TAGS ARE NOW MADE IN THE `harpguru` PROJECT AND MAY NO LONGER 
 
 ## Github release list
 
-- [unreleased](https://github.com/js-jslog/harpguru/compare/v19.1.0...HEAD)
+- [unreleased](https://github.com/js-jslog/harpguru/compare/v19.2.0...HEAD)
+- [v14.2.0](https://github.com/js-jslog/harpguru/releases/tag/v19.2.0)
 - [v14.1.0](https://github.com/js-jslog/harpguru/releases/tag/v19.1.0)
 - [v14.0.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0)
 - [v13.3.0](https://github.com/js-jslog/harpguru/releases/tag/v18.6.0)

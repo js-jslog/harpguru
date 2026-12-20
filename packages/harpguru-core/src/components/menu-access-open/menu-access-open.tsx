@@ -3,25 +3,18 @@ import { GestureDetector } from 'react-native-gesture-handler'
 import { StyleSheet } from 'react-native'
 import React from 'react'
 
+import { useLabelCounterScale } from '../menu'
 import type { MenuProps, ChildrenProps } from '../../types'
 import {
   useScaleAndCallbackOnTap,
-  useMenuAnimationValues,
   useScaledMenuLabelProtrusion,
 } from '../../hooks'
 
 export const MenuAccessOpen = ({
-  isMenuStashed,
-  isLabelHidden,
-  stashPosition,
   openCloseMenu,
   children,
-}: MenuProps & ChildrenProps): React.ReactElement => {
-  const { labelCounterScale } = useMenuAnimationValues(
-    isMenuStashed,
-    isLabelHidden,
-    stashPosition
-  )
+}: Pick<MenuProps, 'openCloseMenu'> & ChildrenProps): React.ReactElement => {
+  const labelCounterScale = useLabelCounterScale()
   const scaledLabelProtrusion = useScaledMenuLabelProtrusion()
 
   const { style } = StyleSheet.create({

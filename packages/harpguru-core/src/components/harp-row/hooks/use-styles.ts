@@ -18,7 +18,9 @@ export const useStyles = (
   interactionMatrix: HarpFaceMatrix<Interaction>
 ): HarpRowStyles => {
   const dynamicSizes = useHarpGuruStore((state) => state.dynamicSizes)
-  const { 0: borderWidth, 6: borderRadius } = dynamicSizes
+  const { 0: borderWidth } = dynamicSizes
+  const cellSize = dynamicSizes['8'] + dynamicSizes['5']
+  const borderRadius = cellSize * 0.3
 
   const styles = StyleSheet.create<HarpRowStyles>({
     row: {

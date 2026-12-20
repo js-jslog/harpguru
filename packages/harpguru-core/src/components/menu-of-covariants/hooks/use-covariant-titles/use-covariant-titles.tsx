@@ -3,7 +3,7 @@ import { getPitch, getPozition } from 'harpparts'
 
 import { OptionLabel } from '../../../option-label'
 import type { OptionLabelProps } from '../../../option-label'
-import { useHarpGuruStore } from '../../../../store'
+import { useMenuStore } from '../../../../hooks'
 
 type CovariantMenuTitles = {
   readonly useHarpKeyTitle: () => React.ReactElement<OptionLabelProps>
@@ -13,37 +13,34 @@ type CovariantMenuTitles = {
 
 export const useCovariantTitles = (): CovariantMenuTitles => {
   const useHarpKeyTitle = () => {
-    const harpKeyId = useHarpGuruStore((state) => state.harpKeyId)
+    const harpKeyId = useMenuStore((state) => state.harpKeyId)
     return (
       <OptionLabel
         title={'Harp key'}
-        isLargeTitle={true}
         value={getPitch(harpKeyId)}
-        alignItems={'center'}
+        isValueProminent={true}
       />
     )
   }
 
   const usePozitionTitle = () => {
-    const pozitionId = useHarpGuruStore((state) => state.pozitionId)
+    const pozitionId = useMenuStore((state) => state.pozitionId)
     return (
       <OptionLabel
         title={'Position'}
-        isLargeTitle={true}
         value={getPozition(pozitionId)}
-        alignItems={'center'}
+        isValueProminent={true}
       />
     )
   }
 
   const useRootPitchTitle = () => {
-    const rootPitchId = useHarpGuruStore((state) => state.rootPitchId)
+    const rootPitchId = useMenuStore((state) => state.rootPitchId)
     return (
       <OptionLabel
         title={'Song key'}
-        isLargeTitle={true}
         value={getPitch(rootPitchId)}
-        alignItems={'center'}
+        isValueProminent={true}
       />
     )
   }

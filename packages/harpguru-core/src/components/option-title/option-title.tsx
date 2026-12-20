@@ -3,7 +3,9 @@ import { View, StyleSheet } from 'react-native'
 import React from 'react'
 
 import type { WithTransition } from '../../types'
+import { getWindowDimensions } from '../../packages/get-window-dimensions'
 import { useOptionSizes } from '../../hooks'
+import { leftColumnShare } from '../../constants'
 
 export type OptionTitleProps = WithTransition & {
   readonly useTitle: () => React.ReactElement
@@ -16,6 +18,7 @@ export const OptionTitle = ({
   const title = useTitle()
 
   const styles = useOptionSizes()
+  const { longEdge } = getWindowDimensions()
   const { wrapper, gutterSpacer } = StyleSheet.create({
     wrapper: {
       ...StyleSheet.absoluteFill,
@@ -25,6 +28,7 @@ export const OptionTitle = ({
     gutterSpacer: {
       position: 'absolute',
       left: styles.smallGutter,
+      maxWidth: longEdge * leftColumnShare - styles.smallGutter,
     },
   })
   const animatedStyle = useAnimatedStyle(() => {

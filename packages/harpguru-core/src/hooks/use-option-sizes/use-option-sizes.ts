@@ -1,42 +1,48 @@
 import { useHarpGuruStore } from '../../store'
 
-type OptionStyles = {
-  largeFont: number
-  smallFont: number
-  superscriptFont: number
-  largeGutter: number
-  smallGutter: number
-  internalGutter: number
-  itemWidth: number
-  itemHeightTrim: number
-  highlightHeight: number
-  highlightOffset: number
+type OptionSizes = {
+  readonly titleFont: number
+  readonly itemFont: number
+  readonly superscriptFont: number
+  readonly headingFont: number
+  readonly keyValueFont: number
+  readonly tapSize: number
+  readonly glyphSize: number
+  readonly iconTileSize: number
+  readonly columnWidth: number
+  readonly choiceMinWidth: number
+  readonly cornerRadius: number
+  readonly itemPadding: number
+  readonly itemGap: number
+  readonly listGutter: number
+  readonly smallGutter: number
 }
 
-export const useOptionSizes = (): OptionStyles => {
-  const dynamicSizes = useHarpGuruStore((state) => state.dynamicSizes)
+// Every size is a step of the static scale, or two steps added. Added steps
+// are never neighbours: neighbouring steps add up to the next step exactly.
+// tapSize is the smallest such size that is 44 points or more on a screen
+// 640 points long, and everything that can be pressed is at least that big.
+export const useOptionSizes = (): OptionSizes => {
   const staticSizes = useHarpGuruStore((state) => state.staticSizes)
-  const { ['9']: largeFont } = staticSizes
-  const { ['8']: smallFont } = staticSizes
-  const { ['7']: superscriptFont } = staticSizes
-  const { ['11']: largeGutter } = staticSizes
-  const { ['9']: smallGutter } = dynamicSizes
-  const { ['7']: internalGutter } = staticSizes
-  const { ['10']: itemWidth } = staticSizes
-  const { ['6']: itemHeightTrim } = staticSizes
-  const { ['7']: highlightHeight } = staticSizes
-  const { ['5']: highlightOffset } = staticSizes
+  const dynamicSizes = useHarpGuruStore((state) => state.dynamicSizes)
+  const step = staticSizes
+  const tapSize = step[9] + step[5]
 
   return {
-    largeFont,
-    smallFont,
-    superscriptFont,
-    largeGutter,
-    smallGutter,
-    internalGutter,
-    itemWidth,
-    itemHeightTrim,
-    highlightHeight,
-    highlightOffset,
+    titleFont: step[8],
+    itemFont: step[7] + step[4],
+    superscriptFont: step[6] + step[4],
+    headingFont: step[7],
+    keyValueFont: step[8] + step[5],
+    tapSize,
+    glyphSize: step[8],
+    iconTileSize: step[9],
+    columnWidth: step[11] + step[5],
+    choiceMinWidth: step[10] + step[8],
+    cornerRadius: step[6],
+    itemPadding: step[6],
+    itemGap: step[3],
+    listGutter: tapSize + step[6],
+    smallGutter: dynamicSizes[9],
   }
 }

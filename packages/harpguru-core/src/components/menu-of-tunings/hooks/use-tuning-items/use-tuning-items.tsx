@@ -6,7 +6,7 @@ import { OptionItemWithDisplayMode } from '../../../option-item-with-display-mod
 import type { OptionItemWithDisplayModeProps } from '../../../option-item-with-display-mode'
 import { OptionBreak } from '../../../option-break'
 import type { DisplayModes } from '../../../../types'
-import { useHarpGuruStore } from '../../../../store'
+import { useMenuStore } from '../../../../hooks'
 
 type ItemCallback = TuningIds
 type ItemTapHandler = (arg0: DisplayModes, arg1: TuningIds) => void
@@ -18,8 +18,8 @@ type TuningItems = ReadonlyArray<
 export const useTuningItems = (
   itemTapHandler: ItemTapHandler
 ): TuningItems => {
-  const tuningId = useHarpGuruStore((state) => state.tuningId)
-  const activeDisplayMode = useHarpGuruStore(
+  const tuningId = useMenuStore((state) => state.tuningId)
+  const activeDisplayMode = useMenuStore(
     (state) => state.activeDisplayMode
   )
   const commonDiatonicTunings = getTuningIds()
@@ -73,7 +73,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -89,7 +88,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -105,7 +103,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -121,7 +118,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -137,7 +133,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -153,7 +148,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -169,7 +163,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -185,7 +178,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -201,7 +193,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -217,7 +208,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -233,7 +223,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -249,7 +238,6 @@ export const useTuningItems = (
         itemTapHandler={itemTapHandler}
         displayMode={activeDisplayMode}
         callbackParam={tuning.id}
-        twoColumns={false}
       />
     )),
   ]

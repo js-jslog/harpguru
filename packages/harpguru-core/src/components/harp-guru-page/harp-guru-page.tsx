@@ -8,11 +8,9 @@ import { ToggleBufferFlusher } from '../toggle-buffer-flusher'
 import { NotifyOfScale } from '../notify-of-scale'
 import { NotifyOfQuizQuestion } from '../notify-of-quiz-question'
 import { MenuTabNextPage } from '../menu-tab-next-page'
-import { MenuTabFragmentation } from '../menu-tab-fragmentation'
-import { MenuTabExperienceMode } from '../menu-tab-experience-mode'
-import { MenuTabDisplayMode } from '../menu-tab-display-mode'
 import { MenuOfTunings } from '../menu-of-tunings'
 import { MenuOfScales } from '../menu-of-scales'
+import { MenuOfDisplay } from '../menu-of-display'
 import { MenuOfCovariants } from '../menu-of-covariants'
 import { HarpFaces } from '../harp-faces'
 import { CallbackOnSourceGlobalProps } from '../callback-on-sourceglobalprops'
@@ -86,22 +84,19 @@ export const HarpGuruPage = ({
         stashPosition={MenuStashPosition.Third}
         openCloseMenu={() => handleManuTap(MenuStates.ScalesMenu)}
       />
-      <MenuTabDisplayMode
-        isLabelHidden={menuState !== MenuStates.NoMenu}
+      <MenuOfDisplay
+        isMenuStashed={menuState !== MenuStates.DisplayMenu}
+        isLabelHidden={
+          menuState !== MenuStates.DisplayMenu &&
+          menuState !== MenuStates.NoMenu
+        }
         stashPosition={MenuStashPosition.Fourth}
-      />
-      <MenuTabFragmentation
-        isLabelHidden={menuState !== MenuStates.NoMenu}
-        stashPosition={MenuStashPosition.Fifth}
-      />
-      <MenuTabExperienceMode
-        isLabelHidden={menuState !== MenuStates.NoMenu}
-        stashPosition={MenuStashPosition.Sixth}
+        openCloseMenu={() => handleManuTap(MenuStates.DisplayMenu)}
       />
       <MenuTabNextPage
         thisPage={thisPage}
         totalPages={2}
-        stashPosition={MenuStashPosition.Seventh}
+        stashPosition={MenuStashPosition.Fifth}
         /* eslint-disable prefer-destructuring */
         getNextPage={() => (pageOnDisplay.value = nextPageNumberMap[thisPage])}
       />

@@ -84,10 +84,10 @@ anonymous request; see item 3. **Next is item 5, the redesign, settled 2026-12-0
 with an Expo upgrade; its table records progress. **5a merged 2026-12-17 as #197, v19.0.0**,
 with no ITMS-90725 email. **5b, the review, merged 2026-12-17 as #198**. **5f's first small
 release, 5f.1, merged 2026-12-18 as #199, v19.1.0**. **5c, the design, was decided 2026-12-18**
-on `178-redesign-boards`: the findings' "The redesign's boards, stage 5c" and the canvas page
-"Redesign: to build (5d, 5e)". It merges once the user has reviewed that page. **Next is 5d,
-then 5e** (the user, 2026-12-18), aiming for just after Christmas 2026; **5f.2 is parked**. Item 5's
-"5d, how to begin" says how to start. The status tables in
+and merged 2026-12-19 as #201. **5d and 5e were built together, 2026-12-19**, on
+`178-redesign-build`, cut as v19.2.0: the findings' "The redesign built, stages 5d and 5e";
+chosen items went back to the half-height highlight after the user's first look. They
+merge after the user's test build on both phones; then 5g. **5f.2 is parked**. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -497,7 +497,8 @@ In this repo (a new `apps/` workspace — see "Where the new code goes"):
   its canonical URL. `/s/` and `/e/` are kept out of the index.
 - **A share button in the app**: it builds the `/s/` URL for the setup on screen and draws
   its QR code on the device. No network, no account, no write. *Built in step 7, opened from the
-  scales menu's third page; device-tested 2026-11-29. See "Where Phase B stands".*
+  scales menu's third page (from the Display drawer since 5d, 2026-12-19); device-tested
+  2026-11-29. See "Where Phase B stands".*
 - **Deep-link configuration** (`associatedDomains`, intent filters) and **opening a link,
   app first**: when the app is installed, a `/s/` link opens it, and the app asks where the
   setup goes — harp face 1, harp face 2, or open in the browser. A lesson of several setups
@@ -754,13 +755,17 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    and the question moves to 19.1.0: once it is in production, ask whether resource shrinking
    alone remains. No deadlined warning is open.
 
+   **2026-12-19, 5c merged as #201**, at the start of 5d and 5e. Production was not asked: the
+   session ran unsupervised (the user's choice, below). The last answer stands: 18.8.0, with
+   19.1.0 perhaps promoted on its own.
+
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
    | 5b | **Review performance and animation**: a ranked list of findings, no changes | merged as #198 |
-   | 5c | **Design** the drawer and the restyle on the design canvas, before any code | in progress on 178-redesign-boards |
-   | 5d | **The drawer and the menus**: the three gold toggles become one drawer, share moves into it, and every menu is restyled | not started |
-   | 5e | **The restyle**: circular bends, thin overblows and lighter home rows, straight into the app | not started |
+   | 5c | **Design** the drawer and the restyle on the design canvas, before any code | merged as #201 |
+   | 5d | **The drawer and the menus**: the three gold toggles become one drawer, share moves into it, and every menu is restyled | in progress on 178-redesign-build |
+   | 5e | **The restyle**: circular bends, thin overblows and lighter home rows, straight into the app | in progress on 178-redesign-build |
    | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | 5f.1 merged as #199, v19.1.0. 5f.2 (W2, A5, A9, A12) parked 2026-12-18 |
    | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
 
@@ -971,9 +976,16 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      and the menu lists' movement) beside today's versions, for the user to choose.
    - ***Done 2026-12-18, on `178-redesign-boards`:*** the boards are drawn, and every choice is
      made and recorded in the findings' "The redesign's boards, stage 5c". The canvas page
-     "Redesign: to build (5d, 5e)" holds only what is to be built. **Still to do:** the user reviews
-     that page; then the PR, `Redesign 5c: the drawer, the menus and the restyle, designed`, merges.
-   - **5d and 5e are built together, in one unsupervised session** (the user, 2026-12-18): one
+     "Redesign: to build (5d, 5e)" holds only what is to be built. The user reviewed that
+     page, and the PR, `Redesign 5c: the drawer, the menus and the restyle, designed`, merged
+     2026-12-19 as #201.
+   - ***Done 2026-12-19:*** *5d and 5e built and cut as v19.2.0; what was built, the decisions
+     made alone and the check list for the test build are in the findings' "The redesign built,
+     stages 5d and 5e". After a first look, the user decided on no chips: chosen items and the
+     drawer's chosen choices go back to the half-height highlight (2026-12-19, decided on the
+     canvas; same branch and version; reviewed against the boards and committed). Still to do: the
+     user's test build on both phones, the merge, then the widget's pages after its deploy. The next branch records the merge and sets both rows.*
+     **5d and 5e are built together, in one unsupervised session** (the user, 2026-12-18): one
      branch off `master`, `178-redesign-build`, one release (v19.2.0 expected), one PR titled
      `Redesign 5d and 5e: the drawer, the menus and the harp face`. 5d's steps first, then 5e's.
      Where the briefs below say to ask the user, the session doesn't wait: it records "not asked,
@@ -1019,7 +1031,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
         slide and scale twice) belong here. Hold 5b's budget: opening the drawer redraws no cells.
         `harp-guru-page.test.tsx` counts cell renders for opening a menu: add the drawer. It finds
         the second page's tabs with `UNSAFE_getAllByType(MenuAccessOpen).slice(7)`, which assumes
-        seven tabs a page: with five it becomes `.slice(5)`.
+        seven tabs a page: with five it becomes `.slice(5)` (done, as `TABS_PER_PAGE`).
      7. **Check and release.** Snapshots will change widely: review them, don't just update them.
         `yarn lint`, `yarn tsc`, `yarn test`. CHANGELOG entries under `harpguru-core`'s and the
         app's Unreleased headings as the work happens. It's a visible change with no API break, so
@@ -1190,7 +1202,8 @@ here for later.*
   three yellow tabs become one tab that pulls out like a drawer, and share moves into it. *Drawn and
   decided in 5c, 2026-12-18: the "yellow tabs" are the three gold toggles, and the drawer is a
   full-screen menu like the others, which are restyled with it. See the findings' "The redesign's
-  boards, stage 5c".*
+  boards, stage 5c". Built in 5d, 2026-12-19, as v19.2.0: see the findings' "The redesign
+  built, stages 5d and 5e".*
 - **Respect the phone's own text size.** The app turns it off everywhere
   (`TextWithoutOSScale`, `allowFontScaling={false}`), so turning text up on the phone does
   nothing in Harp Guru. The harp face and menus are sized to fit the screen exactly, so this

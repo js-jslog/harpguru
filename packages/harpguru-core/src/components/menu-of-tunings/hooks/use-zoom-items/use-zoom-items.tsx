@@ -6,7 +6,7 @@ import { OptionItemWithDegreeMatrix } from '../../../option-item-with-degree-mat
 import type { OptionItemWithDegreeMatrixProps } from '../../../option-item-with-degree-matrix'
 import { determineZoomId } from '../../../../utils'
 import { ZoomIds } from '../../../../types'
-import { useHarpGuruStore } from '../../../../store'
+import { useMenuStore } from '../../../../hooks'
 
 type ItemCallback = ZoomIds
 type ItemTapHandler = (arg0: HarpFaceMatrix<Degree>, arg1: ZoomIds) => void
@@ -16,8 +16,8 @@ type ValvingItems = ReadonlyArray<
 >
 
 export const useZoomItems = (itemTapHandler: ItemTapHandler): ValvingItems => {
-  const columnBounds = useHarpGuruStore((state) => state.columnBounds)
-  const activeDegreeMatrix = useHarpGuruStore(
+  const columnBounds = useMenuStore((state) => state.columnBounds)
+  const activeDegreeMatrix = useMenuStore(
     (state) => state.activeDegreeMatrix
   )
   const activeZoomId = determineZoomId(columnBounds)
@@ -32,7 +32,6 @@ export const useZoomItems = (itemTapHandler: ItemTapHandler): ValvingItems => {
       // degree matrices, it could just be a layout fact..
       degreeMatrix={activeDegreeMatrix.harpface1}
       callbackParam={id}
-      twoColumns={false}
     />
   ))
   return items

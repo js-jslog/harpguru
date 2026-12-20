@@ -1,6 +1,6 @@
 {
   "name": "harpguru-widget",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "The public harp face: harpguru.com's setup links, embeds and tuning pages",
   "main": "index.ts",
   "scripts": {

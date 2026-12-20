@@ -7,7 +7,7 @@ import { getCovarianceSeries, CovariantMembers } from 'harpcovariance'
 import { OptionItemWithDisplayMode } from '../../../option-item-with-display-mode'
 import type { OptionItemWithDisplayModeProps } from '../../../option-item-with-display-mode'
 import type { DisplayModes } from '../../../../types'
-import { useHarpGuruStore } from '../../../../store'
+import { useMenuStore } from '../../../../hooks'
 
 type ItemCallback = Pick<HarpStrataProps, 'harpKeyId' | 'pozitionId'>
 type ItemTapHandler = (arg0: DisplayModes, arg1: ItemCallback) => void
@@ -26,10 +26,9 @@ type CovariantItems = {
 
 export const useCovariantItems = (): CovariantItems => {
   const useHarpKeyItems = (itemTapHandler: ItemTapHandler) => {
-    const harpKeyId = useHarpGuruStore((state) => state.harpKeyId)
-    const pozitionId = useHarpGuruStore((state) => state.pozitionId)
-    const rootPitchId = useHarpGuruStore((state) => state.rootPitchId)
-    const activeDisplayMode = useHarpGuruStore(
+    const harpKeyId = useMenuStore((state) => state.harpKeyId)
+    const pozitionId = useMenuStore((state) => state.pozitionId)
+    const activeDisplayMode = useMenuStore(
       (state) => state.activeDisplayMode
     )
     const harpKeyPrimer: CovariancePrimer = {
@@ -40,10 +39,11 @@ export const useCovariantItems = (): CovariantItems => {
     }
     const harpKeySeries = getCovarianceSeries(harpKeyPrimer)
     const harpKeyItems = harpKeySeries
-      .map((item, index) => [
+      .map((item, index) => (
         <OptionItemWithDisplayMode
-          key={`${index}-0`}
+          key={`${index}`}
           value={getPozition(item.pozitionId)}
+          secondValue={getPitch(item.rootPitchId)}
           isSelected={item.pozitionId === pozitionId}
           itemTapHandler={itemTapHandler}
           displayMode={activeDisplayMode}
@@ -51,30 +51,15 @@ export const useCovariantItems = (): CovariantItems => {
             harpKeyId: item.harpKeyId,
             pozitionId: item.pozitionId,
           }}
-          twoColumns={true}
-        />,
-        <OptionItemWithDisplayMode
-          key={`${index}-1`}
-          value={getPitch(item.rootPitchId)}
-          isSelected={item.rootPitchId === rootPitchId}
-          itemTapHandler={itemTapHandler}
-          displayMode={activeDisplayMode}
-          callbackParam={{
-            harpKeyId: item.harpKeyId,
-            pozitionId: item.pozitionId,
-          }}
-          twoColumns={true}
-        />,
-      ])
-      .flat()
+        />
+      ))
     return harpKeyItems
   }
 
   const usePozitionItems = (itemTapHandler: ItemTapHandler) => {
-    const harpKeyId = useHarpGuruStore((state) => state.harpKeyId)
-    const pozitionId = useHarpGuruStore((state) => state.pozitionId)
-    const rootPitchId = useHarpGuruStore((state) => state.rootPitchId)
-    const activeDisplayMode = useHarpGuruStore(
+    const pozitionId = useMenuStore((state) => state.pozitionId)
+    const rootPitchId = useMenuStore((state) => state.rootPitchId)
+    const activeDisplayMode = useMenuStore(
       (state) => state.activeDisplayMode
     )
     const pozitionPrimer: CovariancePrimer = {
@@ -85,10 +70,11 @@ export const useCovariantItems = (): CovariantItems => {
     }
     const pozitionSeries = getCovarianceSeries(pozitionPrimer)
     const pozitionItems = pozitionSeries
-      .map((item, index) => [
+      .map((item, index) => (
         <OptionItemWithDisplayMode
-          key={`${index}-0`}
+          key={`${index}`}
           value={getPitch(item.rootPitchId)}
+          secondValue={getPitch(item.harpKeyId)}
           isSelected={item.rootPitchId === rootPitchId}
           itemTapHandler={itemTapHandler}
           displayMode={activeDisplayMode}
@@ -96,30 +82,15 @@ export const useCovariantItems = (): CovariantItems => {
             harpKeyId: item.harpKeyId,
             pozitionId: item.pozitionId,
           }}
-          twoColumns={true}
-        />,
-        <OptionItemWithDisplayMode
-          key={`${index}-1`}
-          value={getPitch(item.harpKeyId)}
-          isSelected={item.harpKeyId === harpKeyId}
-          itemTapHandler={itemTapHandler}
-          displayMode={activeDisplayMode}
-          callbackParam={{
-            harpKeyId: item.harpKeyId,
-            pozitionId: item.pozitionId,
-          }}
-          twoColumns={true}
-        />,
-      ])
-      .flat()
+        />
+      ))
     return pozitionItems
   }
 
   const useRootPitchItems = (itemTapHandler: ItemTapHandler) => {
-    const harpKeyId = useHarpGuruStore((state) => state.harpKeyId)
-    const pozitionId = useHarpGuruStore((state) => state.pozitionId)
-    const rootPitchId = useHarpGuruStore((state) => state.rootPitchId)
-    const activeDisplayMode = useHarpGuruStore(
+    const harpKeyId = useMenuStore((state) => state.harpKeyId)
+    const rootPitchId = useMenuStore((state) => state.rootPitchId)
+    const activeDisplayMode = useMenuStore(
       (state) => state.activeDisplayMode
     )
     const rootPitchPrimer: CovariancePrimer = {
@@ -130,10 +101,11 @@ export const useCovariantItems = (): CovariantItems => {
     }
     const rootPitchSeries = getCovarianceSeries(rootPitchPrimer)
     const rootPitchItems = rootPitchSeries
-      .map((item, index) => [
+      .map((item, index) => (
         <OptionItemWithDisplayMode
-          key={`${index}-0`}
+          key={`${index}`}
           value={getPitch(item.harpKeyId)}
+          secondValue={getPozition(item.pozitionId)}
           isSelected={item.harpKeyId === harpKeyId}
           itemTapHandler={itemTapHandler}
           displayMode={activeDisplayMode}
@@ -141,22 +113,8 @@ export const useCovariantItems = (): CovariantItems => {
             harpKeyId: item.harpKeyId,
             pozitionId: item.pozitionId,
           }}
-          twoColumns={true}
-        />,
-        <OptionItemWithDisplayMode
-          key={`${index}-1`}
-          value={getPozition(item.pozitionId)}
-          isSelected={item.pozitionId === pozitionId}
-          itemTapHandler={itemTapHandler}
-          displayMode={activeDisplayMode}
-          callbackParam={{
-            harpKeyId: item.harpKeyId,
-            pozitionId: item.pozitionId,
-          }}
-          twoColumns={true}
-        />,
-      ])
-      .flat()
+        />
+      ))
     return rootPitchItems
   }
 

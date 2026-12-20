@@ -80,6 +80,7 @@ export enum MenuStates {
   LayoutMenu,
   CovariantMenu,
   ScalesMenu,
+  DisplayMenu,
   NoMenu,
 }
 
@@ -89,8 +90,6 @@ export enum MenuStashPosition {
   Third,
   Fourth,
   Fifth,
-  Sixth,
-  Seventh,
 }
 
 export enum CellStates {

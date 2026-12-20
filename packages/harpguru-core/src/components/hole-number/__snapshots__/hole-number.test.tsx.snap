@@ -5,9 +5,9 @@ exports[`A snapshot of HoleNumber 1`] = `
   style={
     {
       "alignItems": "center",
-      "height": 22.034250207026385,
+      "height": 19.252172794051937,
       "justifyContent": "center",
-      "top": -11.017125103513193,
+      "top": -9.626086397025968,
       "width": 57.6864220478633,
     }
   }
@@ -16,8 +16,10 @@ exports[`A snapshot of HoleNumber 1`] = `
     allowFontScaling={false}
     style={
       {
-        "color": "#555",
-        "fontSize": 22.034250207026385,
+        "color": "#666",
+        "fontSize": 19.252172794051937,
+        "includeFontPadding": false,
+        "textAlignVertical": "center",
       }
     }
   >

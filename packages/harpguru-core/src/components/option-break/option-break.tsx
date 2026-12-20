@@ -1,8 +1,8 @@
-import { StyleSheet, View, Text } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import React from 'react'
 
+import { TextWithoutOSScale } from '../text-without-os-scale'
 import { getColors } from '../../utils'
-import { useHarpGuruStore } from '../../store'
 import { useOptionSizes } from '../../hooks'
 
 type OptionBreakProps = {
@@ -10,46 +10,41 @@ type OptionBreakProps = {
   readonly isTopPadded?: boolean
 }
 
+// A quiet heading over part of a list, with a thin rule after it
 export const OptionBreak = ({
-  title: titleText,
-  isTopPadded,
+  title,
+  isTopPadded = true,
 }: OptionBreakProps): React.ReactElement => {
-  const staticSizes = useHarpGuruStore((state) => state.staticSizes)
-  const {
-    ['5']: breakHeight,
-    ['8']: titleSize,
-    ['10']: breakWidth,
-  } = staticSizes
-  const optionSizes = useOptionSizes()
-  const marginSize = optionSizes.itemWidth / 4 - breakHeight / 2
-
+  const { headingFont, itemGap, itemPadding } = useOptionSizes()
   const colors = getColors()
 
-  const { breakBar, breakWrapper, titleStyle } = StyleSheet.create({
-    breakWrapper: {
-      paddingTop: isTopPadded ? titleSize : 0,
+  const { wrapper, titleStyle, rule } = StyleSheet.create({
+    wrapper: {
       flexDirection: 'row',
+      alignItems: 'center',
+      gap: itemPadding,
+      marginTop: isTopPadded ? itemPadding : 0,
+      marginBottom: itemGap,
     },
     titleStyle: {
-      fontSize: titleSize,
+      fontSize: headingFont,
       fontWeight: 'bold',
-      fontStyle: 'italic',
+      letterSpacing: headingFont * 0.06,
+      textTransform: 'uppercase',
       color: colors.inertOutline,
-      alignSelf: 'center',
-      paddingRight: titleSize,
     },
-    breakBar: {
-      marginTop: marginSize,
-      marginBottom: marginSize,
-      height: breakHeight,
-      width: breakWidth,
-      backgroundColor: colors.inertOutline,
+    rule: {
+      flex: 1,
+      height: 1,
+      backgroundColor: colors.menuRule,
     },
   })
   return (
-    <View style={breakWrapper}>
-      <Text style={titleStyle}>{titleText}</Text>
-      <View style={breakBar} />
+    <View style={wrapper}>
+      {title !== undefined && (
+        <TextWithoutOSScale style={titleStyle}>{title}</TextWithoutOSScale>
+      )}
+      <View style={rule} />
     </View>
   )
 }

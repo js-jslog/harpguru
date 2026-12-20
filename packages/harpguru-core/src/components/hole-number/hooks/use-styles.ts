@@ -14,7 +14,10 @@ const { holeNumbersColor } = getColors()
 export const useStyles = (): HoleNumberStyles => {
   const dynamicSizes = useHarpGuruStore((state) => state.dynamicSizes)
   const isUpright = useHarpGuruStore((state) => state.isUpright)
-  const { 6: fontSize, 8: width } = dynamicSizes
+  const { 8: width } = dynamicSizes
+  const cellSize = dynamicSizes['8'] + dynamicSizes['5']
+  // Small, as the numbers should be quiet, but never too small to read
+  const fontSize = Math.max(10, cellSize * 0.27)
 
   const styles = StyleSheet.create<HoleNumberStyles>({
     cell: {
@@ -27,6 +30,11 @@ export const useStyles = (): HoleNumberStyles => {
     text: {
       fontSize,
       color: holeNumbersColor,
+      // The numbers fill the gap between the blow and draw cells, so they must
+      // be centred on their digits. Android's font padding is deeper above the
+      // text than below it, and would drop them onto the draw cell.
+      includeFontPadding: false,
+      textAlignVertical: 'center',
       // Turned back against the harp face's quarter turn
       ...(isUpright ? { transform: [{ rotate: '-90deg' }] } : {}),
     },

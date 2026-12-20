@@ -6,7 +6,7 @@ import { MemoHarpCellInaccessible } from '../harp-cell-inaccessible'
 import { MemoHarpCellAccessible } from '../harp-cell-accessible'
 import { useHarpGuruStore } from '../../store'
 
-import { getBaseHarpCellStyles } from './utils'
+import { getBaseHarpCellStyles, getCellShape } from './utils'
 import { usePositionAnalysis, useTapRerenderLogic } from './hooks'
 
 import type { YXCoord } from './types'
@@ -20,10 +20,8 @@ export const HarpCell = ({
   yxCoord,
   harpfaceIndex,
 }: HarpCellProps): React.ReactElement => {
-  const { thisDegreeId, thisPitchId, thisIsActive } = usePositionAnalysis(
-    yxCoord,
-    harpfaceIndex
-  )
+  const { thisDegreeId, thisPitchId, thisInteractionId, thisIsActive } =
+    usePositionAnalysis(yxCoord, harpfaceIndex)
   const baseHarpCellStyles = getBaseHarpCellStyles()
   const activeDisplayMode = useHarpGuruStore((state) => state.activeDisplayMode)
   const activeExperienceMode = useHarpGuruStore((state) => state.activeExperienceMode)
@@ -36,12 +34,17 @@ export const HarpCell = ({
   }))
   const isInteractive = useHarpGuruStore((state) => state.isCellInteractive)
 
-  if (thisDegreeId === undefined || thisPitchId === undefined)
+  if (
+    thisDegreeId === undefined ||
+    thisPitchId === undefined ||
+    thisInteractionId === undefined
+  )
     return <MemoHarpCellInaccessible baseStyles={baseHarpCellStyles} />
 
   const harpCellAccessibleProps = {
     degreeId: thisDegreeId,
     pitchId: thisPitchId,
+    shape: getCellShape(thisInteractionId),
     displayMode: activeDisplayMode,
     activeExperienceMode: activeExperienceMode,
     cellState,

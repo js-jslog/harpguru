@@ -10,7 +10,7 @@ import {
 import { OptionItem } from '../../../option-item'
 import type { OptionItemProps } from '../../../option-item'
 import { OptionBreak } from '../../../option-break'
-import { useHarpGuruStore } from '../../../../store'
+import { useMenuStore } from '../../../../hooks'
 
 type ItemCallback = ReadonlyArray<DegreeIds>
 type ItemTapHandler = (arg0: ReadonlyArray<DegreeIds>) => void
@@ -20,7 +20,7 @@ type ScaleItems = ReadonlyArray<
 >
 
 export const useScaleItems = (itemTapHandler: ItemTapHandler): ScaleItems => {
-  const activeDegreeIds = useHarpGuruStore((state) => state.activeDegreeIds)
+  const activeDegreeIds = useMenuStore((state) => state.activeDegreeIds)
   const { label: activeScaleId } = getScaleByDegreeIds(activeDegreeIds) || {
     id: '',
   }
@@ -38,7 +38,6 @@ export const useScaleItems = (itemTapHandler: ItemTapHandler): ScaleItems => {
       isSelected={false}
       itemTapHandler={itemTapHandler}
       callbackParam={[]}
-      twoColumns={false}
     />,
     <OptionBreak
       title={'Scales'}
@@ -52,7 +51,6 @@ export const useScaleItems = (itemTapHandler: ItemTapHandler): ScaleItems => {
         isSelected={item.label === activeScaleId}
         itemTapHandler={itemTapHandler}
         callbackParam={item.degrees}
-        twoColumns={false}
       />
     )),
     <OptionBreak
@@ -67,7 +65,6 @@ export const useScaleItems = (itemTapHandler: ItemTapHandler): ScaleItems => {
         isSelected={item.label === activeScaleId}
         itemTapHandler={itemTapHandler}
         callbackParam={item.degrees}
-        twoColumns={false}
       />
     )),
   ]

@@ -86,7 +86,7 @@ const ActivityCell = ({
     (state) => state.activeExperienceMode
   )
   const dynamicSizes = useHarpGuruStore((state) => state.dynamicSizes)
-  const { 1: borderWidth, 4: borderRadius, legendWidth } = dynamicSizes
+  const { 1: borderWidth, legendWidth } = dynamicSizes
 
   const styles = StyleSheet.create({
     // Each degree is a bordered shape with its own frame, so an unselected
@@ -103,7 +103,8 @@ const ActivityCell = ({
       alignItems: 'center',
       overflow: 'hidden',
       borderWidth,
-      borderRadius,
+      // A pill, whatever the degree's size
+      borderRadius: legendWidth,
       borderColor: isActive ? activeOutline : inertOutline,
     },
     cellColor: {

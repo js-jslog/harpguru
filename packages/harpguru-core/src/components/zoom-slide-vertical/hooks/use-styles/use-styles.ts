@@ -19,7 +19,7 @@ export const useStyles = (
 ): Styles => {
   const dynamicSizes = useHarpGuruStore((state) => state.dynamicSizes)
   const { legendWidth, zoomSlideWidth } = dynamicSizes
-  const { homeRowsColor } = getColors()
+  const { zoomSlideColor } = getColors()
   const { slideLength } = getSlideFacts(trackBounds, columnCount)
   const styles = StyleSheet.create({
     track: {
@@ -31,7 +31,7 @@ export const useStyles = (
       ...StyleSheet.absoluteFill,
       width: zoomSlideWidth,
       height: slideLength,
-      backgroundColor: homeRowsColor,
+      backgroundColor: zoomSlideColor,
     },
     pointerLayer: {
       ...StyleSheet.absoluteFill,

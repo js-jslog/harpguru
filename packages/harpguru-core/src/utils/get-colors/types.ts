@@ -18,10 +18,17 @@ export type ColorSheme = {
   readonly degreeColors: DegreeColors
   readonly pageColor: string
   readonly homeRowsColor: string
+  readonly zoomSlideColor: string
   readonly inertOutline: string
   readonly activeOutline: string
   readonly holeNumbersColor: string
   readonly harpguruPink: string
   readonly harpguruGold: string
   readonly harpguruDarkGold: string
+  readonly menuText: string
+  readonly menuStrongText: string
+  readonly menuRule: string
+  readonly menuChoice: string
+  readonly menuChoiceOutline: string
+  readonly tabIcon: string
 }

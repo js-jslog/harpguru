@@ -40,18 +40,36 @@ const degreeColors = {
 
 const pageColor = '#fefefe' as const
 const homeRowsColor = '#eee' as const
+const zoomSlideColor = homeRowsColor
 const inertOutline = '#ddd' as const
 const activeOutline = '#ddd' as const
 const holeNumbersColor = '#495057' as const
+// The menus' text and lines: plain text, then chosen text and a chosen
+// choice's outline, the rules under headings, and an unchosen choice and its
+// outline
+const menuText = '#444' as const
+const menuStrongText = '#222' as const
+const menuRule = '#ddd' as const
+const menuChoice = '#fff' as const
+const menuChoiceOutline = '#aaa' as const
+// The menus' own tabs' icons, light on the tabs' dark grey
+const tabIcon = '#ddd' as const
 
 export const colors: ColorSheme = {
   pageColor,
   degreeColors,
   homeRowsColor,
+  zoomSlideColor,
   inertOutline,
   activeOutline,
   holeNumbersColor,
   harpguruPink,
   harpguruGold,
   harpguruDarkGold,
+  menuText,
+  menuStrongText,
+  menuRule,
+  menuChoice,
+  menuChoiceOutline,
+  tabIcon,
 } as const

@@ -5,9 +5,9 @@ import { useHarpGuruStore } from '../../../../store'
 
 export const getBaseHarpCellStyles = (): ViewStyle => {
   const dynamicSizes = useHarpGuruStore((state) => state.dynamicSizes)
-  const { 6: borderRadius } = dynamicSizes
   const width = dynamicSizes['8'] + dynamicSizes['5']
   const height = dynamicSizes['8'] + dynamicSizes['5']
+  const borderRadius = width * 0.26
   const styles = StyleSheet.create({
     cell: {
       flexDirection: 'row',
