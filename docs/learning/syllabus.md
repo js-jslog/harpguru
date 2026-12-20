@@ -137,9 +137,10 @@ a proposal, to be argued with.
   canonical rewrite; what choosing a harp face does to it, and why it switches to Explore;
   why the picker lists any number of harp faces; that a URL typed into a browser's address bar
   never opens the app, and how the device test therefore opened its links; what a hand-typed
-  `/s?…` does on each platform, and why both are safe; how the share sheet, opened from the scales menu's third page,
-  builds its link and QR code with no network, and why the QR code is drawn as runs rather than modules; what the
-  device test checked, and what is still open about a copied `/s/web` address.
+  `/s?…` does on each platform, and why both are safe; how the share sheet, opened by Share
+  this setup in the Display drawer, builds its link and QR code with no network, and why the
+  QR code is drawn as runs rather than modules; what the device test checked, and what is
+  still open about a copied `/s/web` address.
 - **Sources:** `apps/harpguru-expo-boilerplate/app.json`;
   `packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.ts`;
   `packages/harpguru-core/src/hooks/use-incoming-setup-link/use-incoming-setup-link.test.tsx`;
@@ -280,10 +281,7 @@ When any of it is built, the topics it touches change, as noted.
   extend topic 6, since its check reads the bundle's code as well as its native libraries.
 - The creator tag: a reserved URL key so a partner's links can be counted. It would change
   topic 1, since the pages and the app may then keep a key they drop today.
-- The app's menus: the three yellow tabs gathered into one drawer, with share moving into it
-  from the scales menu's third page, which topic 3 describes. Respecting the phone's own text
-  size, app-wide. A review of the animations and of efficiency.
-- Restyle: the harp face's new look, tried in the widget first.
+- Respecting the phone's own text size, app-wide, which the redesign left out.
 - Paste or scan of a link inside the app, and whether it should accept `/s/web`.
 - A fix for a copied `/s/web` address, which opens in the browser for everyone.
 - Everything in phases C to F, including Phase C's custom tunings, which the URL format leaves

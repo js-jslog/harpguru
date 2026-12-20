@@ -24,8 +24,8 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   of choices (Notes as: Degrees or Pitches; Octaves: Split or Joined; Mode:
   Explore or Quiz) and a Share this setup button that opens the share sheet.
   Each choice is a white button; the chosen one has a dark outline and its
-  word in bold on the half-height pink highlight.
-  Choosing leaves the drawer open, so the face can be seen changing behind it
+  word in bold on the half-height pink highlight. Choosing leaves the drawer
+  open, so the face can be seen changing behind it
 
 ### Changed
 
@@ -43,8 +43,9 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   others, and a key and pozition menu row's highlight runs from under its
   first value to under its second, beneath column headings that stay in view
   as the list scrolls. Headings are small, spaced capitals with a thin rule.
-  The arrows and the close cross are dark round buttons with gold glyphs. Everything that can be pressed is at least 46 points on a phone 640
-  points long, and shrinks while pressed
+  The arrows and the close cross are dark round buttons with gold glyphs.
+  Everything that can be pressed is at least 44 points on a phone 640 points
+  long, and shrinks while pressed
 - MINOR: every size in the menus is a step of the static size scale, or two
   steps added
 - MINOR: a closed menu no longer redraws its lists when the harp face changes;

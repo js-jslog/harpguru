@@ -23,6 +23,11 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
   which also holds Share, leaving five tabs; every menu is restyled; and the
   harp face is restyled, with round bends and thin overblows
 
+### Fixed
+
+- MINOR: harpguru-core's fix for the hole numbers on Android, which sat on the
+  draw cells and now sit midway between the blow and draw cells
+
 ## [v12.0.0](https://github.com/js-jslog/harpguru/releases/tag/v19.0.0) - 2026-12-09
 
 ### Changed

@@ -497,7 +497,8 @@ In this repo (a new `apps/` workspace — see "Where the new code goes"):
   its canonical URL. `/s/` and `/e/` are kept out of the index.
 - **A share button in the app**: it builds the `/s/` URL for the setup on screen and draws
   its QR code on the device. No network, no account, no write. *Built in step 7, opened from the
-  scales menu's third page; device-tested 2026-11-29. See "Where Phase B stands".*
+  scales menu's third page (from the Display drawer since 5d, 2026-12-19); device-tested
+  2026-11-29. See "Where Phase B stands".*
 - **Deep-link configuration** (`associatedDomains`, intent filters) and **opening a link,
   app first**: when the app is installed, a `/s/` link opens it, and the app asks where the
   setup goes — harp face 1, harp face 2, or open in the browser. A lesson of several setups
@@ -975,8 +976,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      and the menu lists' movement) beside today's versions, for the user to choose.
    - ***Done 2026-12-18, on `178-redesign-boards`:*** the boards are drawn, and every choice is
      made and recorded in the findings' "The redesign's boards, stage 5c". The canvas page
-     "Redesign: to build (5d, 5e)" holds only what is to be built. **Still to do:** the user reviews
-     that page; then the PR, `Redesign 5c: the drawer, the menus and the restyle, designed`, merges.
+     "Redesign: to build (5d, 5e)" holds only what is to be built. The user reviewed that
+     page, and the PR, `Redesign 5c: the drawer, the menus and the restyle, designed`, merged
+     2026-12-19 as #201.
    - ***Done 2026-12-19:*** *5d and 5e built and cut as v19.2.0; what was built, the decisions
      made alone and the check list for the test build are in the findings' "The redesign built,
      stages 5d and 5e". After a first look, the user decided on no chips: chosen items and the
@@ -1029,7 +1031,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
         slide and scale twice) belong here. Hold 5b's budget: opening the drawer redraws no cells.
         `harp-guru-page.test.tsx` counts cell renders for opening a menu: add the drawer. It finds
         the second page's tabs with `UNSAFE_getAllByType(MenuAccessOpen).slice(7)`, which assumes
-        seven tabs a page: with five it becomes `.slice(5)`.
+        seven tabs a page: with five it becomes `.slice(5)` (done, as `TABS_PER_PAGE`).
      7. **Check and release.** Snapshots will change widely: review them, don't just update them.
         `yarn lint`, `yarn tsc`, `yarn test`. CHANGELOG entries under `harpguru-core`'s and the
         app's Unreleased headings as the work happens. It's a visible change with no API break, so
@@ -1200,7 +1202,8 @@ here for later.*
   three yellow tabs become one tab that pulls out like a drawer, and share moves into it. *Drawn and
   decided in 5c, 2026-12-18: the "yellow tabs" are the three gold toggles, and the drawer is a
   full-screen menu like the others, which are restyled with it. See the findings' "The redesign's
-  boards, stage 5c".*
+  boards, stage 5c". Built in 5d, 2026-12-19, as v19.2.0: see the findings' "The redesign
+  built, stages 5d and 5e".*
 - **Respect the phone's own text size.** The app turns it off everywhere
   (`TextWithoutOSScale`, `allowFontScaling={false}`), so turning text up on the phone does
   nothing in Harp Guru. The harp face and menus are sized to fit the screen exactly, so this
