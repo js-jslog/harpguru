@@ -87,7 +87,9 @@ release, 5f.1, merged 2026-12-18 as #199, v19.1.0**. **5c, the design, was decid
 and merged 2026-12-19 as #201. **5d and 5e were built together, 2026-12-19**, on
 `178-redesign-build`, cut as v19.2.0: the findings' "The redesign built, stages 5d and 5e";
 chosen items went back to the half-height highlight after the user's first look. They
-merge after the user's test build on both phones; then 5g. **5f.2 is parked**. The status tables in
+merged 2026-12-20 as #202; then 5g. **5f.2 is parked**. **Next is item 7, the review
+prompt, settled 2026-12-20**: built on `178-review-prompt` while v19.2.0 goes through the
+stores' reviews, and merged only once v19.2.0 is in production. The status tables in
 `harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
 are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
@@ -759,13 +761,17 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    session ran unsupervised (the user's choice, below). The last answer stands: 18.8.0, with
    19.1.0 perhaps promoted on its own.
 
+   **2026-12-20, 5d and 5e merged as #202**, v19.2.0, after the user's test build; its release
+   build was running (the user). Production was not asked: the session only planned item 7.
+   The user hopes to promote v19.2.0 before Christmas 2026.
+
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
    | 5b | **Review performance and animation**: a ranked list of findings, no changes | merged as #198 |
    | 5c | **Design** the drawer and the restyle on the design canvas, before any code | merged as #201 |
-   | 5d | **The drawer and the menus**: the three gold toggles become one drawer, share moves into it, and every menu is restyled | in progress on 178-redesign-build |
-   | 5e | **The restyle**: circular bends, thin overblows and lighter home rows, straight into the app | in progress on 178-redesign-build |
+   | 5d | **The drawer and the menus**: the three gold toggles become one drawer, share moves into it, and every menu is restyled | merged with 5e as #202, v19.2.0 |
+   | 5e | **The restyle**: circular bends, thin overblows and lighter home rows, straight into the app | merged with 5d as #202, v19.2.0 |
    | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | 5f.1 merged as #199, v19.1.0. 5f.2 (W2, A5, A9, A12) parked 2026-12-18 |
    | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | not started |
 
@@ -983,8 +989,9 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      made alone and the check list for the test build are in the findings' "The redesign built,
      stages 5d and 5e". After a first look, the user decided on no chips: chosen items and the
      drawer's chosen choices go back to the half-height highlight (2026-12-19, decided on the
-     canvas; same branch and version; reviewed against the boards and committed). Still to do: the
-     user's test build on both phones, the merge, then the widget's pages after its deploy. The next branch records the merge and sets both rows.*
+     canvas; same branch and version; reviewed against the boards and committed). Merged
+     2026-12-20 as #202, recorded on `178-review-prompt`. Still to do: the widget's `/t/`, `/s/`
+     and `/e/` pages at phone and sidebar sizes, after its deploy.*
      **5d and 5e are built together, in one unsupervised session** (the user, 2026-12-18): one
      branch off `master`, `178-redesign-build`, one release (v19.2.0 expected), one PR titled
      `Redesign 5d and 5e: the drawer, the menus and the harp face`. 5d's steps first, then 5e's.
@@ -1061,11 +1068,71 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      can draft the message to Ronnie, along "Partner strategy"'s lines; the user sends it.
      Then ask the user to decide item 6, and with it whether the app may ever send an
      anonymous request (item 3).
+     Item 7, the review prompt, merges only after the promotion; the message to Ronnie may go
+     on either side of it.
 6. **Phase D's first half, then Phase C.** *Proposed 2026-11-29, not yet decided*: split
    Phase D (below), do its log-counting half before Phase C, so the monthly report exists
    when the numbers do, and the app telemetry later. Decide it with whether the app may ever
    send an anonymous request, which unparks item 3. Until the owner decides, ask which comes
    next rather than assuming either.
+
+7. **The in-app review prompt. Next, settled 2026-12-20 with the user, as a high priority.**
+   Ships: an occasional, unobtrusive request for a store review, from the stores' own prompt.
+   Branch `178-review-prompt`, which holds this plan; a new session builds it there. PR title
+   `Review prompt: …`, release v19.3.0 expected.
+
+   **When it merges.** Build it now, while v19.2.0 goes through Play's testing and review and
+   Apple's; **merge only once v19.2.0 is in production** in both stores (ask the user before
+   merging). Merged earlier, v19.3.0 would replace v19.2.0 on Play's beta track, and whether
+   a replaced release can still be promoted is not checked (item 5's notes, 2026-12-10), which
+   could cost the redesign its pre-Christmas promotion. It changes nothing on screen, so
+   item 5's production hold doesn't apply: promote it whenever the user is happy.
+
+   **Decided with the user, 2026-12-20:**
+   - **The stores' own prompt only**, never a panel of the app's: `requestReview` and nothing
+     before it. No "Enjoying Harp Guru?" question first, and no "Rate us" button.
+   - **By chance, at a good moment, not at launch**: a 1 in 50 chance each time someone has
+     just got something out of the app. Candidate moments: closing a menu after changing
+     something; answering quiz questions; opening a setup link someone sent. The session
+     proposes which, with the least surprising as its default, and the user chooses.
+   - **Nothing stored.** The chance is a random number at the moment; no count, no flag. The
+     one cost: a first-time user can be asked in their first minutes. If the user minds, a
+     first-launch date kept on the phone only would fix it; it isn't against any locked
+     decision (the widget's "no saved state" is the widget's), but ask before adding it.
+   - **No "already reviewed" check, and no network check.** Neither store tells an app whether
+     its user has reviewed, or whether the prompt showed, so neither can be built. The
+     stores' own limits are what stop it bothering people; the chance saves their quota for
+     good moments.
+
+   **Not checked: the platform facts behind those decisions**, which came from memory in
+   planning. Verify each in Apple's and Google's documentation, and record it, dated, in the
+   findings: Apple's App Review Guideline 5.6.1 (the provided API only); Apple showing the
+   prompt at most three times in 365 days; Play's quota, and its API returning nothing about
+   whether the prompt showed; Google's advice against a question first or a button; what
+   each does offline; and how each can be tested (Apple: always shown in development builds,
+   never in TestFlight; Play: only in a build installed from Play, such as the internal test
+   track or internal app sharing). If any is wrong, bring it to the user before building on it.
+
+   **How to begin**, on `178-review-prompt` after rebasing it on `master`:
+   1. **Record and ask**, as item 5's stages do: record any merge since #202, and ask whether
+      v19.2.0 is in production yet.
+   2. **The module.** Most likely Expo's `expo-store-review`. Check its support for Expo 58
+      (`npx expo install` picks the matching version), and that it needs no config plugin or
+      native setup beyond the dependency. A new native module means the next test build is
+      its first real check.
+   3. **Where it lives.** The moments are in `harpguru-core`, which the widget also uses, and
+      the widget must never ask. Decide between the app passing the request in and
+      `harpguru-core` taking the dependency and checking `isAvailableAsync` (false on the
+      web); prefer whichever keeps the widget's bundle free of it. Record the choice.
+   4. **Build it**, with the chance behind a function a test can control, and tests that it
+      asks about 1 time in 50 at each chosen moment, never elsewhere, and never in the widget.
+   5. **Privacy.** Nothing the app's code sends changes, since the prompt is the store's. Check
+      that the app's privacy policy, Play's data safety form and Apple's privacy labels need
+      nothing; record the answer.
+   6. **Check and release.** `yarn lint`, `yarn tsc`, `yarn test`; CHANGELOG entries under
+      `harpguru-core`'s and the app's Unreleased headings, `MINOR:`; `/cut-release`; findings,
+      dated; the learning companion's cache stamp; the user's test build on both phones
+      (expect no prompt in TestFlight); then, once v19.2.0 is in production, the merge.
 
 Smaller things to keep in view:
 
