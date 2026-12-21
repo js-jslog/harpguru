@@ -89,9 +89,10 @@ transpiled by the consumer's babel, with no build step.
 | `harpguru-core`  | The React Native UI                                                                      | `HarpGuru`; `harpguru-core/standalone`: `StandaloneHarpFace`, `getColors`, `privacyNoticeUrl` |
 
 `apps/harpguru-expo-boilerplate` is a thin Expo shell: `registerRootComponent(App)` where
-`App` renders `<HarpGuru>`, passing it the store's review prompt as `requestReview`. Note the existing doc explaining why `react-native-reanimated`
-and `react-native-gesture-handler` are declared there despite only being used in
-`harpguru-core` — omitting them makes EAS builds crash on open.
+`App` renders `<HarpGuru>`, passing it the store's review prompt as `requestReview`. Note the
+existing doc explaining why `react-native-reanimated` and `react-native-gesture-handler` are
+declared there despite only being used in `harpguru-core` — omitting them makes EAS builds
+crash on open.
 
 ### Domain content counts
 
@@ -263,9 +264,10 @@ version (dist-tags `sdk-57` 57.0.3, `latest` 58.0.3, read 2026-12-21). Read from
   `expo-module.config.json` registers only `StoreReviewModule`: autolinking and the dependency
   are all it needs. Its peer dependencies are `expo` and `react-native`, any version.
 - Android: `com.google.android.play:review` 2.0.1 and `review-ktx` 2.0.0, Kotlin and Java, so
-  no native library is expected (it also brings `play-services-base` 17.3.0); the test build's bundle check confirms it. `requestReview`
-  **rejects** if Play's flow fails or the activity has gone (58.0.3 fixed that case crashing),
-  and `isAvailableAsync` is true when the Play Store is installed.
+  no native library is expected (it also brings `play-services-base` 17.3.0); the test build's
+  bundle check confirms it. `requestReview` **rejects** if Play's flow fails or the activity has
+  gone (58.0.3 fixed that case crashing), and `isAvailableAsync` is true when the Play Store is
+  installed.
 - iOS: `AppStore.requestReview(in:)` on iOS 16 and later. `requestReview` **throws** when there
   is no foreground scene. `isAvailableAsync` is false only in TestFlight (a sandbox receipt with
   no embedded provisioning profile).

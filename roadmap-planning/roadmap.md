@@ -89,9 +89,10 @@ and merged 2026-12-19 as #201. **5d and 5e were built together, 2026-12-19**, on
 chosen items went back to the half-height highlight after the user's first look. They
 merged 2026-12-20 as #202; then 5g. **5f.2 is parked**. **Next is item 7, the review
 prompt, settled 2026-12-20**: built on `178-review-prompt`, and merged only once v19.2.0 is in
-production in both stores: on Android it was by 2026-12-21, with iOS in Apple's review. The status tables in
-`harpguru-cloud`'s [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans)
-are the record of what has shipped and what is deployed. It is not repeated here, so it cannot
+production in both stores: on Android it was by 2026-12-21, with iOS in Apple's review. The
+status tables in `harpguru-cloud`'s
+[plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans) are the record of
+what has shipped and what is deployed. It is not repeated here, so it cannot
 go stale here.
 
 ---
@@ -1162,18 +1163,20 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    - **Never over an open menu**, on either page: checked when the pause ends.
 
    **2026-12-21: built** on `178-review-prompt` (`0ef705cc`); the findings' section says how,
-   and how to see it in a test build. Left: `/cut-release` (v19.3.0 expected), the user's
-   test build on both phones, Play's data safety form (the user's to decide; see the findings), then
-   the merge, **once v19.2.0 is in production on iOS too** (Android's was, 2026-12-21).
+   and how to see it in a test build. Cut as **v19.3.0** (`harpguru-core` 14.3.0, the app
+   12.2.0), 2026-12-21. Left: the user's test build on both phones, Play's data safety form (the
+   user's to decide; see the findings), then the merge, **once v19.2.0 is in production on iOS
+   too** (Android's was, 2026-12-21).
 
    **Checked 2026-12-21; the original wording, kept for the record: the platform facts behind
-   those decisions**, which came from memory in planning. Verify each in Apple's and Google's documentation, and record it, dated, in the
-   findings: Apple's App Review Guideline 5.6.1 (the provided API only); Apple showing the
-   prompt at most three times in 365 days; Play's quota, and its API returning nothing about
-   whether the prompt showed; Google's advice against a question first or a button; what
-   each does offline; and how each can be tested (Apple: always shown in development builds,
-   never in TestFlight; Play: only in a build installed from Play, such as the internal test
-   track or internal app sharing). If any is wrong, bring it to the user before building on it.
+   those decisions**, which came from memory in planning. Verify each in Apple's and Google's
+   documentation, and record it, dated, in the findings: Apple's App Review Guideline 5.6.1 (the
+   provided API only); Apple showing the prompt at most three times in 365 days; Play's quota,
+   and its API returning nothing about whether the prompt showed; Google's advice against a
+   question first or a button; what each does offline; and how each can be tested (Apple: always
+   shown in development builds, never in TestFlight; Play: only in a build installed from Play,
+   such as the internal test track or internal app sharing). If any is wrong, bring it to the
+   user before building on it.
 
    **How to begin**, on `178-review-prompt`. If `master` has moved, merge it in rather than
    rebasing, since the branch is already pushed:
