@@ -4696,6 +4696,11 @@ expo-status-bar@~58.0.6:
   resolved "https://registry.yarnpkg.com/expo-status-bar/-/expo-status-bar-58.0.6.tgz#120865dde6673c40fb95871f3e01590726a3074d"
   integrity sha512-gIIWZtPJlLmVBpsEfNxVZ+w0K0vahcVUxtqEt+JyaZ62hONFljnNVf4OCGUPu6dEaR+Tur9/EkkfYf+Gwynuag==
 
+expo-store-review@~58.0.3:
+  version "58.0.3"
+  resolved "https://registry.yarnpkg.com/expo-store-review/-/expo-store-review-58.0.3.tgz#787277a0e352bbe23d1784941ef5251f99e6a71b"
+  integrity sha512-gyWrg9nFL0N6Jl+FOj5Q0TJT17X6BkkIep3zQLRG/PHxqAul0vY3KCOXqIYBigCUg94hSFzQbvbaFP5Yhkq9Hg==
+
 expo-system-ui@~58.0.7:
   version "58.0.7"
   resolved "https://registry.yarnpkg.com/expo-system-ui/-/expo-system-ui-58.0.7.tgz#c4ad28f5ddaf2ba82118fa7c5fd4f08020b7cd8d"

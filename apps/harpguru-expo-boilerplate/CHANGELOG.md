@@ -15,6 +15,12 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.2.0...master) - yyyy-mm-dd
 
+### Added
+
+- MINOR: an occasional request for a store review, from the store's own prompt
+  (`expo-store-review`), passed to `HarpGuru` as `requestReview`. Never in
+  TestFlight, by Apple's rule; on Play's internal track, without Play's quota
+
 ## [v12.1.0](https://github.com/js-jslog/harpguru/releases/tag/v19.2.0) - 2026-12-19
 
 ### Changed

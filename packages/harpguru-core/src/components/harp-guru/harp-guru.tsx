@@ -16,10 +16,19 @@ import type { PageNumber } from '../../types'
 import { createHarpGuruStore, StoreProvider } from '../../store'
 import type { HarpGuruStoreInstance } from '../../store'
 import { getWindowDimensions } from '../../packages/get-window-dimensions'
+// Not through ../../hooks, which the widget's harp face reaches, so the
+// widget's bundle doesn't carry it
+import { ReviewPromptProvider } from '../../hooks/use-review-prompt'
 
 const pageNumbers: ReadonlyArray<PageNumber> = [1, 2]
 
-export const HarpGuru = (): ReactElement => {
+export type HarpGuruProps = {
+  // The store's own review prompt, which the app passes in so that the native
+  // module stays in the app. Absent, nothing ever asks.
+  readonly requestReview?: () => Promise<void>
+}
+
+export const HarpGuru = ({ requestReview }: HarpGuruProps): ReactElement => {
   useWindowDimensions()
 
   const { shortEdge: offScreen } = getWindowDimensions()
@@ -59,7 +68,7 @@ export const HarpGuru = (): ReactElement => {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <>
+      <ReviewPromptProvider requestReview={requestReview}>
         <StoreProvider pageNumber={2} store={stores[2]}>
           <Animated.View style={[{ ...StyleSheet.absoluteFill }]}>
             <HarpGuruPage pageOnDisplay={pageOnDisplay} thisPage={2} />
@@ -77,7 +86,7 @@ export const HarpGuru = (): ReactElement => {
           /* eslint-disable-next-line prefer-destructuring */
           showHarpFace={(index) => (pageOnDisplay.value = pageNumbers[index])}
         />
-      </>
+      </ReviewPromptProvider>
     </GestureHandlerRootView>
   )
 }

@@ -15,6 +15,16 @@ and this project adheres to ~~[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased](https://github.com/js-jslog/harpguru/compare/v19.2.0...master) - yyyy-mm-dd
 
+### Added
+
+- MINOR: `HarpGuru` takes an optional `requestReview`, the store's own review
+  prompt, and the `HarpGuruProps` type for it. Without it nothing ever asks.
+  With it, one good moment in 50 asks: a menu or the drawer closing back to
+  the bare harp face (not in quiz mode, since that restarts the quiz), or a
+  setup link opened into a harp face. It asks only after three seconds left
+  undisturbed: opening a menu, or another link arriving, stops it. Nothing is
+  stored, and a failure is ignored
+
 ## [v14.2.0](https://github.com/js-jslog/harpguru/releases/tag/v19.2.0) - 2026-12-19
 
 ### Added

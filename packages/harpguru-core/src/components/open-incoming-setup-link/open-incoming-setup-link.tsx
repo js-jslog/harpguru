@@ -1,11 +1,12 @@
 import { Linking } from 'react-native'
-import React from 'react'
+import React, { useEffect } from 'react'
 import type { ReactElement } from 'react'
 
 import { OpenSetupPicker } from '../open-setup-picker'
 import type { SetupDestination } from '../open-setup-picker'
 import { getStateFromSetup } from '../../utils'
 import type { HarpGuruStoreInstance } from '../../store'
+import { useReviewPrompt } from '../../hooks/use-review-prompt'
 import { useIncomingSetupLink } from '../../hooks'
 
 type OpenIncomingSetupLinkProps = {
@@ -23,6 +24,11 @@ export const OpenIncomingSetupLink = ({
   showHarpFace,
 }: OpenIncomingSetupLinkProps): ReactElement => {
   const [incomingLink, clearIncomingLink] = useIncomingSetupLink()
+  const { offerReviewPrompt, holdReviewPrompt } = useReviewPrompt()
+
+  useEffect(() => {
+    if (incomingLink !== undefined) holdReviewPrompt()
+  }, [incomingLink])
 
   const harpFaces: ReadonlyArray<SetupDestination> = harpFaceStores.map(
     (store, index) => ({
@@ -32,6 +38,7 @@ export const OpenIncomingSetupLink = ({
         store.setState(getStateFromSetup(incomingLink.setup))
         showHarpFace(index)
         clearIncomingLink()
+        offerReviewPrompt()
       },
     })
   )

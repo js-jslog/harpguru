@@ -18,7 +18,7 @@ import { ActivityLegend } from '../activity-legend'
 import { getColors } from '../../utils'
 import { MenuStates, MenuStashPosition, PageNumber } from '../../types'
 
-import { useMenus } from './hooks'
+import { useMenus, useReviewPromptOnMenuClose } from './hooks'
 
 // The menus' state lives in this page, so opening or closing one re-renders
 // it. These children take no props and read the store themselves, so they are
@@ -39,6 +39,7 @@ export const HarpGuruPage = ({
   thisPage,
 }: HarpGuruPageProps): ReactElement => {
   const [menuState, handleManuTap] = useMenus()
+  useReviewPromptOnMenuClose(menuState)
 
   const nextPageNumberMap: Record<PageNumber, PageNumber> = {
     1: 2,
