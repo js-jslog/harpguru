@@ -27,7 +27,8 @@ export const OpenIncomingSetupLink = ({
   const { offerReviewPrompt, holdReviewPrompt } = useReviewPrompt()
 
   useEffect(() => {
-    if (incomingLink !== undefined) holdReviewPrompt()
+    if (incomingLink === undefined) return undefined
+    return holdReviewPrompt()
   }, [incomingLink])
 
   const harpFaces: ReadonlyArray<SetupDestination> = harpFaceStores.map(

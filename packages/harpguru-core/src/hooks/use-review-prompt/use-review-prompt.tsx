@@ -10,22 +10,23 @@ import type { ReactElement, ReactNode } from 'react'
 
 import { isMomentToAsk } from './is-moment-to-ask'
 
-// How long the app must be left undisturbed after a good moment before the
-// store is asked. Apple advises against asking as the direct result of a
-// tap, and its own sample waits a few seconds on a calm screen.
-export const reviewPromptPause = 3000
+// How long after a good moment the store is asked: long enough for the menu or
+// the link picker to have gone, and short enough to come before the user settles
+// into playing, which is when an interruption is least welcome.
+export const reviewPromptPause = 1000
 
 type ReviewPrompt = {
   // Something has just gone well: perhaps ask, after the pause
   readonly offerReviewPrompt: () => void
-  // Something has started: don't ask over it
-  readonly holdReviewPrompt: () => void
+  // Something is open: don't ask over it, until the function this returns is
+  // called
+  readonly holdReviewPrompt: () => () => void
 }
 
 // Without a provider, as in the widget, nothing ever asks
 const ReviewPromptContext = createContext<ReviewPrompt>({
   offerReviewPrompt: () => undefined,
-  holdReviewPrompt: () => undefined,
+  holdReviewPrompt: () => () => undefined,
 })
 
 type ReviewPromptProviderProps = {
@@ -40,26 +41,38 @@ export const ReviewPromptProvider = ({
 }: ReviewPromptProviderProps): ReactElement => {
   const pending = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const holdReviewPrompt = useCallback(() => {
+  // Counted, since each page can have a menu open, whichever is showing
+  const holds = useRef(0)
+
+  const cancelPending = useCallback(() => {
     if (pending.current === null) return
     clearTimeout(pending.current)
     pending.current = null
   }, [])
 
+  const holdReviewPrompt = useCallback(() => {
+    cancelPending()
+    holds.current += 1
+    return () => {
+      holds.current -= 1
+    }
+  }, [cancelPending])
+
   const offerReviewPrompt = useCallback(() => {
     if (requestReview === undefined || !isMomentToAsk()) return
-    holdReviewPrompt()
+    cancelPending()
     pending.current = setTimeout(() => {
       pending.current = null
+      if (holds.current > 0) return
       // Neither store says whether its prompt showed, and Google asks that a
       // failure is never shown, so there is nothing to do with the outcome
       Promise.resolve()
         .then(requestReview)
         .catch(() => undefined)
     }, reviewPromptPause)
-  }, [requestReview, holdReviewPrompt])
+  }, [requestReview, cancelPending])
 
-  useEffect(() => holdReviewPrompt, [holdReviewPrompt])
+  useEffect(() => cancelPending, [cancelPending])
 
   const reviewPrompt = useMemo(
     () => ({ offerReviewPrompt, holdReviewPrompt }),

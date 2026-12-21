@@ -89,7 +89,7 @@ transpiled by the consumer's babel, with no build step.
 | `harpguru-core`  | The React Native UI                                                                      | `HarpGuru`; `harpguru-core/standalone`: `StandaloneHarpFace`, `getColors`, `privacyNoticeUrl` |
 
 `apps/harpguru-expo-boilerplate` is a thin Expo shell: `registerRootComponent(App)` where
-`App` renders `<HarpGuru />`. Note the existing doc explaining why `react-native-reanimated`
+`App` renders `<HarpGuru>`, passing it the store's review prompt as `requestReview`. Note the existing doc explaining why `react-native-reanimated`
 and `react-native-gesture-handler` are declared there despite only being used in
 `harpguru-core` — omitting them makes EAS builds crash on open.
 
@@ -237,7 +237,8 @@ pages):
 
 - **A quota, with no number**: "a time-bound quota on how often a user can be shown the review
   dialog … The specific value of the quota is an implementation detail, and it can be changed
-  by Google Play without any notice."
+  by Google Play without any notice." The page's only hint is an example: asking more than once
+  in a short period, "for example, less than a month", might not show it.
 - **Nothing comes back**: "The API doesn't indicate whether the user reviewed or not, or even
   whether the review dialog was shown. Thus, no matter the result, continue your app flow."
   On an error: "don't inform the user or change your app's normal user flow."
@@ -262,7 +263,7 @@ version (dist-tags `sdk-57` 57.0.3, `latest` 58.0.3, read 2026-12-21). Read from
   `expo-module.config.json` registers only `StoreReviewModule`: autolinking and the dependency
   are all it needs. Its peer dependencies are `expo` and `react-native`, any version.
 - Android: `com.google.android.play:review` 2.0.1 and `review-ktx` 2.0.0, Kotlin and Java, so
-  no native library is expected; the test build's bundle check confirms it. `requestReview`
+  no native library is expected (it also brings `play-services-base` 17.3.0); the test build's bundle check confirms it. `requestReview`
   **rejects** if Play's flow fails or the activity has gone (58.0.3 fixed that case crashing),
   and `isAvailableAsync` is true when the Play Store is installed.
 - iOS: `AppStore.requestReview(in:)` on iOS 16 and later. `requestReview` **throws** when there
@@ -283,18 +284,26 @@ version counter is shared across profiles. The first test build settles both. **
 day the user dropped the switch**: at 1 in 50, Android's internal track shows it often enough,
 and iOS can't be tested before production anyway.
 
-**As built, 2026-12-21** (commit `0ef705cc`):
+**As built, 2026-12-21** (commit `0ef705cc`, with the pause and the holds changed after a review
+later that day):
 
 - **Where it lives.** The app passes `expo-store-review`'s `requestReview` into `HarpGuru` as an
   optional prop (`HarpGuruProps`, also in the hand-kept `src/index.d.ts`), so the native module is
   the app's dependency alone. Everything else is in `harpguru-core`, where it is tested:
   `hooks/use-review-prompt` (the 1 in 50 chance, `is-moment-to-ask.ts`, and a provider holding a
-  single pending ask), `harp-guru-page/hooks/use-review-prompt-on-menu-close`, and two lines in
-  `open-incoming-setup-link.tsx`.
-- **The pause is 3 seconds.** A good moment that wins the chance starts it; the store is asked
-  when it ends. A menu or the drawer opening, another setup link arriving, or the app unmounting
-  cancels it. A second good moment during the pause restarts it, so there is still only one ask.
-  A rejection from the module is caught and ignored.
+  single pending ask), `harp-guru-page/hooks/use-review-prompt-on-menu-close`, and in
+  `open-incoming-setup-link.tsx` a hold while the picker is open and the offer once a harp face
+  is chosen.
+- **The pause is 1 second** (3 as first built; the user's reason is in roadmap item 7). A good
+  moment that wins the chance starts it; the store is asked when it ends. The menus take 0.3
+  seconds to slide away. A menu or the drawer opening, another setup link arriving, or the app
+  unmounting cancels it.
+- **Never over a menu.** Nothing is asked if a menu is open on either page when the pause ends.
+  Without that, a link opened into a harp face whose menu was already open asked over the menu,
+  as did turning to a page with one open. A menu left open on the hidden page also stops it,
+  which only means asking a little less often. Tapping the harp face doesn't stop it.
+- **One ask at a time.** A second good moment during the pause restarts it. A rejection from the
+  module is caught and ignored.
 - **The widget's bundle is unchanged**, byte for byte: its web export on the branch and on
   `master` both produced `index-0a4da43694eb65a5184d721667c5d21d.js`. That needed the provider
   imported from `hooks/use-review-prompt` directly, not through `src/hooks/index.ts`: the
@@ -307,7 +316,7 @@ and iOS can't be tested before production anyway.
   not this change's, and left alone.
 - **Seeing it in a test build:** only on Android, installed from Play's internal track, signed in
   to Play as a tester who has never reviewed Harp Guru. Close a menu to the bare harp face,
-  outside quiz mode, and leave it 3 seconds: about one close in 50 asks, so expect dozens of
+  outside quiz mode, and wait a second: about one close in 50 asks, so expect dozens of
   tries (about 1 in 5 that it takes more than 80). TestFlight never shows it.
 
 **Privacy, checked 2026-12-21.** The app's code sends nothing new: the store's prompt is the
@@ -315,9 +324,12 @@ store's, and the app passes it nothing. The app's privacy policy
 (`apps/harpguru-expo-boilerplate/assets/privacy-policy.md`, effective 29 November 2026) stays
 true: it promises to change first "if the app changes what it does with information", which this
 doesn't, and its "Apple and Google" section already says they handle the stores under their own
-policies. harpguru.com's notice is about the site only. Not checked: whether Google's Play Core
-review library counts as collecting data for Play's data safety form, or anything for Apple's
-privacy labels; Apple's own API in the app, collecting nothing, is expected to need nothing.
+policies. harpguru.com's notice is about the site only. **Play's data safety form is the user's to
+decide**: Google's in-app review page, under "Data Safety", lists "User-entered data (rating and
+free-text review)" as collected on usage, to leave the review on the Play Store, encrypted, and
+says the developer is "solely responsible for deciding how to respond" to the form. Not checked:
+anything for Apple's privacy labels; Apple's own API in the app, collecting nothing, is expected
+to need nothing.
 
 ### The redesign built, stages 5d and 5e, 2026-12-19
 

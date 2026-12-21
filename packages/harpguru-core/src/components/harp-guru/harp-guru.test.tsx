@@ -1,6 +1,8 @@
+import { Linking } from 'react-native'
 import React from 'react'
-import { act, render } from '@testing-library/react-native'
+import { act, fireEvent, render } from '@testing-library/react-native'
 
+import { MenuTabNextPage } from '../menu-tab-next-page'
 import { DrawerChoice } from '../menu-of-display/drawer-choice'
 import { MenuAccessOpen } from '../menu-access-open'
 import { isMomentToAsk } from '../../hooks/use-review-prompt/is-moment-to-ask'
@@ -121,6 +123,30 @@ test('Closing a menu in quiz mode never asks, since that restarts the quiz', asy
 
   tap(page1Tabs[0])
   tap(page1Tabs[0])
+  await wait(reviewPromptPause * 10)
+  expect(requestReview).not.toHaveBeenCalled()
+})
+
+test('A link opened into a harp face with a menu open does not ask over the menu', async () => {
+  const addEventListener = jest.spyOn(Linking, 'addEventListener')
+  const { requestReview, page1Tabs, getByText } = renderApp()
+  // React Native's own mock, which keeps earlier tests' calls
+  const [[, onUrl]] = addEventListener.mock.calls.slice(-1)
+  tap(page1Tabs[0])
+  act(() => onUrl({ url: 'https://harpguru.com/s/?t=major-diatonic&k=Bb&p=3&s=blues&m=pitch' }))
+  fireEvent.press(getByText('Harp face 1'))
+  await wait(reviewPromptPause * 10)
+  expect(requestReview).not.toHaveBeenCalled()
+})
+
+test('Turning to a page with a menu open does not ask over the menu', async () => {
+  const { requestReview, page1Tabs, page2Tabs, UNSAFE_getAllByType } =
+    renderApp()
+  tap(page2Tabs[0])
+  tap(page1Tabs[0])
+  tap(page1Tabs[0])
+  const [, page1NextPage] = UNSAFE_getAllByType(MenuTabNextPage)
+  act(() => page1NextPage.props.getNextPage())
   await wait(reviewPromptPause * 10)
   expect(requestReview).not.toHaveBeenCalled()
 })

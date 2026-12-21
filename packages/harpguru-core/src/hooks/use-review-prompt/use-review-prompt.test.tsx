@@ -74,10 +74,31 @@ test('Something starting during the pause stops the ask', async () => {
 
   act(() => prompt.offerReviewPrompt())
   act(() => jest.advanceTimersByTime(reviewPromptPause / 2))
-  act(() => prompt.holdReviewPrompt())
+  act(() => {
+    prompt.holdReviewPrompt()
+  })
   act(() => jest.advanceTimersByTime(reviewPromptPause * 10))
   await settle()
   expect(requestReview).not.toHaveBeenCalled()
+})
+
+test('Nothing asks until everything open has closed', async () => {
+  const requestReview = jest.fn().mockResolvedValue(undefined)
+  const { prompt } = renderWith(requestReview)
+  const releases = [prompt.holdReviewPrompt(), prompt.holdReviewPrompt()]
+
+  for (const release of releases) {
+    act(() => prompt.offerReviewPrompt())
+    act(() => jest.advanceTimersByTime(reviewPromptPause))
+    await settle()
+    expect(requestReview).not.toHaveBeenCalled()
+    release()
+  }
+
+  act(() => prompt.offerReviewPrompt())
+  act(() => jest.advanceTimersByTime(reviewPromptPause))
+  await settle()
+  expect(requestReview).toHaveBeenCalledTimes(1)
 })
 
 test('Two moments close together ask once, a pause after the second', async () => {
