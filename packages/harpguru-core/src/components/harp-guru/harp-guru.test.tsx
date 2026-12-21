@@ -4,6 +4,7 @@ import { act, fireEvent, render } from '@testing-library/react-native'
 
 import { MenuTabNextPage } from '../menu-tab-next-page'
 import { DrawerChoice } from '../menu-of-display/drawer-choice'
+import { MenuOfDisplay } from '../menu-of-display'
 import { MenuAccessOpen } from '../menu-access-open'
 import { isMomentToAsk } from '../../hooks/use-review-prompt/is-moment-to-ask'
 import { reviewPromptPause } from '../../hooks/use-review-prompt'
@@ -64,13 +65,21 @@ test('Nothing asks for a review while the app is only open', async () => {
   expect(requestReview).not.toHaveBeenCalled()
 })
 
+test('The drawer tab opens the drawer, on its own page', () => {
+  const { page1Tabs, UNSAFE_getAllByType } = renderApp()
+  const areStashed = () =>
+    UNSAFE_getAllByType(MenuOfDisplay).map((drawer) => drawer.props.isMenuStashed)
+  expect(areStashed()).toEqual([true, true])
+  tap(page1Tabs[DRAWER_TAB])
+  expect(areStashed()).toEqual([true, false])
+})
+
 test('Closing any menu, or the drawer, on either page, asks after the pause', async () => {
   const { requestReview, page1Tabs, page2Tabs } = renderApp()
   const closings = [
     ...page1Tabs.slice(0, 4),
     ...page2Tabs.slice(0, 4),
   ]
-  expect(page1Tabs[DRAWER_TAB]).toBe(closings[DRAWER_TAB])
 
   for (const [index, tab] of closings.entries()) {
     tap(tab)
