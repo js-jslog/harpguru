@@ -89,7 +89,7 @@ and merged 2026-12-19 as #201. **5d and 5e were built together, 2026-12-19**, on
 chosen items went back to the half-height highlight after the user's first look. They
 merged 2026-12-20 as #202; then 5g. **5f.2 is parked**. **Next is item 7, the review
 prompt, settled 2026-12-20**: built on `178-review-prompt`, and merged only once v19.2.0 is in
-production in both stores: on Android it was by 2026-12-21, with iOS in Apple's review. The
+production in both stores, **which it is, 2026-12-21**, so item 7 is clear to merge. The
 status tables in `harpguru-cloud`'s
 [plans](https://github.com/js-jslog/harpguru-cloud/tree/master/docs/plans) are the record of
 what has shipped and what is deployed. It is not repeated here, so it cannot
@@ -772,6 +772,10 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    shrinking is the part of R8's that 19.0.0 left off; whether that alone keeps the notice up
    isn't checked. Neither has a deadline.
 
+   **2026-12-21, later** (the user): **v19.2.0 is in production in both stores.** The redesign
+   has reached everyone, so 5g's promotion is done; the message to Ronnie and item 6's decision
+   remain.
+
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
@@ -780,7 +784,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    | 5d | **The drawer and the menus**: the three gold toggles become one drawer, share moves into it, and every menu is restyled | merged with 5e as #202, v19.2.0 |
    | 5e | **The restyle**: circular bends, thin overblows and lighter home rows, straight into the app | merged with 5d as #202, v19.2.0 |
    | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | 5f.1 merged as #199, v19.1.0. 5f.2 (W2, A5, A9, A12) parked 2026-12-18 |
-   | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | in progress: v19.2.0 in production on Android by 2026-12-21, iOS in Apple's review; Ronnie not approached |
+   | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | in progress: v19.2.0 in production in both stores, 2026-12-21; Ronnie not approached |
 
    **Keeping the table:** a stage's status is `not started`, `in progress on 178-<slug>`, then
    `merged as #NNN, vX.Y.Z` (or `done, <date>` for a stage with no PR). The session doing a
@@ -1165,8 +1169,8 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    **2026-12-21: built** on `178-review-prompt` (`0ef705cc`); the findings' section says how,
    and how to see it in a test build. Cut as **v19.3.0** (`harpguru-core` 14.3.0, the app
    12.2.0), 2026-12-21. Left: the user's test build on both phones, Play's data safety form (the
-   user's to decide; see the findings), then the merge, **once v19.2.0 is in production on iOS
-   too** (Android's was, 2026-12-21).
+   user's to decide; see the findings), then the merge. **v19.2.0 was in production in both
+   stores by the end of 2026-12-21**, so the merge needn't wait for anything else.
 
    **Checked 2026-12-21; the original wording, kept for the record: the platform facts behind
    those decisions**, which came from memory in planning. Verify each in Apple's and Google's
