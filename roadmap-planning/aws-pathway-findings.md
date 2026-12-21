@@ -279,7 +279,45 @@ workflow's shell reaches EAS's builder, since the docs don't say. So the switch 
 profile, such as `test`, extending `production` and adding `env`, which `test-build.yml` names
 instead. Not checked: whether `EXPO_PUBLIC_` values from a profile's `env` are inlined into the
 bundle (the docs show them coming from EAS's environment variables), and whether the remote
-version counter is shared across profiles. The first test build settles both.
+version counter is shared across profiles. The first test build settles both. **Later the same
+day the user dropped the switch**: at 1 in 50, Android's internal track shows it often enough,
+and iOS can't be tested before production anyway.
+
+**As built, 2026-12-21** (commit `0ef705cc`):
+
+- **Where it lives.** The app passes `expo-store-review`'s `requestReview` into `HarpGuru` as an
+  optional prop (`HarpGuruProps`, also in the hand-kept `src/index.d.ts`), so the native module is
+  the app's dependency alone. Everything else is in `harpguru-core`, where it is tested:
+  `hooks/use-review-prompt` (the 1 in 50 chance, `is-moment-to-ask.ts`, and a provider holding a
+  single pending ask), `harp-guru-page/hooks/use-review-prompt-on-menu-close`, and two lines in
+  `open-incoming-setup-link.tsx`.
+- **The pause is 3 seconds.** A good moment that wins the chance starts it; the store is asked
+  when it ends. A menu or the drawer opening, another setup link arriving, or the app unmounting
+  cancels it. A second good moment during the pause restarts it, so there is still only one ask.
+  A rejection from the module is caught and ignored.
+- **The widget's bundle is unchanged**, byte for byte: its web export on the branch and on
+  `master` both produced `index-0a4da43694eb65a5184d721667c5d21d.js`. That needed the provider
+  imported from `hooks/use-review-prompt` directly, not through `src/hooks/index.ts`: the
+  widget's harp face reaches that barrel, and Metro doesn't tree-shake, so the first build carried
+  the provider's inert code into the widget.
+- **`yarn.lock` changes** (`expo-store-review` 58.0.3, hoisted to the root `node_modules` like
+  the other Expo modules), so the merge redeploys the widget, unchanged.
+- **Expo Doctor** reports three patch versions behind (`expo` 58.1.2 for ~58.1.4,
+  `react-native-worklets` 0.13.0 for 0.13.3, `jest-expo` 58.0.16 for ~58.0.17), on `master` too:
+  not this change's, and left alone.
+- **Seeing it in a test build:** only on Android, installed from Play's internal track, signed in
+  to Play as a tester who has never reviewed Harp Guru. Close a menu to the bare harp face,
+  outside quiz mode, and leave it 3 seconds: about one close in 50 asks, so expect dozens of
+  tries (about 1 in 5 that it takes more than 80). TestFlight never shows it.
+
+**Privacy, checked 2026-12-21.** The app's code sends nothing new: the store's prompt is the
+store's, and the app passes it nothing. The app's privacy policy
+(`apps/harpguru-expo-boilerplate/assets/privacy-policy.md`, effective 29 November 2026) stays
+true: it promises to change first "if the app changes what it does with information", which this
+doesn't, and its "Apple and Google" section already says they handle the stores under their own
+policies. harpguru.com's notice is about the site only. Not checked: whether Google's Play Core
+review library counts as collecting data for Play's data safety form, or anything for Apple's
+privacy labels; Apple's own API in the app, collecting nothing, is expected to need nothing.
 
 ### The redesign built, stages 5d and 5e, 2026-12-19
 

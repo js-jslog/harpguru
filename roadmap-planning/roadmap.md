@@ -1145,6 +1145,19 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    the result of a user action", and its own sample waits a few seconds on a calm screen. That
    was taken to the user before building on the moments as decided.
 
+   **Decided with the user, 2026-12-21, after the research:**
+   - **A short pause**: a good moment that wins the chance asks after 3 seconds undisturbed,
+     as Apple's sample does, and anything starting in that time (a menu opening, a setup link
+     arriving) cancels it.
+   - **No test switch** after all, replacing the earlier yes: at 1 in 50, Android's internal
+     track, which doesn't enforce Play's quota, shows it often enough, and iOS can't be seen
+     before production whatever is built. Nothing in `eas.json` or the workflows changes.
+
+   **2026-12-21: built** on `178-review-prompt` (`0ef705cc`); the findings' section says how,
+   and how to see it in a test build. Left: `/cut-release` (v19.3.0 expected), the user's
+   test build on both phones, Play's data safety form (not checked; see the findings), then
+   the merge, **once v19.2.0 is in production on iOS too** (Android's was, 2026-12-21).
+
    **Checked 2026-12-21; the original wording, kept for the record: the platform facts behind
    those decisions**, which came from memory in planning. Verify each in Apple's and Google's documentation, and record it, dated, in the
    findings: Apple's App Review Guideline 5.6.1 (the provided API only); Apple showing the
