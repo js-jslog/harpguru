@@ -196,6 +196,91 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### The in-app review prompt: the platforms, the module and the test switch, 2026-12-21
+
+Roadmap item 7's "Not checked" facts, read at the source on 2026-12-21. Apple's documentation
+pages render with JavaScript, so they were read as the JSON behind them
+(`developer.apple.com/tutorials/data/documentation/storekit/….json` and
+`…/design/human-interface-guidelines/ratings-and-reviews.json`); the guidelines page is plain
+HTML.
+
+**Apple.** Every fact the plan took from memory holds, and Apple adds advice the plan hadn't
+weighed:
+
+- **Guideline 5.6.1**: "Use the provided API to prompt users to review your app; … we will
+  disallow custom review prompts." Confirmed.
+- **Three times in 365 days**: `SKStoreReviewController.requestReview(in:)` says "If the person
+  hasn't rated or reviewed your app on this device, StoreKit displays the ratings and review
+  request a maximum of three times within a 365-day period", and once they have, only "if the
+  app version is new, and if more than 365 days have passed since the person's previous
+  review." The system checks for earlier feedback itself. People can also "opt out of
+  receiving these prompts for all apps".
+- **Nothing comes back**: "this method may not present an alert". It returns nothing.
+- **Testing**: "When your app calls this method while it's in development mode, StoreKit always
+  displays the rating and review request view … However, this method has no effect in apps
+  that you distribute for beta testing using TestFlight." Confirmed: no iOS test build of ours
+  can show it.
+- **When to ask.** "Requesting App Store reviews": ask "at a time that doesn't interrupt what
+  someone is trying to achieve … for example, at the end of a sequence of events that they
+  successfully complete"; avoid asking at launch; and **"Avoid requesting a review as the
+  result of a user action."** The method's page: "don't call [it] in response to a button tap
+  or other user action", because it may show nothing. Apple's sample asks from a "Process
+  Completed" scene only after the person has paused there "for a few seconds", which "limits
+  the possibility of the prompt interrupting them before they move to a different task". The
+  Human Interface Guidelines add: avoid "first launch or during onboarding", "avoid
+  interrupting people while they're performing a task", and "look for natural breaks or
+  stopping points". This is advice, not a guideline: 5.6.1 requires only the API.
+- **Offline**: not stated.
+
+**Google** (`developer.android.com/guide/playcore/in-app-review`, its `kotlin-java` and `test`
+pages):
+
+- **A quota, with no number**: "a time-bound quota on how often a user can be shown the review
+  dialog … The specific value of the quota is an implementation detail, and it can be changed
+  by Google Play without any notice."
+- **Nothing comes back**: "The API doesn't indicate whether the user reviewed or not, or even
+  whether the review dialog was shown. Thus, no matter the result, continue your app flow."
+  On an error: "don't inform the user or change your app's normal user flow."
+- **No question first, no button**: "Your app shouldn't ask the user any questions before or
+  while presenting the rating button or card, including questions about their opinion (such as
+  'Do you like the app?')", and "you should not have a call-to-action option (such as a button)
+  to trigger the API". Also: ask "after a user has experienced enough of your app", don't
+  prompt excessively, and show the card as it is. Unlike Apple, Google doesn't advise against
+  asking straight after an action that isn't a review button.
+- **Devices**: Android 5.0 or later with the Play Store installed. **Offline**: not stated.
+- **Testing**: it needs an install from Play. "The quota limits are not enforced if the app is
+  downloaded from the internal test track", where the tester must be on the testers list, use
+  that account as the Play Store's primary account, have installed the app from Play, and
+  **have no existing review** of the app. Internal app sharing can't submit reviews.
+  `FakeReviewManager` doesn't show the card. So our Android test builds, on the internal
+  track, can show it every time, to a tester who hasn't reviewed Harp Guru.
+
+**The module: `expo-store-review`.** npm's `latest` is 58.0.3, which is also its Expo 58
+version (dist-tags `sdk-57` 57.0.3, `latest` 58.0.3, read 2026-12-21). Read from its package:
+
+- No config plugin (`app.plugin.js` is absent), an empty `AndroidManifest.xml`, and
+  `expo-module.config.json` registers only `StoreReviewModule`: autolinking and the dependency
+  are all it needs. Its peer dependencies are `expo` and `react-native`, any version.
+- Android: `com.google.android.play:review` 2.0.1 and `review-ktx` 2.0.0, Kotlin and Java, so
+  no native library is expected; the test build's bundle check confirms it. `requestReview`
+  **rejects** if Play's flow fails or the activity has gone (58.0.3 fixed that case crashing),
+  and `isAvailableAsync` is true when the Play Store is installed.
+- iOS: `AppStore.requestReview(in:)` on iOS 16 and later. `requestReview` **throws** when there
+  is no foreground scene. `isAvailableAsync` is false only in TestFlight (a sandbox receipt with
+  no embedded provisioning profile).
+- `requestReview` falls back to opening a store URL from `app.json` when the native module is
+  missing. We set no store URLs, so that fallback can only warn. Any call must catch, and
+  ignore, a rejection.
+
+**The test switch.** Test builds and releases both build with `--profile production` today. EAS
+documents one way to give a build an environment variable: the build profile's `env` in
+`eas.json`, "set on the Expo Build builder". Not checked: whether a variable set in the GitHub
+workflow's shell reaches EAS's builder, since the docs don't say. So the switch is a new build
+profile, such as `test`, extending `production` and adding `env`, which `test-build.yml` names
+instead. Not checked: whether `EXPO_PUBLIC_` values from a profile's `env` are inlined into the
+bundle (the docs show them coming from EAS's environment variables), and whether the remote
+version counter is shared across profiles. The first test build settles both.
+
 ### The redesign built, stages 5d and 5e, 2026-12-19
 
 Stages 5d (the drawer and the menus) and 5e (the harp face) built together, unsupervised (the

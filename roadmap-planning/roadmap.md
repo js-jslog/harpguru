@@ -765,6 +765,12 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    build was running (the user). Production was not asked: the session only planned item 7.
    The user hopes to promote v19.2.0 before Christmas 2026.
 
+   **2026-12-21** (the user, at the start of item 7's build): **v19.2.0 is in production on
+   Android**, and its iOS release is in Apple's review. The Play Console's two recommendations
+   remain, now against release 57 (19.2.0): edge-to-edge, and R8 optimisation. Resource
+   shrinking is the part of R8's that 19.0.0 left off; whether that alone keeps the notice up
+   isn't checked. Neither has a deadline.
+
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
@@ -1121,8 +1127,26 @@ only in one session's memory. Each item is its own PR in this repo unless it say
      stores' own limits are what stop it bothering people; the chance saves their quota for
      good moments.
 
-   **Not checked: the platform facts behind those decisions**, which came from memory in
-   planning. Verify each in Apple's and Google's documentation, and record it, dated, in the
+   **Decided with the user, 2026-12-21**, at the start of the build:
+   - **The moments.** (1) **Any menu closing back to the bare harp face**: the covariant,
+     layout and scales menus and the drawer, on either page, with no check of whether anything
+     changed, which keeps it simple. Moving from one menu straight to another isn't a close.
+     **Not in quiz mode**: closing a menu is what restarts the quiz, so the prompt would land
+     on its first question. (2) **Opening a setup link into a harp face**, in the picker's
+     `onChoose`. Choosing "open in browser", or dismissing the picker, doesn't count. The
+     picker isn't a menu, so (1) doesn't cover it. (3) **Nothing in the quiz itself.**
+   - **The test switch: yes.** It can come out again after the release, as its own small PR, or
+     stay, since it can only reach test builds.
+   - **This session builds it** after the research, unless the research turns up a surprise or
+     its context runs long, in which case it hands over with this item as the brief.
+
+   **2026-12-21: the platform facts are checked**: the findings' "The in-app review prompt:
+   the platforms, the module and the test switch". All hold. Apple advises against asking "as
+   the result of a user action", and its own sample waits a few seconds on a calm screen. That
+   was taken to the user before building on the moments as decided.
+
+   **Checked 2026-12-21; the original wording, kept for the record: the platform facts behind
+   those decisions**, which came from memory in planning. Verify each in Apple's and Google's documentation, and record it, dated, in the
    findings: Apple's App Review Guideline 5.6.1 (the provided API only); Apple showing the
    prompt at most three times in 365 days; Play's quota, and its API returning nothing about
    whether the prompt showed; Google's advice against a question first or a button; what
