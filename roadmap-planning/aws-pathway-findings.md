@@ -197,6 +197,19 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### harpguru.com mail forwards only, 2026-12-23
+
+The user: the harpguru.com mailbox can no longer **send**. Its sending side at Heart Internet
+was allowed to lapse; only Heart's forwarding of the public contact mailbox to the owner's
+personal mailbox still works. So mail to the contact address still arrives, but nothing goes
+out as harpguru.com: the message to Ronnie (roadmap item 5, 5g) went from the owner's personal
+address, saying so. Phase D's monthly report, which the roadmap already delivers by SES, and
+Phase E's Cognito invitations would send from AWS rather than Heart, so this changes nothing
+planned; but a harpguru.com sender there needs the domain verified in SES, with its SPF and
+DKIM records in the zone, and a person writing as harpguru.com again needs a mailbox that
+sends. The forwarding depends on the `MX` and
+`mail` records kept since 2026-09-26 ("harpguru.com, re-checked 2026-09-25").
+
 ### The in-app review prompt: the platforms, the module and the test switch, 2026-12-21
 
 Roadmap item 7's "Not checked" facts, read at the source on 2026-12-21. Apple's documentation
@@ -2279,7 +2292,8 @@ nameservers move**. If one is, its `MX` goes into the hosted zone first. If none
 records are left behind deliberately. The "nothing live depends on it" line below held for
 the web and was never checked for mail.
 
-**Answered 2026-09-26: mail is live.** Customers are told to write to the domain's public contact mailbox,
+*Since 2026-12-23 the mailbox only forwards; it no longer sends: see "harpguru.com mail
+forwards only".* **Answered 2026-09-26: mail is live.** Customers are told to write to the domain's public contact mailbox,
 and Heart forwards it to a personal mailbox. So the Route 53 zone must hold
 `MX 10 mail.harpguru.com` and `mail.harpguru.com A 79.170.44.72` **before** the nameservers
 move. Send a test message to the contact mailbox before and after the switch, and confirm that Heart's

@@ -776,6 +776,15 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    has reached everyone, so 5g's promotion is done; the message to Ronnie and item 6's decision
    remain.
 
+   **2026-12-23: the message to Ronnie is sent** (the user), from the owner's personal address,
+   since the harpguru.com mailbox no longer sends (the findings' "harpguru.com mail forwards
+   only"). It was written as a follow-up to their last exchange (see "Partner strategy"), and
+   led with what he gets: share links that open the exact setup in the app or in a browser, so
+   they work for his whole audience; screen sharing a setup from the browser; and an embed,
+   with the owner's help. No numbers, no creator tag, no mention of Hohner. Next in 5g: his
+   reply, if any, and item 6's decision, with whether the app may ever send an anonymous
+   request (item 3).
+
    | Stage | What | Status |
    | --- | --- | --- |
    | 5a | **Upgrade Expo**, from 57 to 58, released on its own | merged as #197, v19.0.0 |
@@ -784,7 +793,7 @@ only in one session's memory. Each item is its own PR in this repo unless it say
    | 5d | **The drawer and the menus**: the three gold toggles become one drawer, share moves into it, and every menu is restyled | merged with 5e as #202, v19.2.0 |
    | 5e | **The restyle**: circular bends, thin overblows and lighter home rows, straight into the app | merged with 5d as #202, v19.2.0 |
    | 5f | **The review's fixes**, a first small release before 5d (F1, F2, F4, W1, W3, A1, A2, A4), the rest as the review's order says | 5f.1 merged as #199, v19.1.0. 5f.2 (W2, A5, A9, A12) parked 2026-12-18 |
-   | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | in progress: v19.2.0 in production in both stores, 2026-12-21; Ronnie not approached |
+   | 5g | **Promote to production**, then approach Ronnie, per "Partner strategy" | in progress: v19.2.0 in production in both stores, 2026-12-21; message to Ronnie sent 2026-12-23, awaiting a reply; item 6 to decide |
 
    **Keeping the table:** a stage's status is `not started`, `in progress on 178-<slug>`, then
    `merged as #NNN, vX.Y.Z` (or `done, <date>` for a stage with no PR). The session doing a
@@ -1559,6 +1568,11 @@ local Terraform state with it and orphaning paid resources. Destroy infrastructu
 or use an S3 backend. CDK is safe here because CloudFormation holds state server-side.
 
 ## Partner strategy
+
+*Found 2026-12-23 (the user): the last direct exchange with Ronnie was by email in 2022, after
+the PentaHarp promotional videos he started. It was friendly; he said he would keep
+recommending the app. The owner had said then that he wanted Harp Guru to become more of a
+teaching aid, which the 2026-12-23 message followed up (item 5's notes).*
 
 **Ronnie before Hohner, because his is the warmer of two cold contacts.** He is an advocate,
 the interaction was direct, and the conversation costs nothing to restart. Hohner is colder
