@@ -196,6 +196,23 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### harpguru.com's landing page links to `/t/major-diatonic`, 2026-12-26
+
+On `harpguru-cloud`'s `1-homepage-tuning-link`. The landing page, `infra/site/index.html` there,
+had no link into the tuning library. It now has two cards below the store buttons. The first,
+"Free · in your browser · no app needed: The Harp Guru tuning library", links to
+`/t/major-diatonic`. The second links to the YouTube channel ("Detailed instructions,
+explorations & revelations"). Chosen with the user on a design board.
+
+- **`major-diatonic` must keep its tuning page.** It is the only way in from the landing page.
+  Each tuning page's drawer reaches the others, so one link is enough. If the page is ever
+  removed or renamed, change the link in `harpguru-cloud`. That repo's `smoke-site.sh` follows
+  the link and fails if it stops returning 200.
+- **No `/t/` index page.** The user decided it isn't needed, so `/t/` returns 404. The
+  viewer-request function would still serve `/t/index.html` if the widget ever writes one.
+- **No count of tunings in the copy**, so adding a page, such as Harmonic minor once its reeds
+  are checked, changes nothing on the landing page.
+
 ### The redesign built, stages 5d and 5e, 2026-12-19
 
 Stages 5d (the drawer and the menus) and 5e (the harp face) built together, unsupervised (the
