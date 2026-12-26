@@ -196,6 +196,32 @@ new workspace needs both, or it will be linted inconsistently.
 
 ## Verified findings
 
+### The Reddit post, and the traffic before it, 2026-12-26
+
+The user posted "Harp Guru is now on the web" to r/harmonica on 2026-12-26:
+https://www.reddit.com/r/harmonica/comments/1yu6pft/harp_guru_is_now_on_the_web_free_interactive/
+The first view from Reddit is at 19:06 UTC. The landing page's library card went live at
+21:55 UTC the same evening. `harpguru-cloud`'s `infra/scripts/traffic.py` counts page views
+from the request logs, and it is how to follow this up.
+
+**The baseline, 2026-12-13 to 2026-12-25**, in page views from the "people" column, which
+leaves out robots that announce themselves and robots that fetch pages in bursts:
+
+- **The landing page: 19 to 46 a day.** Most of these are monitors that use a browser's user
+  agent and call every few hours, so this is a floor, not people.
+- **`/t/`: 0 on 12 of the 13 days, and 4 on 2026-12-23.** `/s/` in a browser: 0 or 1 a day.
+  `/e/`: 1 view in the whole fortnight.
+- **From Reddit: none.** From Google: a handful in the fortnight.
+
+**The day of the post, 2026-12-26:** 7 `/t/` views, 19 `/s/` and 3 from Reddit. Some of
+these are the user's own checks, from Firefox in Great Britain. So `/t/`, `/s/`, Reddit
+referrals and clicks from the landing page into `/t/` are the measures of the post's
+effect. The landing page's own count is mostly monitors.
+
+What the logs can't show: they hold no IP addresses, so they count views, not visitors. A
+`/s/` link opened by the app never reaches CloudFront. Moving between tunings in the drawer
+makes no request, so a `/t/` view is an arrival, not a page turned.
+
 ### harpguru.com's landing page links to `/t/major-diatonic`, 2026-12-26
 
 On `harpguru-cloud`'s `1-homepage-tuning-link`. The landing page, `infra/site/index.html` there,
